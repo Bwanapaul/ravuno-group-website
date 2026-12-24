@@ -77,7 +77,7 @@ test("site is a single editorial landing page without app-like navigation", asyn
   assert.match(html, /id="dosh"/);
   assert.match(html, /id="distribution"/);
   assert.doesNotMatch(html, /class="menu-toggle"|class="main-nav"/);
-  assert.doesNotMatch(html, /href="(?:products|about|distributors|contact)\.html"/);
+  assert.doesNotMatch(html, /href="(?:products|distributors|contact)\.html"/);\n  assert.match(html, /href="about\.html"[^>]*data-read-more/);
 });
 
 test("homepage uses meaningful inline SVG icons and an accessible primary navigation", async () => {
