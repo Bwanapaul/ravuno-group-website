@@ -473,3 +473,40 @@ input:focus-visible{
 .product-visual-label{opacity:1}
 .distribution-form input{border-bottom-color:#7f8da0}
 .contact-links .contact-arrow{color:#59636f}
+
+
+/* Product catalogue: one direct enquiry action per DOSH format. */
+.header-start{display:flex;align-items:center;gap:15px;min-width:0}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto}
+.header-actions .language-switch{order:1}
+.header-actions .drawer-toggle{order:2}
+.navigation-drawer{left:auto;right:var(--gutter)}
+.product-meta{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:15px;padding:20px 0 24px}
+.product-meta>div{width:100%}
+.product-order-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 17px;border:1px solid #142d70;border-radius:2px;background:#142d70;color:#fff;font:700 11px "DM Sans",Arial,sans-serif;letter-spacing:.015em;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.product-order-button svg{width:16px;height:16px;flex:none}
+.product-order-button:hover{background:#23458f;border-color:#23458f;transform:translateY(-1px)}
+.product-order-button:focus-visible{outline:3px solid #c4a15a;outline-offset:3px}
+.product-visual-label{color:#142d70;opacity:1}
+.visual-blue{background:#9ed4ef;color:#142d70}
+.visual-white{background:#e8f3fb;color:#1d4e89}
+.visual-ivory{background:#f1eee7;color:#142d70}
+.soap-mark{background:#fff;box-shadow:0 8px 22px rgba(11,31,58,.12)}
+.soap-mark:before{border-color:#9eabc0}
+.soap-mark span{color:#142d70}
+.soap-mark small{color:#53627a}
+.visual-caption{color:inherit;opacity:1}
+.product-meta{border-bottom-color:#c8d6e8}
+.product-type{color:#23458f}
+.product-meta h3{color:#142d70}
+.product-meta p{color:#53627a}
+.range-heading .body-copy{color:#3e4854}
+@media(max-width:760px){
+ .header-actions{order:initial;margin-left:auto;gap:10px}
+ .header-actions .language-switch{order:1}
+ .header-actions .drawer-toggle{order:2}
+ .navigation-drawer{right:var(--gutter);left:auto}
+ .product-meta{flex-direction:column;align-items:flex-start}
+ .product-order-button{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){.product-order-button{transition:none}}
