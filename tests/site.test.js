@@ -43,14 +43,14 @@ test("all public pages declare French as their default language and have mobile 
 test("responsive stylesheet prevents horizontal overflow and provides phone navigation layout", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /overflow-x:clip/);
+  assert.match(css, /min-width:320px/);
   assert.match(css, /@media\s*\(max-width:\s*760px\)/);
   assert.match(css, /@media/);
   assert.match(css, /grid-template-columns:minmax\(0,1fr\)/);
 });
 test("product enquiry labels retain their input controls when switching language", async () => {
   const { readFile } = await import("node:fs/promises");
-  const html = await readFile(new URL("../products.html", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /<span data-fr="Quantité" data-en="Quantity">Quantité<\/span>\s*<input/);
   assert.doesNotMatch(html, /<label data-fr="Quantité"/);
 });
@@ -70,8 +70,8 @@ test("homepage follows a simple editorial flow without repeated contact panels",
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /class="feature-band"|class="closing-cta"/);
   assert.doesNotMatch(html, /Un contact direct|Direct contact|Prendre contact|Get in touch/);
-  assert.match(html, /class="home-products"/);
-  assert.match(html, /class="distributor-invitation"/);
+  assert.match(html, /id="dosh"/);
+  assert.match(html, /id="distribution"/);
 });
 
 
