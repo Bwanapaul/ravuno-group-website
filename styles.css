@@ -445,3 +445,10 @@ input:focus-visible{
 .intro-section .section-label{color:#fff}
 .intro-section .intro-content .body-copy{color:#fff}
 .distribution-copy .overline{color:var(--gold-text)}
+
+
+/* Fine-detail contrast: microcopy and form boundaries remain legible. */
+.footer-bottom{color:#59636f}
+.hero-bottomline{color:#59636f}
+.drawer-toggle{border-color:#7f8da0}
+.quantity input{border:1px solid #7f8da0}
