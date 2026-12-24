@@ -15,7 +15,8 @@ export function buildDistributorMessage(fields, language = "fr") {
   const labels = language === "en" ? ["Name", "Town", "Phone", "Cartons per week"] : ["Nom", "Ville / localité", "Téléphone", "Cartons par semaine"];
   return [heading, `${labels[0]}: ${fields.name}`, `${labels[1]}: ${fields.town}`, `${labels[2]}: ${fields.phone}`, `${labels[3]}: ${fields.volume}`].join("\n");
 }
-if (typeof document !== "undefined") {\nlet language = "fr";
+if (typeof document !== "undefined") {
+let language = "fr";
 const translate = () => {
   document.documentElement.lang = language;
   document.querySelectorAll("[data-fr][data-en]").forEach(node => { node.textContent = node.dataset[language]; });
@@ -51,4 +52,5 @@ document.querySelector("#distributor-form")?.addEventListener("submit", event =>
   const message = buildDistributorMessage(fields, language);
   window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
 });
-\n}\n
+
+}
