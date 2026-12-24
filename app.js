@@ -1,3 +1,7 @@
+export const READ_MORE_THRESHOLD = 220;
+export function shouldShowReadMore(text, threshold = READ_MORE_THRESHOLD) {
+  return String(text ?? "").replace(/\\s+/g, " ").trim().length > threshold;
+}
 export const WHATSAPP_NUMBER = "25764220115";
 export function buildWhatsAppUrl(message, number = WHATSAPP_NUMBER) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
@@ -22,12 +26,12 @@ export function buildDistributorMessage(fields, language = "fr") {
 }
 if (typeof document !== "undefined") {
   let language = "fr";
-  const translate = () => {
+  const syncReadMore = () => {\n    const preview = document.querySelector("[data-about-preview]");\n    const link = document.querySelector("[data-read-more]");\n    if (!preview || !link) return;\n    const isLong = shouldShowReadMore(preview.textContent);\n    link.hidden = !isLong;\n    preview.classList.toggle("is-long", isLong);\n  };\n  const translate = () => {
     document.documentElement.lang = language;
     document.querySelectorAll("[data-fr][data-en]").forEach(node => {
       node.innerHTML = node.dataset[language];
     });
-    document.querySelectorAll(".language-switch").forEach(button => {
+    syncReadMore();\n    document.querySelectorAll(".language-switch").forEach(button => {
       const label = button.querySelector("span");
       if (label) label.textContent = language === "fr" ? "EN" : "FR";
       button.setAttribute("aria-label", language === "fr" ? "Passer en anglais" : "Switch to French");
@@ -65,6 +69,86 @@ if (typeof document !== "undefined") {
     const fields = Object.fromEntries(new FormData(form).entries());
     window.open(buildWhatsAppUrl(buildDistributorMessage(fields, language)), "_blank", "noopener,noreferrer");
   });
+  const companyPeople = document.querySelector("[data-company-people]");
+  const peopleGrid = document.querySelector("[data-company-people-grid]");
+  if (companyPeople && peopleGrid?.querySelector("img[src]")) companyPeople.hidden = false;
+
+  const gallery = document.querySelector(".gallery-section");
+  const galleryTrack = document.querySelector("[data-gallery-track]");
+  const gallerySlides = galleryTrack ? [...galleryTrack.querySelectorAll("[data-gallery-slide]")] : [];
+  const galleryNav = document.querySelector("[data-gallery-nav]");
+  if (gallery && gallerySlides.length) {
+    gallery.hidden = false;
+    if (galleryNav) galleryNav.hidden = false;
+    const previous = gallery.querySelector("[data-gallery-prev]");
+    const next = gallery.querySelector("[data-gallery-next]");
+    const status = gallery.querySelector("[data-gallery-status]");
+    let activeIndex = 0;
+    let timer = null;
+    let paused = false;
+    let manuallyPaused = false;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const showSlide = index => {
+      activeIndex = (index + gallerySlides.length) % gallerySlides.length;
+      gallerySlides.forEach((slide, slideIndex) => {
+        const active = slideIndex === activeIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      const caption = gallerySlides[activeIndex].querySelector("img")?.alt || "";
+      if (status) status.textContent = caption ? `${activeIndex + 1} / ${gallerySlides.length} — ${caption}` : `${activeIndex + 1} / ${gallerySlides.length}`;
+    };
+    const stopTimer = () => { if (timer) window.clearInterval(timer); timer = null; };
+    const startTimer = () => {
+      stopTimer();
+      if (gallerySlides.length < 2 || reducedMotion || paused || manuallyPaused || document.hidden) return;
+      timer = window.setInterval(() => showSlide(activeIndex + 1), 5500);
+    };
+    gallerySlides.forEach((slide, index) => {
+      slide.hidden = false;
+      slide.classList.toggle("is-active", index === 0);
+    });
+    if (gallerySlides.length > 1) {
+      if (previous) previous.hidden = false;
+      if (next) next.hidden = false;
+      previous?.addEventListener("click", () => { manuallyPaused = true; showSlide(activeIndex - 1); stopTimer(); });
+      next?.addEventListener("click", () => { manuallyPaused = true; showSlide(activeIndex + 1); stopTimer(); });
+      gallery.addEventListener("mouseenter", () => { paused = true; stopTimer(); });
+      gallery.addEventListener("mouseleave", () => { paused = false; startTimer(); });
+      gallery.addEventListener("focusin", () => { paused = true; stopTimer(); });
+      gallery.addEventListener("focusout", event => {
+        if (!gallery.contains(event.relatedTarget)) { paused = false; startTimer(); }
+      });
+      document.addEventListener("visibilitychange", startTimer);
+      let touchStartX = 0;
+      galleryTrack.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0]?.clientX ?? 0; }, { passive: true });
+      galleryTrack.addEventListener("touchend", event => {
+        const endX = event.changedTouches[0]?.clientX ?? touchStartX;
+        const delta = endX - touchStartX;
+        if (Math.abs(delta) < 45) return;
+        manuallyPaused = true;
+        showSlide(activeIndex + (delta < 0 ? 1 : -1));
+        stopTimer();
+      }, { passive: true });
+      startTimer();
+    }
+    showSlide(0);
+  }
+
+  const revealTargets = [...document.querySelectorAll("[data-reveal]")];
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  if (revealTargets.length && !reduceMotion && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    revealTargets.forEach(target => revealObserver.observe(target));
+    document.body.classList.add("motion-ready");
+  }
+
   document.querySelectorAll(".year").forEach(node => { node.textContent = new Date().getFullYear(); });
   const siteHeader = document.querySelector(".site-header");
   let lastScrollY = window.scrollY;
