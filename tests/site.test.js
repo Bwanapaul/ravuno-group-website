@@ -207,7 +207,8 @@ test("header hides on downward scroll and returns on upward scroll", async () =>
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(js, /lastScrollY/);
   assert.match(js, /currentScrollY\s*>\s*lastScrollY/);
-  assert.match(js, /currentScrollY\s*<\s*lastScrollY/);
+  assert.match(js, /scrollingDown\s*=\s*currentScrollY\s*>\s*lastScrollY/);
+  assert.match(js, /classList\.toggle\("is-hidden",\s*scrollingDown\s*&&\s*currentScrollY\s*>\s*90\)/);
   assert.match(css, /\.site-header\.is-hidden/);
 });
 
