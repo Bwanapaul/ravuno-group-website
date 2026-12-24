@@ -464,3 +464,12 @@ input:focus-visible{
   outline-offset:3px;
   box-shadow:0 0 0 6px var(--blue-strong);
 }
+
+
+/* Contrast tune for gold headline emphasis and secondary visual labels. */
+.hero h1 em,.distribution-copy h2 em{color:var(--gold-text)}
+.intro-section .intro-content h2 em{color:#f0d9a5}
+.hero-art-caption{color:#59636f}
+.product-visual-label{opacity:1}
+.distribution-form input{border-bottom-color:#7f8da0}
+.contact-links .contact-arrow{color:#59636f}
