@@ -86,7 +86,7 @@ test("homepage uses meaningful inline SVG icons and an accessible primary naviga
   assert.match(html, /aria-label="Location"/i);
   assert.match(html, /aria-label="Email"/i);
   assert.match(html, /aria-label="Phone"/i);
-  assert.match(html, /class="social-links"/i);
+  assert.match(html, /class="contact-links"/i);
 });
 
 test("visual system defines restrained charcoal, pure white, blue and limited gold surfaces", async () => {
