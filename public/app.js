@@ -45,21 +45,18 @@ if (typeof document !== "undefined") {
 
   const drawer = document.querySelector(".navigation-drawer");
   const drawerToggle = document.querySelector(".drawer-toggle");
-  const drawerClose = document.querySelector(".drawer-close");
-  const drawerBackdrop = document.querySelector(".drawer-backdrop");
   const setDrawerOpen = open => {
-    if (!drawer || !drawerToggle || !drawerBackdrop) return;
+    if (!drawer || !drawerToggle) return;
     drawer.classList.toggle("is-open", open);
     drawer.setAttribute("aria-hidden", String(!open));
     drawerToggle.setAttribute("aria-expanded", String(open));
     drawerToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-    drawerBackdrop.hidden = !open;
-    document.body.classList.toggle("drawer-visible", open);
   };
   drawerToggle?.addEventListener("click", () => setDrawerOpen(drawer?.getAttribute("aria-hidden") === "true"));
-  drawerClose?.addEventListener("click", () => setDrawerOpen(false));
-  drawerBackdrop?.addEventListener("click", () => setDrawerOpen(false));
   drawer?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setDrawerOpen(false)));
+  document.addEventListener("click", event => {
+    if (!drawer?.contains(event.target) && !drawerToggle?.contains(event.target)) setDrawerOpen(false);
+  });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") setDrawerOpen(false);
   });
