@@ -565,3 +565,22 @@ input:focus-visible{
   color:#fff;
 }
 .drawer-links a:focus-visible{outline:2px solid rgba(255,255,255,.78);outline-offset:2px}
+
+
+/* Keep the hamburger strokes floating without a button box. */
+.header-actions .drawer-toggle{
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  color:var(--blue);
+}
+.header-actions .drawer-toggle:hover,
+.header-actions .drawer-toggle:focus-visible{
+  border:0;
+  background:rgba(40,86,165,.07);
+  box-shadow:none;
+}
+.header-actions .drawer-toggle:focus-visible{
+  outline:2px solid var(--blue-cobalt);
+  outline-offset:3px;
+}
