@@ -325,7 +325,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
   overflow:hidden;
   background:linear-gradient(122deg,#4f8db8 0%,#3d7eaa 52%,#326f9d 100%);
   color:var(--white);
-  border-radius:0 0 132px 0;
+  border-radius:132px 0 132px 0;
 }
 .intro-section::before,
 .intro-section::after{
@@ -534,3 +534,37 @@ input:focus-visible{
     border-radius:30px;
   }
 }
+
+/* Ocean-blue navigation with clear, consistent inline iconography. */
+.navigation-drawer{
+  background:#176b91;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 16px 38px rgba(11,31,58,.24);
+}
+.drawer-links{gap:3px;padding:7px}
+.drawer-links a{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-height:48px;
+  padding:12px 14px;
+  color:#fff;
+  border-radius:6px;
+}
+.drawer-links a svg{
+  flex:0 0 19px;
+  width:19px;
+  height:19px;
+  color:#f3d99e;
+}
+.drawer-links a:hover,.drawer-links a:focus-visible{
+  background:rgba(255,255,255,.14);
+  color:#fff;
+}
+.drawer-links a:focus-visible{outline:2px solid #f3d99e;outline-offset:2px}
+.language-switch{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.language-switch svg{width:18px;height:18px;flex:0 0 18px}
+.language-switch span{line-height:1}
+
+/* Round the diagonally opposite corners of the company feature. */
+.intro-section{border-radius:132px 0 132px 0}
