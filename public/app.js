@@ -33,7 +33,8 @@ if (typeof document !== "undefined") {
     const isLong = shouldShowReadMore(preview.textContent);
     link.hidden = !isLong;
     preview.classList.toggle("is-long", isLong);
-  };\n  const translate = () => {
+  };
+  const translate = () => {
     document.documentElement.lang = language;
     document.querySelectorAll("[data-fr][data-en]").forEach(node => {
       node.innerHTML = node.dataset[language];
