@@ -44,15 +44,15 @@ svg{display:block}
 .header-whatsapp{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;background:var(--blue);color:var(--white);font-size:10px;font-weight:700;transition:background .2s ease}
 .header-whatsapp:hover{background:var(--blue-bright)}
 .header-whatsapp svg{width:16px;height:16px}
-.hero{position:relative;min-height:650px;padding:92px var(--gutter) 84px;background:var(--charcoal);color:var(--white);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);align-items:center;gap:5%;overflow:hidden}
+.hero{position:relative;min-height:650px;padding:92px var(--gutter) 84px;background:var(--white);color:var(--charcoal);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);align-items:center;gap:5%;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-210px;top:-310px;width:650px;height:650px;border:1px solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
 .hero-copy{position:relative;z-index:1;max-width:700px}
 .eyebrow,.overline{margin:0;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.19em}
 .eyebrow{display:flex;align-items:center;gap:11px;margin-bottom:32px}
 .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.hero h1{max-width:720px;margin:0;color:var(--white);font:600 clamp(48px,6.2vw,88px)/1.03 "Playfair Display",Georgia,serif;letter-spacing:-.045em}
+.hero h1{max-width:720px;margin:0;color:var(--charcoal);font:600 clamp(48px,6.2vw,88px)/1.03 "Playfair Display",Georgia,serif;letter-spacing:-.045em}
 .hero h1 em,.intro-content h2 em,.range-heading h2 em,.distribution-copy h2 em,.contact-heading h2 em{font-style:normal;color:var(--gold)}
-.hero-intro{max-width:475px;margin:27px 0 32px;color:#d5d9df;font-size:14px;line-height:1.9}
+.hero-intro{max-width:475px;margin:27px 0 32px;color:var(--muted);font-size:14px;line-height:1.9}
 .hero-actions{display:flex;align-items:center;gap:27px;flex-wrap:wrap}
 .button{min-height:48px;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;gap:22px;border:0;font-size:11px;font-weight:700;cursor:pointer;transition:background .2s ease,transform .2s ease}
 .button svg{width:17px;height:17px;flex:none}
@@ -124,24 +124,24 @@ svg{display:block}
 .button-blue{background:var(--blue-cobalt);color:var(--white)}
 .button-blue:hover:not(:disabled){background:var(--blue-bright)}
 .button:disabled{opacity:.45;cursor:not-allowed}
-.distribution-section{padding:108px var(--gutter) 116px;background:var(--charcoal);color:var(--white)}
-.section-label-light{color:#f5f6f8}
+.distribution-section{padding:108px var(--gutter) 116px;background:var(--white);color:var(--charcoal)}
+.section-label-light{color:var(--charcoal)}
 .section-label-light .section-label-number{color:var(--gold)}
 .distribution-content{display:grid;grid-template-columns:1fr minmax(300px,.8fr);gap:11%;align-items:start;margin-top:52px}
 .distribution-copy{max-width:590px}
 .distribution-copy .overline{color:var(--gold)}
-.distribution-copy h2{color:var(--white);font-size:clamp(42px,5vw,68px)}
-.distribution-copy>p:not(.overline){max-width:440px;margin:24px 0 0;color:#cbd0d6;font-size:13px;line-height:1.9}
+.distribution-copy h2{color:var(--charcoal);font-size:clamp(42px,5vw,68px)}
+.distribution-copy>p:not(.overline){max-width:440px;margin:24px 0 0;color:var(--muted);font-size:13px;line-height:1.9}
 .distribution-points{display:flex;gap:27px;margin-top:38px}
 .distribution-points>span{display:flex;align-items:center;gap:9px;color:#e7e9ed;font-size:10px}
 .distribution-points svg{width:20px;height:20px;color:var(--blue-sky)}
-.distribution-form{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;padding:29px;background:#263b5d;border:1px solid rgba(255,255,255,.12)}
-.form-heading{grid-column:1/-1;margin:0 0 9px;color:var(--white);font:500 20px "Playfair Display",serif}
-.distribution-form label{margin-top:8px;color:#d7dbe0;font-size:9px;font-weight:600}
-.distribution-form input{grid-column:span 2;width:100%;height:38px;border:0;border-bottom:1px solid #66707c;border-radius:0;background:transparent;color:var(--white);font-size:13px;outline:none}
-.distribution-form input:focus{border-color:var(--gold)}
+.distribution-form{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;padding:29px;background:var(--blue-mist);border:1px solid #dce8f2}
+.form-heading{grid-column:1/-1;margin:0 0 9px;color:var(--charcoal);font:500 20px "Playfair Display",serif}
+.distribution-form label{margin-top:8px;color:var(--muted);font-size:9px;font-weight:600}
+.distribution-form input{grid-column:span 2;width:100%;height:38px;border:0;border-bottom:1px solid #b9c7d4;border-radius:0;background:transparent;color:var(--charcoal);font-size:13px;outline:none}
+.distribution-form input:focus{border-color:var(--blue-cobalt)}
 .form-submit{grid-column:span 2;justify-self:start;margin-top:18px}
-.form-note{grid-column:span 2;margin:2px 0 0;color:#aeb6c0;font-size:9px;line-height:1.7}
+.form-note{grid-column:span 2;margin:2px 0 0;color:var(--muted);font-size:9px;line-height:1.7}
 .contact-section{padding:112px var(--gutter) 118px;background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
 .contact-heading h2{margin-top:34px;font-size:clamp(42px,5.2vw,68px)}
 .contact-heading h2 em{color:var(--blue)}
@@ -231,4 +231,35 @@ svg{display:block}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important}
+}
+
+/* Requested compact left drawer and lower-right WhatsApp action. */
+.site-header{height:82px;padding:0 var(--gutter);background:var(--white)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.drawer-toggle{width:42px;height:42px;display:grid;place-items:center;border:1px solid #dce4ed;background:var(--white);color:var(--blue);cursor:pointer}
+.drawer-toggle svg{width:21px;height:21px}
+.drawer-backdrop{position:fixed;inset:0;z-index:30;background:rgba(20,45,112,.18);opacity:0;transition:opacity .22s ease}
+.drawer-backdrop:not([hidden]){display:block;opacity:1}
+.navigation-drawer{position:fixed;z-index:31;inset:0 auto 0 0;width:min(310px,84vw);padding:30px 27px;background:var(--white);box-shadow:12px 0 35px rgba(20,45,112,.12);transform:translateX(-105%);transition:transform .24s ease;visibility:hidden}
+.navigation-drawer.is-open{transform:translateX(0);visibility:visible}
+.drawer-heading{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.drawer-kicker{font:800 11px Manrope,sans-serif;letter-spacing:.14em;color:var(--blue)}
+.drawer-close{width:34px;height:34px;border:0;background:var(--blue-mist);color:var(--blue);font-size:25px;line-height:1;cursor:pointer}
+.drawer-links{display:flex;flex-direction:column;gap:0;padding-top:18px}
+.drawer-links a{padding:15px 2px;border-bottom:1px solid #edf0f3;color:var(--charcoal);font-size:14px;font-weight:600}
+.drawer-links a:hover,.drawer-links a:focus-visible{color:var(--blue-cobalt)}
+.drawer-location{position:absolute;left:27px;bottom:25px;margin:0;color:var(--muted);font-size:8px;font-weight:700;letter-spacing:.12em}
+.whatsapp-float{position:fixed;z-index:25;right:22px;bottom:22px;display:flex;align-items:center;gap:9px;padding:13px 17px;border-radius:999px;background:#25d366;color:#fff;box-shadow:0 7px 22px rgba(18,140,126,.25);font-size:12px;font-weight:700;transition:transform .2s ease,box-shadow .2s ease}
+.whatsapp-float:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(18,140,126,.3)}
+.whatsapp-float svg{width:21px;height:21px}
+.hero:after{border-color:rgba(20,45,112,.08)}
+.hero-art-orbit{border-color:rgba(20,45,112,.12)}
+.hero-bottomline{color:#7a8490}
+@media(max-width:760px){
+ .site-header{height:72px;padding-top:0;padding-bottom:0;flex-wrap:nowrap}
+ .header-actions{order:initial;margin-left:auto}
+ .whatsapp-float{right:15px;bottom:15px;padding:12px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .navigation-drawer,.drawer-backdrop{transition:none}
 }
