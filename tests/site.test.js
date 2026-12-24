@@ -63,3 +63,13 @@ test("French product names are used in French WhatsApp enquiries", async () => {
   assert.match(html, /data-product-fr="DOSH 800 g"/);
   assert.doesNotMatch(html, /data-product="DOSH 1kg Sky Blue"/);
 });
+
+
+test("homepage follows a simple editorial flow without repeated contact panels", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /class="feature-band"|class="closing-cta"/);
+  assert.doesNotMatch(html, /Un contact direct|Direct contact|Prendre contact|Get in touch/);
+  assert.match(html, /class="home-products"/);
+  assert.match(html, /class="distributor-invitation"/);
+});
