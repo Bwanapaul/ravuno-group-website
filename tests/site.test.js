@@ -157,11 +157,10 @@ test("hero and distributor surfaces use pure white with charcoal text", async ()
 test("navigation is a compact left popover, not a full-height app drawer", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const rule = css.slice(css.lastIndexOf(".navigation-drawer{"));
-  assert.match(rule, /height:max-content/);
-  assert.match(rule, /max-height:calc\(100dvh - 100px\)/);
-  assert.match(rule, /width:min\(260px,calc\(100vw - 32px\)\)/);
-  assert.doesNotMatch(rule, /inset:0 auto 0 0/);
+  assert.match(css, /\.navigation-drawer\{[^}]*height:max-content/);
+  assert.match(css, /\.navigation-drawer\{[^}]*max-height:calc\(100dvh - 100px\)/);
+  assert.match(css, /\.navigation-drawer\{[^}]*width:min\(260px,calc\(100vw - 32px\)\)/);
+  assert.doesNotMatch(css.slice(css.lastIndexOf(".navigation-drawer{")), /inset:0 auto 0 0/);
 });
 
 test("mobile reading sizes are comfortable and section spacing is restrained", async () => {
@@ -188,10 +187,9 @@ test("location is kept in the contact details, not repeated in the middle of the
 test("company story is a curved blue feature with readable white typography", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const intro = css.slice(css.lastIndexOf(".intro-section{"));
-  assert.match(intro, /background:[^;]*(?:gradient|#[0-9a-f]{3,8})/i);
-  assert.match(intro, /border-radius:[^;]*(?:\d{2,}|%)/i);
-  assert.match(intro, /\.intro-content h2[^}]*color:\s*(?:var\(--white\)|#fff(?:fff)?)/i);
+  assert.match(css, /\.intro-section\{[^}]*background:linear-gradient/i);
+  assert.match(css, /\.intro-section\{[^}]*border-radius:0 0 132px 0/i);
+  assert.match(css, /\.intro-section \.intro-content h2\{color:#fff\}/i);
 });
 
 test("floating WhatsApp action is icon-only and accessible", async () => {
