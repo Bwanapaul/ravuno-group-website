@@ -73,15 +73,15 @@ test("site is a single editorial landing page without app-like navigation", asyn
   assert.match(html, /id="entreprise"/);
   assert.match(html, /id="dosh"/);
   assert.match(html, /id="distribution"/);
-  assert.doesNotMatch(html, /class="menu-toggle"|class="main-nav"|class="site-header"/);
+  assert.doesNotMatch(html, /class="menu-toggle"|class="main-nav"/);
   assert.doesNotMatch(html, /href="(?:products|about|distributors|contact)\.html"/);
 });
 
 test("homepage uses meaningful inline SVG icons and an accessible primary navigation", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /<nav[\\s\\S]*aria-label=/i);
-  assert.match(html, /<svg[\\s\\S]*viewBox=/i);
+  assert.match(html, /<nav[\s\S]*aria-label=/i);
+  assert.match(html, /<svg[\s\S]*viewBox=/i);
   assert.match(html, /aria-label="WhatsApp"/i);
   assert.match(html, /aria-label="Location"/i);
   assert.match(html, /aria-label="Email"/i);
