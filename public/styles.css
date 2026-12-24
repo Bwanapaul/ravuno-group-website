@@ -514,17 +514,19 @@ input:focus-visible{
 
 /* Refined contact destination: cloud-blue, softly inset and rounded on every corner. */
 .contact-section{
-  background:#e8f3fb;
+  background:#2856a5;
   border-radius:48px;
   margin:0 clamp(16px,3vw,44px);
   padding:clamp(58px,7vw,96px) var(--gutter);
   overflow:hidden;
 }
-.contact-links{border-top-color:rgba(20,45,112,.18)}
-.contact-links>a,.contact-location{border-bottom-color:rgba(20,45,112,.18)}
-.contact-links small,.contact-location small{color:#23458f}
-.contact-links strong,.contact-location strong{color:#142d70}
-.contact-links .contact-arrow{color:#536b89}
+.contact-heading h2,.contact-heading h2 em,.contact-heading .body-copy{color:#fff}
+.contact-links{border-top-color:rgba(255,255,255,.28)}
+.contact-links>a,.contact-location{border-bottom-color:rgba(255,255,255,.28)}
+.contact-links>a>svg:first-child,.contact-location>svg{color:#fff}
+.contact-links small,.contact-location small{color:#e5edff}
+.contact-links strong,.contact-location strong{color:#fff}
+.contact-links .contact-arrow{color:#f1d28b}
 @media(max-width:760px){
   .contact-section{
     margin:0 12px;
