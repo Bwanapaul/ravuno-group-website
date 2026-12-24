@@ -261,3 +261,12 @@ test("small footer text and essential control boundaries retain visible contrast
   assert.match(css, /\.drawer-toggle\{[^}]*border-color:#7f8da0/i);
   assert.match(css, /\.quantity input\{[^}]*border:1px solid #7f8da0/i);
 });
+
+
+test("primary mobile controls meet the 44-pixel touch-target baseline", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.drawer-toggle\{width:44px;height:44px\}/i);
+  assert.match(css, /\.language-switch\{min-width:44px;min-height:44px\}/i);
+  assert.match(css, /\.quantity input\{[^}]*height:44px/i);
+});
