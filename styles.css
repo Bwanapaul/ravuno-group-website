@@ -535,11 +535,14 @@ input:focus-visible{
   }
 }
 
-/* Ocean-blue navigation with clear, consistent inline iconography. */
+/* Soft translucent muted-blue navigation: lighter visual weight, gentle edges. */
 .navigation-drawer{
-  background:#176b91;
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:0 16px 38px rgba(11,31,58,.24);
+  background:rgba(47,91,132,.78);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(11,31,58,.14);
 }
 .drawer-links{gap:3px;padding:7px}
 .drawer-links a{
@@ -549,22 +552,16 @@ input:focus-visible{
   min-height:48px;
   padding:12px 14px;
   color:#fff;
-  border-radius:6px;
+  border-radius:9px;
 }
 .drawer-links a svg{
   flex:0 0 19px;
   width:19px;
   height:19px;
-  color:#f3d99e;
+  color:#e8d6ad;
 }
 .drawer-links a:hover,.drawer-links a:focus-visible{
-  background:rgba(255,255,255,.14);
+  background:rgba(255,255,255,.11);
   color:#fff;
 }
-.drawer-links a:focus-visible{outline:2px solid #f3d99e;outline-offset:2px}
-.language-switch{display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.language-switch svg{width:18px;height:18px;flex:0 0 18px}
-.language-switch span{line-height:1}
-
-/* Round the diagonally opposite corners of the company feature. */
-.intro-section{border-radius:132px 0 132px 0}
+.drawer-links a:focus-visible{outline:2px solid rgba(255,255,255,.78);outline-offset:2px}
