@@ -58,6 +58,7 @@ test("each DOSH product has an individual bilingual enquiry action", async () =>
   assert.match(products, /data-product-fr="DOSH 1 kg – Blanc"/);
   assert.match(products, /data-product-fr="DOSH 800 g"/);
   assert.doesNotMatch(products, /type="number"|class="quantity"/);
+  assert.doesNotMatch(products, /Sélectionnez les quantités|Select the quantities/i);
 });
 
 test("homepage follows a simple editorial flow without repeated contact panels", async () => {
