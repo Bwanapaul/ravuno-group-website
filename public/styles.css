@@ -391,3 +391,50 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(prefers-reduced-motion:reduce){
   .site-header{transition:none}
 }
+
+
+/* Contrast, rhythm and interaction refinements: retain RAVUNO's blue/white/gold identity. */
+:root{
+  --blue-strong:#23458f;
+  --gold-text:#80611f;
+  --header-height:76px;
+}
+html{scroll-padding-top:96px}
+.eyebrow,.overline{color:var(--gold-text)}
+.product-type,.contact-links small,.contact-location small{color:var(--blue-strong)}
+.section-label-number{display:none}
+.intro-section{
+  background:linear-gradient(122deg,#326f9d 0%,#285b91 52%,#23458f 100%);
+}
+.intro-section .section-label-number,
+.intro-section .intro-content .overline{color:#f0d9a5}
+.distribution-section{background:var(--blue-mist)}
+.distribution-form{background:var(--white)}
+.navigation-drawer{top:calc(var(--header-height) + 8px)}
+.whatsapp-float{
+  width:56px;
+  height:56px;
+  right:max(24px,env(safe-area-inset-right));
+  bottom:calc(24px + env(safe-area-inset-bottom));
+  background:#128c7e;
+  box-shadow:0 4px 14px rgba(11,31,58,.16);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease;
+}
+.whatsapp-float:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(11,31,58,.2)}
+.whatsapp-float:focus-visible,
+.drawer-toggle:focus-visible,
+.language-switch:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible{
+  outline:3px solid var(--blue-strong);
+  outline-offset:3px;
+}
+@media(max-width:760px){
+  :root{--header-height:70px}
+  html{scroll-padding-top:84px}
+  .whatsapp-float{width:56px;height:56px;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header,.whatsapp-float,.navigation-drawer{transition:none!important}
+}
