@@ -37,7 +37,7 @@ test("all public pages declare French as their default language and have mobile 
   for (const page of ["index.html", "products.html", "about.html", "distributors.html", "contact.html"]) {
     const html = await readFile(new URL(`../${page}`, import.meta.url), "utf8");
     assert.match(html, /<html lang="fr">/i, `${page} must default to French`);
-    assert.match(html, /name="viewport" content="width=device-width,\\s*initial-scale=1"/i, `${page} must declare a mobile viewport`);
+    assert.match(html, /name="viewport" content="width=device-width,[^"]*initial-scale=1"/i, `${page} must declare a mobile viewport`);
   }
 });
 test("responsive stylesheet prevents horizontal overflow and provides phone navigation layout", async () => {
