@@ -210,3 +210,33 @@ test("header hides on downward scroll and returns on upward scroll", async () =>
   assert.match(js, /currentScrollY\s*<\s*lastScrollY/);
   assert.match(css, /\.site-header\.is-hidden/);
 });
+
+
+test("high-contrast design tokens protect small text and key controls", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /--gold-text:\s*#80611f/i);
+  assert.match(css, /--blue-strong:\s*#23458f/i);
+  assert.match(css, /background:#128c7e/i);
+  assert.match(css, /scroll-padding-top:96px/i);
+  assert.match(css, /env\(safe-area-inset-bottom\)/i);
+});
+
+test("the hero identifies both the company and DOSH range at first glance", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
+  assert.match(hero, /RAVUNO GROUP/);
+  assert.match(hero, /DOSH, le savon polyvalent/i);
+  assert.match(hero, /DOSH, multipurpose soap/i);
+  assert.match(hero, /1 kg bleu ciel/i);
+  assert.match(hero, /1 kg blanc/i);
+  assert.match(hero, /800 g/i);
+});
+
+test("distribution uses a distinct light-blue surface with dark readable copy", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.distribution-section\{[^}]*background:var\(--blue-mist\)/s);
+  assert.match(css, /\.distribution-form\{[^}]*background:var\(--white\)/s);
+});
