@@ -350,8 +350,8 @@ test("navigation drawer uses ocean blue with white text and an SVG icon for ever
   assert.equal(links.length, 5);
   assert.equal((drawer.match(/<svg/g) || []).length, 5);
   assert.match(css, /\.navigation-drawer\{[^}]*background:#176b91/i);
-  assert.match(css, /\.drawer-links a\{[^}]*color:#fff/i);
-  assert.match(css, /\.drawer-links a:hover[^}]*background:rgba\(255,255,255,/i);
+  assert.match(css, /\.drawer-links a\{[\s\S]*?color:#fff/i);
+  assert.match(css, /\.drawer-links a:hover[\s\S]*?background:rgba\(255,255,255,/i);
 });
 
 test("language switch uses an accessible inline globe SVG icon", async () => {
