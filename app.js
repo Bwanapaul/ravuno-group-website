@@ -20,7 +20,7 @@ if (typeof document !== "undefined") {
   const translate = () => {
     document.documentElement.lang = language;
     document.querySelectorAll("[data-fr][data-en]").forEach(node => {
-      node.textContent = node.dataset[language];
+      node.innerHTML = node.dataset[language];
     });
     document.querySelectorAll(".language-switch").forEach(button => {
       button.textContent = language === "fr" ? "EN" : "FR";
