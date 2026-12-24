@@ -270,3 +270,15 @@ test("primary mobile controls meet the 44-pixel touch-target baseline", async ()
   assert.match(css, /\.language-switch\{min-width:44px;min-height:44px\}/i);
   assert.match(css, /\.quantity input\{[^}]*height:44px/i);
 });
+
+
+test("gold display accents and secondary labels remain legible on their actual surfaces", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.hero h1 em,.distribution-copy h2 em\{color:var\(--gold-text\)\}/i);
+  assert.match(css, /\.intro-section \.intro-content h2 em\{color:#f0d9a5\}/i);
+  assert.match(css, /\.hero-art-caption\{color:#59636f\}/i);
+  assert.match(css, /\.product-visual-label\{opacity:1\}/i);
+  assert.match(css, /\.distribution-form input\{border-bottom-color:#7f8da0\}/i);
+  assert.match(css, /\.contact-links \.contact-arrow\{[^}]*color:#59636f/i);
+});
