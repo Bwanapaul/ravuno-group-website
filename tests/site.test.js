@@ -107,7 +107,7 @@ test("mobile navigation remains visible and blue accents are used beyond navy", 
   assert.match(css, /--blue-ice:\s*#e8f3fb/i);
   assert.match(css, /--blue-cobalt:\s*#2856a5/i);
   assert.match(css, /\.primary-navigation\{order:3;[^}]*overflow-x:auto/s);
-  assert.match(css, /background:var\\(--blue-mist\\)/);
+  assert.match(css, /background:var\(--blue-mist\)/);
 });
 
 test("legacy page URLs redirect to the relevant landing page section", async () => {
