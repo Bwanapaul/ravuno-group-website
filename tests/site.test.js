@@ -54,3 +54,12 @@ test("product enquiry labels retain their input controls when switching language
   assert.match(html, /<span data-fr="Quantité" data-en="Quantity">Quantité<\/span>\s*<input/);
   assert.doesNotMatch(html, /<label data-fr="Quantité"/);
 });
+
+test("French product names are used in French WhatsApp enquiries", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../products.html", import.meta.url), "utf8");
+  assert.match(html, /data-product-fr="DOSH 1 kg – Bleu ciel"/);
+  assert.match(html, /data-product-fr="DOSH 1 kg – Blanc"/);
+  assert.match(html, /data-product-fr="DOSH 800 g"/);
+  assert.doesNotMatch(html, /data-product="DOSH 1kg Sky Blue"/);
+});
