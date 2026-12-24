@@ -100,6 +100,16 @@ test("visual system defines restrained charcoal, pure white, blue and limited go
   assert.match(css, /\.distribution/);
 });
 
+test("mobile navigation remains visible and blue accents are used beyond navy", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /--blue-sky:\s*#9ed4ef/i);
+  assert.match(css, /--blue-ice:\s*#e8f3fb/i);
+  assert.match(css, /--blue-cobalt:\s*#2856a5/i);
+  assert.match(css, /\.primary-navigation\\{display:flex;[^}]*overflow-x:auto/s);
+  assert.match(css, /background:var\\(--blue-mist\\)/);
+});
+
 test("legacy page URLs redirect to the relevant landing page section", async () => {
   const { readFile } = await import("node:fs/promises");
   for (const [page, anchor] of [["products.html", "#dosh"], ["about.html", "#entreprise"], ["distributors.html", "#distribution"], ["contact.html", "#distribution"]]) {
