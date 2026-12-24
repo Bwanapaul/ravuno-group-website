@@ -359,7 +359,8 @@ test("navigation drawer uses a soft translucent muted-blue surface with white te
 test("company section keeps its original corner treatment", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.intro-section\{[\s\S]*?border-radius:132px 0 132px 0;/);\n  assert.match(css, /\.intro-section\{border-radius:0 0 76px 0\}/);
+  assert.match(css, /\.intro-section\{[\s\S]*?border-radius:132px 0 132px 0;/);
+  assert.match(css, /\.intro-section\{border-radius:0 0 76px 0\}/);
 });
 
 test("language switch uses an accessible inline globe SVG icon", async () => {
