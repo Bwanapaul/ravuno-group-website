@@ -57,7 +57,7 @@ test("product enquiry labels retain their input controls when switching language
 
 test("French product names are used in French WhatsApp enquiries", async () => {
   const { readFile } = await import("node:fs/promises");
-  const html = await readFile(new URL("../products.html", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /data-product-fr="DOSH 1 kg – Bleu ciel"/);
   assert.match(html, /data-product-fr="DOSH 1 kg – Blanc"/);
   assert.match(html, /data-product-fr="DOSH 800 g"/);
