@@ -510,3 +510,25 @@ input:focus-visible{
  .product-order-button{width:100%;justify-content:space-between}
 }
 @media(prefers-reduced-motion:reduce){.product-order-button{transition:none}}
+
+
+/* Refined contact destination: cloud-blue, softly inset and rounded on every corner. */
+.contact-section{
+  background:#e8f3fb;
+  border-radius:48px;
+  margin:0 clamp(16px,3vw,44px);
+  padding:clamp(58px,7vw,96px) var(--gutter);
+  overflow:hidden;
+}
+.contact-links{border-top-color:rgba(20,45,112,.18)}
+.contact-links>a,.contact-location{border-bottom-color:rgba(20,45,112,.18)}
+.contact-links small,.contact-location small{color:#23458f}
+.contact-links strong,.contact-location strong{color:#142d70}
+.contact-links .contact-arrow{color:#536b89}
+@media(max-width:760px){
+  .contact-section{
+    margin:0 12px;
+    padding:44px 22px 48px;
+    border-radius:30px;
+  }
+}
