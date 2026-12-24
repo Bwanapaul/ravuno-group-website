@@ -452,3 +452,15 @@ input:focus-visible{
 .hero-bottomline{color:#59636f}
 .drawer-toggle{border-color:#7f8da0}
 .quantity input{border:1px solid #7f8da0}
+
+
+/* Touch ergonomics and focus visibility across both light and dark surfaces. */
+.drawer-toggle{width:44px;height:44px}
+.language-switch{min-width:44px;min-height:44px}
+.quantity input{height:44px}
+.intro-section a:focus-visible{outline-color:#fff}
+.whatsapp-float:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:3px;
+  box-shadow:0 0 0 6px var(--blue-strong);
+}
