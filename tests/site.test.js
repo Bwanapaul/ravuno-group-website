@@ -241,3 +241,13 @@ test("distribution uses a distinct light-blue surface with dark readable copy", 
   assert.match(css, /\.distribution-section\{[^}]*background:var\(--blue-mist\)/s);
   assert.match(css, /\.distribution-form\{[^}]*background:var\(--white\)/s);
 });
+
+
+test("dark company feature keeps both white and gold typography above AA contrast", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /background:linear-gradient\(122deg,#23458f 0%,#1b397d 52%,#142d70 100%\)/i);
+  assert.match(css, /\.intro-section \.section-label\{color:#fff\}/i);
+  assert.match(css, /\.intro-section \.intro-content \.overline\{color:#f0d9a5\}/i);
+  assert.match(css, /\.distribution-copy \.overline\{color:var\(--gold-text\)\}/i);
+});
