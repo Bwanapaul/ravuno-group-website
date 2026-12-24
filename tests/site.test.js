@@ -341,7 +341,7 @@ test("contact section is a sapphire-blue inset panel with four rounded corners",
   assert.match(css, /\.contact-section\{[^}]*background:#2856a5[^}]*border-radius:48px[^}]*margin:0 clamp\(16px,3vw,44px\)/s);
 });
 
-test("navigation drawer uses ocean blue with white text and an SVG icon for every destination", async () => {
+test("navigation drawer uses a soft translucent muted-blue surface with white text and an SVG icon for every destination", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
@@ -349,9 +349,17 @@ test("navigation drawer uses ocean blue with white text and an SVG icon for ever
   const links = drawer.match(/<a href=/g) || [];
   assert.equal(links.length, 5);
   assert.equal((drawer.match(/<svg/g) || []).length, 5);
-  assert.match(css, /\.navigation-drawer\{[^}]*background:#176b91/i);
+  assert.match(css, /\.navigation-drawer\{[^}]*background:rgba\(47,91,132,\.78\)/i);
+  assert.match(css, /backdrop-filter:blur\(14px\)/i);
+  assert.match(css, /border-radius:14px/i);
   assert.match(css, /\.drawer-links a\{[\s\S]*?color:#fff/i);
   assert.match(css, /\.drawer-links a:hover[\s\S]*?background:rgba\(255,255,255,/i);
+});
+
+test("company section keeps its original corner treatment", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /\.intro-section\{border-radius:132px 0 132px 0\}/);
 });
 
 test("language switch uses an accessible inline globe SVG icon", async () => {
