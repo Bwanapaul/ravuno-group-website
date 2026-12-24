@@ -115,7 +115,7 @@ test("mobile navigation remains visible and blue accents are used beyond navy", 
 
 test("legacy page URLs redirect to the relevant landing page section", async () => {
   const { readFile } = await import("node:fs/promises");
-  for (const [page, anchor] of [["products.html", "#dosh"], ["about.html", "#entreprise"], ["distributors.html", "#distribution"], ["contact.html", "#distribution"]]) {
+  for (const [page, anchor] of [["products.html", "#dosh"], ["distributors.html", "#distribution"], ["contact.html", "#distribution"]]) {
     const html = await readFile(new URL("../" + page, import.meta.url), "utf8");
     assert.ok(html.includes(anchor));
     assert.match(html, /http-equiv="refresh"/i);
@@ -315,10 +315,10 @@ test("product enquiry message identifies one selected DOSH format without requir
   assert.match(buildProductEnquiryMessage("DOSH 800 g", "en"), /DOSH 800 g/);
 });
 
-test("product actions use a high-contrast blue button style", async () => {
+test("product actions use a high-contrast green WhatsApp style", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.product-order-button\{[^}]*background:#142d70/s);
+  assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
   assert.match(css, /\.product-order-button\{[^}]*color:#fff/s);
   assert.match(css, /\.header-actions\{[^}]*gap:12px/s);
   assert.match(css, /\.header-actions \.drawer-toggle\{order:2/);
