@@ -1,4 +1,4 @@
-export const READ_MORE_THRESHOLD = 220;
+export const READ_MORE_THRESHOLD = 320;
 export function shouldShowReadMore(text, threshold = READ_MORE_THRESHOLD) {
   return String(text ?? "").replace(/\s+/g, " ").trim().length > threshold;
 }
