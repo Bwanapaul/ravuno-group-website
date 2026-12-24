@@ -262,7 +262,7 @@ test("small footer text and essential control boundaries retain visible contrast
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /\.footer-bottom\{color:#59636f\}/i);
   assert.match(css, /\.hero-bottomline\{color:#59636f\}/i);
-  assert.match(css, /\.drawer-toggle\{[^}]*border-color:#7f8da0/i);
+  assert.match(css, /\.header-actions \.drawer-toggle\{[^}]*border:0[^}]*background:transparent[^}]*box-shadow:none/i);
   assert.match(css, /\.quantity input\{[^}]*border:1px solid #7f8da0/i);
 });
 
@@ -370,4 +370,11 @@ test("language switch uses an accessible inline globe SVG icon", async () => {
   assert.match(language, /<svg/);
   assert.match(language, /<use href="#icon-globe"/);
   assert.match(html, /<symbol id="icon-globe"/);
+});
+
+
+test("hamburger menu control has no visible square boundary", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.header-actions \.drawer-toggle\{[^}]*border:0[^}]*background:transparent[^}]*box-shadow:none/i);
 });
