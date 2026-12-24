@@ -263,3 +263,7 @@ svg{display:block}
 @media(prefers-reduced-motion:reduce){
  .navigation-drawer,.drawer-backdrop{transition:none}
 }
+
+.hero .button-light{background:var(--blue-cobalt);color:var(--white)}
+.distribution-points>span{color:var(--charcoal)}
+.distribution-points svg{color:var(--blue-cobalt)}
