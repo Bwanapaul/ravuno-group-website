@@ -379,3 +379,65 @@ test("hamburger menu control has no visible square boundary", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /\.header-actions \.drawer-toggle\{[^}]*border:0[^}]*background:transparent[^}]*box-shadow:none/i);
 });
+
+
+test("product WhatsApp actions use the WhatsApp icon and green treatment", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
+  assert.equal((products.match(/data-order-product=/g) || []).length, 3);
+  assert.equal((products.match(/<use href="#icon-whatsapp"\/>/g) || []).length, 3);
+  assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
+  assert.match(css, /\.product-order-button\{[^}]*color:#fff/s);
+});
+
+test("Read More is hidden for short copy and opens a real company detail page when copy grows", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const detail = await readFile(new URL("../about.html", import.meta.url), "utf8");
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  assert.match(html, /data-read-more[^>]*hidden/);
+  assert.match(html, /href="about\.html"/);
+  assert.match(js, /READ_MORE_THRESHOLD/);
+  assert.match(js, /shouldShowReadMore/);
+  assert.match(detail, /data-about-full-story/);
+  assert.doesNotMatch(detail, /http-equiv="refresh"/i);
+});
+
+test("gallery is separate from DOSH product cards and waits for real uploaded photographs", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const gallery = html.slice(html.indexOf('id="gallery"') - 120, html.indexOf('id="gallery"') + 2200);
+  assert.match(gallery, /class="gallery-section"/);
+  assert.match(gallery, /hidden/);
+  assert.match(gallery, /data-gallery-track/);
+  assert.match(gallery, /data-gallery-prev/);
+  assert.match(gallery, /data-gallery-next/);
+  assert.match(html, /data-gallery-nav[^>]*hidden/);
+  assert.match(js, /data-gallery-slide/);
+  assert.match(js, /5500/);
+  const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
+  assert.doesNotMatch(products, /data-gallery-slide/);
+});
+
+test("About section has an optional staff-photo area that stays hidden until real profiles are added", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const intro = html.slice(html.indexOf('<section class="intro-section"'), html.indexOf('<section class="gallery-section"'));
+  assert.match(intro, /data-company-people[^>]*hidden/);
+  assert.match(intro, /data-company-people-grid/);
+});
+
+test("subtle scroll reveals respect the reduced-motion preference", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(html, /data-reveal/);
+  assert.match(js, /IntersectionObserver/);
+  assert.match(js, /prefers-reduced-motion/);
+  assert.match(css, /body\.motion-ready\s+\[data-reveal\]/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+});
