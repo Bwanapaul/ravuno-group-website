@@ -1,83 +1,135 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="RAVUNO GROUP, basé à Maramvya, Bujumbura. Découvrez DOSH, notre savon polyvalent.">
-<title>RAVUNO GROUP — DOSH</title>
+<meta name="description" content="RAVUNO GROUP, basé à Maramvya, Bujumbura. Découvrez DOSH, notre savon polyvalent, en trois présentations.">
+<title>RAVUNO GROUP — DOSH, savon polyvalent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-<div class="masthead">
-  <a class="wordmark" href="#top" aria-label="RAVUNO GROUP"><span class="wordmark-symbol">R</span><span>RAVUNO <b>GROUP</b></span></a>
-  <button class="language-switch" type="button" aria-label="Passer en anglais">EN</button>
-</div>
-<section class="opening" id="top">
-  <div class="opening-copy">
-    <p class="eyebrow" data-fr="MAR AMVYA · BUJUMBURA · BURUNDI" data-en="MARAMVYA · BUJUMBURA · BURUNDI">MARAMVYA · BUJUMBURA · BURUNDI</p>
-    <h1 data-fr="L’essentiel, avec simplicité." data-en="Everyday essentials, simply made.">L’essentiel, avec simplicité.</h1>
-    <p class="intro" data-fr="RAVUNO GROUP présente DOSH, son savon polyvalent pensé pour accompagner les gestes du quotidien." data-en="RAVUNO GROUP presents DOSH, its multipurpose soap for everyday routines.">RAVUNO GROUP présente DOSH, son savon polyvalent pensé pour accompagner les gestes du quotidien.</p>
-    <a class="underlink" href="#dosh" data-fr="Découvrir la gamme" data-en="Discover the range">Découvrir la gamme <span aria-hidden="true">↘</span></a>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.4-4.9a8.4 8.4 0 1 1 16.1-3.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.2 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.6 1 1.5 1.8 2.6 2.3.3.1.5.1.7-.1l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.2.7-2 .6-1.1-.1-2.5-.8-3.8-1.9-1.4-1.2-2.4-2.7-2.7-3.9-.3-1 .1-2 .5-2.8Z" fill="currentColor"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10.1c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M7 3.8h3l1.5 4-2 1.7a15 15 0 0 0 5 5l1.7-2 4 1.5v3c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 5 5.8c0-1.1.9-2 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-box" viewBox="0 0 24 24"><path d="m12 3 8 4.2v9.5L12 21l-8-4.3V7.2L12 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m4.5 7.4 7.5 4 7.5-4M12 11.4V21M8 5.1l8 4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="RAVUNO GROUP — accueil"><span class="brand-mark">R</span><span class="brand-name">RAVUNO <b>GROUP</b></span></a>
+  <nav class="primary-navigation" aria-label="Navigation principale">
+    <a href="#top" data-fr="Accueil" data-en="Home">Accueil</a>
+    <a href="#entreprise" data-fr="L’entreprise" data-en="Company">L’entreprise</a>
+    <a href="#dosh" data-fr="DOSH" data-en="DOSH">DOSH</a>
+    <a href="#distribution" data-fr="Distribution" data-en="Distribution">Distribution</a>
+    <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+    <button class="language-switch" type="button" aria-label="Passer en anglais">EN</button>
+    <a class="header-whatsapp" href="https://wa.me/25764220115" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RAVUNO GROUP">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg><span>WhatsApp</span>
+    </a>
   </div>
-  <div class="opening-mark" aria-label="DOSH savon polyvalent">
-    <span class="opening-mark-small">RAVUNO GROUP PRÉSENTE</span>
-    <strong>DOSH</strong>
-    <span class="opening-rule"></span>
-    <span class="opening-mark-caption" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span>
-  </div>
-  <span class="opening-index">01 — 03</span>
-</section>
-
-<section class="company" id="entreprise">
-  <div class="section-kicker"><span>01</span><span data-fr="L’ENTREPRISE" data-en="THE COMPANY">L’ENTREPRISE</span></div>
-  <div class="company-copy">
-    <h2 data-fr="Ancrés au Burundi. Tournés vers le quotidien." data-en="Rooted in Burundi. Focused on everyday needs.">Ancrés au Burundi. Tournés vers le quotidien.</h2>
-    <p data-fr="Basé à Maramvya, Bujumbura, RAVUNO GROUP développe et distribue des produits utiles au quotidien. DOSH est notre gamme de savon polyvalent." data-en="Based in Maramvya, Bujumbura, RAVUNO GROUP develops and distributes useful everyday products. DOSH is our multipurpose soap range.">Basé à Maramvya, Bujumbura, RAVUNO GROUP développe et distribue des produits utiles au quotidien. DOSH est notre gamme de savon polyvalent.</p>
-  </div>
-  <div class="company-signoff">RAVUNO <span>GROUP</span></div>
-</section>
-
-<section class="products" id="dosh">
-  <div class="section-kicker"><span>02</span><span data-fr="LA GAMME DOSH" data-en="THE DOSH RANGE">LA GAMME DOSH</span></div>
-  <div class="products-heading">
-    <h2 data-fr="Trois présentations." data-en="Three formats.">Trois présentations.</h2>
-    <p data-fr="Choisissez les formats qui vous intéressent. Indiquez les quantités et transmettez-nous votre demande." data-en="Choose the formats you are interested in. Add quantities and send us your enquiry.">Choisissez les formats qui vous intéressent. Indiquez les quantités et transmettez-nous votre demande.</p>
-  </div>
-  <div class="product-list">
-    <div class="product-line">
-      <span class="product-number">01</span><div class="product-name"><strong>DOSH</strong><span data-fr="Savon polyvalent" data-en="Multipurpose soap">Savon polyvalent</span></div><span class="product-detail" data-fr="1 kg · Bleu ciel" data-en="1 kg · Sky blue">1 kg · Bleu ciel</span><label class="quantity"><span data-fr="Qté" data-en="Qty">Qté</span><input type="number" min="0" max="999" step="1" value="0" inputmode="numeric" data-product="DOSH 1 kg – Bleu ciel" data-product-fr="DOSH 1 kg – Bleu ciel" data-product-en="DOSH 1 kg – Sky blue"></label>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span data-fr="MAR AMVYA · BUJUMBURA · BURUNDI" data-en="MARAMVYA · BUJUMBURA · BURUNDI">MARAMVYA · BUJUMBURA · BURUNDI</span></p>
+      <h1 data-fr="Le savon polyvalent pensé pour le <em>quotidien.</em>" data-en="Multipurpose soap for <em>everyday life.</em>">Le savon polyvalent pensé pour le <em>quotidien.</em></h1>
+      <p class="hero-intro" data-fr="Découvrez DOSH, la gamme de savon polyvalent de RAVUNO GROUP, disponible en trois présentations." data-en="Discover DOSH, RAVUNO GROUP’s multipurpose soap range, available in three formats.">Découvrez DOSH, la gamme de savon polyvalent de RAVUNO GROUP, disponible en trois présentations.</p>
+      <div class="hero-actions">
+        <a class="button button-light" href="#dosh"><span data-fr="Explorer DOSH" data-en="Explore DOSH">Explorer DOSH</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        <a class="hero-text-link" href="https://wa.me/25764220115" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-label="WhatsApp"><use href="#icon-whatsapp"/></svg><span data-fr="Nous écrire" data-en="Message us">Nous écrire</span></a>
+      </div>
     </div>
-    <div class="product-line">
-      <span class="product-number">02</span><div class="product-name"><strong>DOSH</strong><span data-fr="Savon polyvalent" data-en="Multipurpose soap">Savon polyvalent</span></div><span class="product-detail" data-fr="1 kg · Blanc" data-en="1 kg · White">1 kg · Blanc</span><label class="quantity"><span data-fr="Qté" data-en="Qty">Qté</span><input type="number" min="0" max="999" step="1" value="0" inputmode="numeric" data-product="DOSH 1 kg – Blanc" data-product-fr="DOSH 1 kg – Blanc" data-product-en="DOSH 1 kg – White"></label>
+    <div class="hero-art" aria-label="DOSH, savon polyvalent">
+      <div class="hero-art-orbit orbit-one"></div><div class="hero-art-orbit orbit-two"></div>
+      <div class="hero-art-inner">
+        <span class="hero-art-overline">RAVUNO GROUP</span>
+        <span class="hero-art-name">DOSH</span>
+        <span class="hero-art-divider"></span>
+        <span class="hero-art-subtitle" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span>
+        <span class="hero-art-formats">1 KG&nbsp;&nbsp;·&nbsp;&nbsp;800 G</span>
+      </div>
+      <span class="hero-art-caption" data-fr="LA GAMME DOSH" data-en="THE DOSH RANGE">LA GAMME DOSH</span>
     </div>
-    <div class="product-line">
-      <span class="product-number">03</span><div class="product-name"><strong>DOSH</strong><span data-fr="Savon polyvalent" data-en="Multipurpose soap">Savon polyvalent</span></div><span class="product-detail">800 g</span><label class="quantity"><span data-fr="Qté" data-en="Qty">Qté</span><input type="number" min="0" max="999" step="1" value="0" inputmode="numeric" data-product="DOSH 800 g" data-product-fr="DOSH 800 g" data-product-en="DOSH 800 g"></label>
-    </div>
-  </div>
-  <div class="product-enquiry"><span id="order-summary" data-fr="Sélectionnez les quantités souhaitées." data-en="Select the quantities you need.">Sélectionnez les quantités souhaitées.</span><button class="text-button" id="send-order" type="button" disabled><span data-fr="Envoyer la demande" data-en="Send enquiry">Envoyer la demande</span><span aria-hidden="true">↗</span></button></div>
-</section>
+    <div class="hero-bottomline"><span>01 / RAVUNO GROUP</span><span data-fr="UN PRODUIT POUR LE QUOTIDIEN" data-en="MADE FOR EVERYDAY NEEDS">UN PRODUIT POUR LE QUOTIDIEN</span></div>
+  </section>
 
-<section class="distribution" id="distribution">
-  <div class="section-kicker"><span>03</span><span data-fr="DISTRIBUTION" data-en="DISTRIBUTION">DISTRIBUTION</span></div>
-  <div class="distribution-copy">
-    <h2 data-fr="Faisons grandir le réseau DOSH." data-en="Let's grow the DOSH network.">Faisons grandir le réseau DOSH.</h2>
-    <p data-fr="Vous souhaitez distribuer DOSH dans votre région ? Présentez-nous votre activité." data-en="Interested in distributing DOSH in your area? Tell us about your business.">Vous souhaitez distribuer DOSH dans votre région ? Présentez-nous votre activité.</p>
-  </div>
-  <form id="distributor-form" class="distribution-form">
-    <label for="dist-name" data-fr="Nom complet" data-en="Full name">Nom complet</label><input id="dist-name" name="name" autocomplete="name" required>
-    <label for="dist-town" data-fr="Ville / localité" data-en="Town / area">Ville / localité</label><input id="dist-town" name="town" required>
-    <label for="dist-phone" data-fr="Téléphone" data-en="Phone">Téléphone</label><input id="dist-phone" name="phone" type="tel" autocomplete="tel" required>
-    <label for="dist-volume" data-fr="Cartons par semaine" data-en="Cartons per week">Cartons par semaine</label><input id="dist-volume" name="volume" type="number" min="1" required>
-    <button class="text-button submit-button" type="submit"><span data-fr="Envoyer sur WhatsApp" data-en="Send via WhatsApp">Envoyer sur WhatsApp</span><span aria-hidden="true">↗</span></button>
-    <p class="form-note" data-fr="Vos coordonnées servent uniquement à répondre à votre demande de distribution." data-en="Your details are used only to respond to your distribution enquiry.">Vos coordonnées servent uniquement à répondre à votre demande de distribution.</p>
-  </form>
-</section>
-<footer class="footer">
-  <a class="wordmark footer-wordmark" href="#top"><span class="wordmark-symbol">R</span><span>RAVUNO <b>GROUP</b></span></a>
-  <div class="footer-details"><span>Maramvya, Bujumbura · Burundi</span><a href="tel:+25764220115">+257 64 22 01 15</a><a href="mailto:info@ravunogroup.com">info@ravunogroup.com</a></div>
+  <section class="intro-section" id="entreprise">
+    <div class="section-label"><span class="section-label-number">01</span><span data-fr="QUI NOUS SOMMES" data-en="WHO WE ARE">QUI NOUS SOMMES</span></div>
+    <div class="intro-content">
+      <p class="overline" data-fr="RAVUNO GROUP · BURUNDI" data-en="RAVUNO GROUP · BURUNDI">RAVUNO GROUP · BURUNDI</p>
+      <h2 data-fr="Une entreprise ancrée ici, au service des besoins de tous les jours." data-en="A company rooted here, focused on everyday needs.">Une entreprise ancrée ici, au service des besoins de tous les jours.</h2>
+      <p class="body-copy" data-fr="Basé à Maramvya, Bujumbura, RAVUNO GROUP développe et distribue des produits destinés au quotidien. DOSH est notre gamme de savon polyvalent." data-en="Based in Maramvya, Bujumbura, RAVUNO GROUP develops and distributes everyday products. DOSH is our multipurpose soap range.">Basé à Maramvya, Bujumbura, RAVUNO GROUP développe et distribue des produits destinés au quotidien. DOSH est notre gamme de savon polyvalent.</p>
+      <a class="inline-link" href="#contact"><span data-fr="Entrer en relation" data-en="Get in touch">Entrer en relation</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+    </div>
+    <div class="intro-aside"><span class="aside-big">BUJUMBURA</span><span class="aside-small">BURUNDI</span><svg viewBox="0 0 24 24" aria-label="Location"><use href="#icon-pin"/></svg><span class="aside-note" data-fr="Nos racines à Maramvya" data-en="Our home in Maramvya">Nos racines à Maramvya</span></div>
+  </section>
+
+  <section class="range-section" id="dosh">
+    <div class="range-top">
+      <div class="section-label"><span class="section-label-number">02</span><span data-fr="DÉCOUVRIR DOSH" data-en="DISCOVER DOSH">DÉCOUVRIR DOSH</span></div>
+      <p class="range-top-note" data-fr="La gamme, en un coup d’œil." data-en="The range, at a glance.">La gamme, en un coup d’œil.</p>
+    </div>
+    <div class="range-heading">
+      <h2 data-fr="Trois formats.<br><em>Une même gamme.</em>" data-en="Three formats.<br><em>One range.</em>">Trois formats.<br><em>Une même gamme.</em></h2>
+      <p class="body-copy" data-fr="Retrouvez les différentes présentations de DOSH. Sélectionnez les quantités qui vous intéressent et envoyez-nous votre demande." data-en="Explore the available DOSH formats. Select the quantities you need and send us your enquiry.">Retrouvez les différentes présentations de DOSH. Sélectionnez les quantités qui vous intéressent et envoyez-nous votre demande.</p>
+    </div>
+    <div class="product-grid">
+      <article class="product-card">
+        <div class="product-visual visual-blue"><span class="product-visual-label">DOSH / 01</span><div class="soap-mark"><span>DOSH</span><small>1 KG</small></div><span class="visual-caption" data-fr="BLEU CIEL" data-en="SKY BLUE">BLEU CIEL</span></div>
+        <div class="product-meta"><div><span class="product-type" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span><h3>DOSH 1 kg</h3><p data-fr="Bleu ciel" data-en="Sky blue">Bleu ciel</p></div><label class="quantity"><span data-fr="Quantité" data-en="Quantity">Quantité</span><input type="number" min="0" max="999" step="1" value="0" inputmode="numeric" data-product="DOSH 1 kg – Bleu ciel" data-product-fr="DOSH 1 kg – Bleu ciel" data-product-en="DOSH 1 kg – Sky blue"></label></div>
+      </article>
+      <article class="product-card">
+        <div class="product-visual visual-white"><span class="product-visual-label">DOSH / 02</span><div class="soap-mark"><span>DOSH</span><small>1 KG</small></div><span class="visual-caption" data-fr="BLANC" data-en="WHITE">BLANC</span></div>
+        <div class="product-meta"><div><span class="product-type" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span><h3>DOSH 1 kg</h3><p data-fr="Blanc" data-en="White">Blanc</p></div><label class="quantity"><span data-fr="Quantité" data-en="Quantity">Quantité</span><input type="number" min="0" max="999" step="1" value="0" inputmode="numeric" data-product="DOSH 1 kg – Blanc" data-product-fr="DOSH 1 kg – Blanc" data-product-en="DOSH 1 kg – White"></label></div>
+      </article>
+      <article class="product-card">
+        <div class="product-visual visual-ivory"><span class="product-visual-label">DOSH / 03</span><div class="soap-mark"><span>DOSH</span><small>800 G</small></div><span class="visual-caption" data-fr="FORMAT 800 G" data-en="800 G FORMAT">FORMAT 800 G</span></div>
+        <div class="product-meta"><div><span class="product-type" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span><h3>DOSH 800 g</h3><p data-fr="Format 800 g" data-en="800 g format">Format 800 g</p></div><label class="quantity"><span data-fr="Quantité" data-en="Quantity">Quantité</span><input type="number" min="0" max="999" step="1" value="0" inputmode="numeric" data-product="DOSH 800 g" data-product-fr="DOSH 800 g" data-product-en="DOSH 800 g"></label></div>
+      </article>
+    </div>
+    <div class="order-strip"><div><span class="order-icon"><svg viewBox="0 0 24 24" aria-label="Product enquiry"><use href="#icon-box"/></svg></span><span id="order-summary" data-fr="Sélectionnez les quantités souhaitées." data-en="Select the quantities you need.">Sélectionnez les quantités souhaitées.</span></div><button class="button button-blue" id="send-order" type="button" disabled><span data-fr="Envoyer la demande" data-en="Send enquiry">Envoyer la demande</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+  </section>
+
+  <section class="distribution-section" id="distribution">
+    <div class="section-label section-label-light"><span class="section-label-number">03</span><span data-fr="DÉVELOPPEMENT & DISTRIBUTION" data-en="GROWTH & DISTRIBUTION">DÉVELOPPEMENT & DISTRIBUTION</span></div>
+    <div class="distribution-content">
+      <div class="distribution-copy"><p class="overline" data-fr="PARTENAIRES DOSH" data-en="DOSH PARTNERS">PARTENAIRES DOSH</p><h2 data-fr="Faisons avancer DOSH, <em>ensemble.</em>" data-en="Let's move DOSH forward, <em>together.</em>">Faisons avancer DOSH, <em>ensemble.</em></h2><p data-fr="Vous êtes commerçant ou distributeur et souhaitez proposer DOSH dans votre région ? Parlons de votre projet." data-en="Are you a retailer or distributor interested in offering DOSH in your area? Tell us about your plans.">Vous êtes commerçant ou distributeur et souhaitez proposer DOSH dans votre région ? Parlons de votre projet.</p><div class="distribution-points"><span><svg viewBox="0 0 24 24" aria-label="Retailer"><use href="#icon-store"/></svg><span data-fr="Commerçants" data-en="Retailers">Commerçants</span></span><span><svg viewBox="0 0 24 24" aria-label="Distribution"><use href="#icon-box"/></svg><span data-fr="Distributeurs" data-en="Distributors">Distributeurs</span></span></div></div>
+      <form id="distributor-form" class="distribution-form">
+        <p class="form-heading" data-fr="Parlez-nous de votre activité." data-en="Tell us about your business.">Parlez-nous de votre activité.</p>
+        <label for="dist-name" data-fr="Nom complet" data-en="Full name">Nom complet</label><input id="dist-name" name="name" autocomplete="name" required>
+        <label for="dist-town" data-fr="Ville / localité" data-en="Town / area">Ville / localité</label><input id="dist-town" name="town" required>
+        <label for="dist-phone" data-fr="Téléphone" data-en="Phone">Téléphone</label><input id="dist-phone" name="phone" type="tel" autocomplete="tel" required>
+        <label for="dist-volume" data-fr="Cartons par semaine" data-en="Cartons per week">Cartons par semaine</label><input id="dist-volume" name="volume" type="number" min="1" required>
+        <button class="button button-light form-submit" type="submit"><span data-fr="Envoyer sur WhatsApp" data-en="Send via WhatsApp">Envoyer sur WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></button>
+        <p class="form-note" data-fr="Vos coordonnées servent uniquement à répondre à votre demande." data-en="Your details are used only to respond to your enquiry.">Vos coordonnées servent uniquement à répondre à votre demande.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-heading"><div class="section-label"><span class="section-label-number">04</span><span data-fr="NOUS JOINDRE" data-en="CONTACT">NOUS JOINDRE</span></div><h2 data-fr="Parlons de <em>DOSH.</em>" data-en="Let's talk <em>DOSH.</em>">Parlons de <em>DOSH.</em></h2><p class="body-copy" data-fr="Pour toute demande sur nos produits, la disponibilité ou la distribution, contactez directement notre équipe." data-en="For product, availability or distribution enquiries, contact our team directly.">Pour toute demande sur nos produits, la disponibilité ou la distribution, contactez directement notre équipe.</p></div>
+    <div class="contact-links">
+      <a href="https://wa.me/25764220115" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-label="WhatsApp"><use href="#icon-whatsapp"/></svg><span><small>WHATSAPP</small><strong>+257 64 22 01 15</strong></span><svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="tel:+25764220115"><svg viewBox="0 0 24 24" aria-label="Phone"><use href="#icon-phone"/></svg><span><small data-fr="TÉLÉPHONE" data-en="PHONE">TÉLÉPHONE</small><strong>+257 64 22 01 15</strong></span><svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <a href="mailto:info@ravunogroup.com"><svg viewBox="0 0 24 24" aria-label="Email"><use href="#icon-mail"/></svg><span><small>EMAIL</small><strong>info@ravunogroup.com</strong></span><svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <div class="contact-location"><svg viewBox="0 0 24 24" aria-label="Location"><use href="#icon-pin"/></svg><span><small data-fr="LOCALISATION" data-en="LOCATION">LOCALISATION</small><strong>Maramvya, Bujumbura · Burundi</strong></span></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <a class="brand footer-brand" href="#top" aria-label="RAVUNO GROUP — retour en haut"><span class="brand-mark">R</span><span class="brand-name">RAVUNO <b>GROUP</b></span></a>
+  <p data-fr="Des produits pensés pour le quotidien." data-en="Products for everyday life.">Des produits pensés pour le quotidien.</p>
   <div class="footer-bottom"><span>© <span class="year"></span> RAVUNO GROUP</span><span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span><a href="#top" data-fr="Retour en haut ↑" data-en="Back to top ↑">Retour en haut ↑</a></div>
 </footer>
-</main>
 <script type="module" src="app.js"></script>
-</body></html>
+</body>
+</html>
