@@ -1,6 +1,6 @@
 export const READ_MORE_THRESHOLD = 220;
 export function shouldShowReadMore(text, threshold = READ_MORE_THRESHOLD) {
-  return String(text ?? "").replace(/\\s+/g, " ").trim().length > threshold;
+  return String(text ?? "").replace(/\s+/g, " ").trim().length > threshold;
 }
 export const WHATSAPP_NUMBER = "25764220115";
 export function buildWhatsAppUrl(message, number = WHATSAPP_NUMBER) {
@@ -26,12 +26,20 @@ export function buildDistributorMessage(fields, language = "fr") {
 }
 if (typeof document !== "undefined") {
   let language = "fr";
-  const syncReadMore = () => {\n    const preview = document.querySelector("[data-about-preview]");\n    const link = document.querySelector("[data-read-more]");\n    if (!preview || !link) return;\n    const isLong = shouldShowReadMore(preview.textContent);\n    link.hidden = !isLong;\n    preview.classList.toggle("is-long", isLong);\n  };\n  const translate = () => {
+  const syncReadMore = () => {
+    const preview = document.querySelector("[data-about-preview]");
+    const link = document.querySelector("[data-read-more]");
+    if (!preview || !link) return;
+    const isLong = shouldShowReadMore(preview.textContent);
+    link.hidden = !isLong;
+    preview.classList.toggle("is-long", isLong);
+  };\n  const translate = () => {
     document.documentElement.lang = language;
     document.querySelectorAll("[data-fr][data-en]").forEach(node => {
       node.innerHTML = node.dataset[language];
     });
-    syncReadMore();\n    document.querySelectorAll(".language-switch").forEach(button => {
+    syncReadMore();
+    document.querySelectorAll(".language-switch").forEach(button => {
       const label = button.querySelector("span");
       if (label) label.textContent = language === "fr" ? "EN" : "FR";
       button.setAttribute("aria-label", language === "fr" ? "Passer en anglais" : "Switch to French");
