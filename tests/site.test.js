@@ -151,3 +151,33 @@ test("hero and distributor surfaces use pure white with charcoal text", async ()
   assert.match(css, /\.distribution-section\{[^}]*background:var\(--white\)/s);
   assert.match(css, /\.distribution-section\{[^}]*color:var\(--charcoal\)/s);
 });
+
+
+test("navigation is a compact left popover, not a full-height app drawer", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.navigation-drawer\{[^}]*height:max-content/s);
+  assert.match(css, /\.navigation-drawer\{[^}]*max-height:calc\(100dvh - 100px\)/s);
+  assert.doesNotMatch(css, /\.navigation-drawer\{[^}]*inset:0 auto 0 0/s);
+  assert.match(css, /\.navigation-drawer\{[^}]*width:min\(260px,calc\(100vw - 32px\)\)/s);
+});
+
+test("mobile reading sizes are comfortable and section spacing is restrained", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.hero-intro\{[^}]*font-size:16px/s);
+  assert.match(css, /\.body-copy\{[^}]*font-size:16px/s);
+  assert.match(css, /\.distribution-copy>p:not\(\.overline\)\{[^}]*font-size:16px/s);
+  assert.match(css, /\.intro-section\{padding:72px/s);
+  assert.match(css, /\.range-section\{padding:72px/s);
+  assert.match(css, /\.distribution-section\{padding:72px/s);
+});
+
+test("location is kept in the contact details, not repeated in the middle of the page", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const intro = html.slice(html.indexOf('<section class="intro-section"'), html.indexOf('<section class="range-section"'));
+  assert.doesNotMatch(intro, /intro-aside|Bujumbura|Maramvya|Location/i);
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
+  assert.doesNotMatch(hero, /MARAMVYA|BUJUMBURA|BURUNDI/i);
+});
