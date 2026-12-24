@@ -323,3 +323,20 @@ test("product actions use a high-contrast blue button style", async () => {
   assert.match(css, /\.header-actions\{[^}]*gap:12px/s);
   assert.match(css, /\.header-actions \.drawer-toggle\{order:2/);
 });
+
+
+test("hero removes the redundant range eyebrow and keeps the headline as the first copy element", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
+  assert.doesNotMatch(hero, /RAVUNO GROUP · GAMME DOSH|RAVUNO GROUP · DOSH RANGE/);
+  assert.match(hero, /<div class="hero-copy">\s*<h1/);
+});
+
+test("contact section is a cloud-blue inset panel with four rounded corners", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(html, /<section class="contact-section" id="contact">/);
+  assert.match(css, /\.contact-section\{[^}]*background:#e8f3fb[^}]*border-radius:48px[^}]*margin:0 clamp\(16px,3vw,44px\)/s);
+});
