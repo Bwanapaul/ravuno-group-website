@@ -5,7 +5,7 @@ export function buildWhatsAppUrl(message, number = WHATSAPP_NUMBER) {
 export function buildProductEnquiryMessage(name, language = "fr") {
   const heading = language === "en" ? "Hello RAVUNO GROUP, I would like to enquire about:" : "Bonjour RAVUNO GROUP, je souhaite avoir des informations sur :";
   const ending = language === "en" ? "Please share availability and details. Thank you." : "Merci de me communiquer la disponibilité et les détails. Merci.";
-  return [heading, `- ${name}`, ending].join("\\n");
+  return [heading, `- ${name}`, ending].join("\n");
 }
 export function buildOrderMessage(items, language = "fr") {
   const chosen = items.filter(item => Number.isInteger(item.quantity) && item.quantity > 0);
@@ -31,7 +31,6 @@ if (typeof document !== "undefined") {
       button.textContent = language === "fr" ? "EN" : "FR";
       button.setAttribute("aria-label", language === "fr" ? "Passer en anglais" : "Switch to French");
     });
-    updateOrderSummary();
   };
   const drawer = document.querySelector(".navigation-drawer");
   const drawerToggle = document.querySelector(".drawer-toggle");
