@@ -52,7 +52,7 @@ test("stylesheet includes responsive layouts and avoids a fixed-width page", asy
 test("product quantity labels retain their inputs when switching language", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /data-fr="Qté" data-en="Qty">Qté<\/span><input/);
+  assert.match(html, /data-fr="Quantité" data-en="Quantity">Quantité<\\/span><input/);
   assert.match(html, /data-product-fr="DOSH 1 kg – Bleu ciel"/);
   assert.match(html, /data-product-fr="DOSH 1 kg – Blanc"/);
   assert.match(html, /data-product-fr="DOSH 800 g"/);
@@ -96,7 +96,7 @@ test("visual system defines restrained charcoal, pure white, blue and limited go
   assert.match(css, /--white:\s*#ffffff/i);
   assert.match(css, /--blue:\s*#(?:0c2078|142d70)/i);
   assert.match(css, /--gold:\s*#c[0-9a-f]{5}/i);
-  assert.match(css, /\.hero-panel/);
+  assert.match(css, /\\.hero\\{/);
   assert.match(css, /\.distribution/);
 });
 
