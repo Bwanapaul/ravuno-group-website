@@ -118,3 +118,36 @@ test("legacy page URLs redirect to the relevant landing page section", async () 
     assert.match(html, /http-equiv="refresh"/i);
   }
 });
+
+
+test("navigation lives in a left-side drawer instead of the top header", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(html, /class="drawer-toggle"/);
+  assert.match(html, /class="navigation-drawer"/);
+  assert.doesNotMatch(html, /class="primary-navigation"/);
+  assert.doesNotMatch(html, /class="header-whatsapp"/);
+  assert.match(css, /\.navigation-drawer/);
+  assert.match(css, /position:fixed/);
+});
+
+test("WhatsApp is a green floating action at the lower-right, not in the header", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(html, /class="whatsapp-float"/);
+  assert.match(html, /href="https:\/\/wa\.me\/25764220115"/);
+  assert.match(css, /\.whatsapp-float/);
+  assert.match(css, /position:fixed/);
+  assert.match(css, /background:#(?:075e54|25d366|128c7e)/i);
+});
+
+test("hero and distributor surfaces use pure white with charcoal text", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.hero\{[^}]*background:var\(--white\)/s);
+  assert.match(css, /\.hero\{[^}]*color:var\(--charcoal\)/s);
+  assert.match(css, /\.distribution-section\{[^}]*background:var\(--white\)/s);
+  assert.match(css, /\.distribution-section\{[^}]*color:var\(--charcoal\)/s);
+});
