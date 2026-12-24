@@ -60,7 +60,7 @@ svg{display:block}
 .button-light{background:var(--white);color:var(--charcoal)}
 .button-light:hover{background:#eceff3}
 .hero-text-link{display:inline-flex;align-items:center;gap:9px;color:var(--white);font-size:11px;font-weight:600}
-.hero-text-link svg{width:18px;height:18px;color:var(--gold)}
+.hero-text-link svg{width:18px;height:18px;color:var(--blue-sky)}
 .hero-art{position:relative;z-index:1;justify-self:center;width:min(100%,410px);aspect-ratio:1/1;display:grid;place-items:center}
 .hero-art-orbit{position:absolute;inset:7%;border:1px solid rgba(255,255,255,.15);border-radius:50%}
 .orbit-two{inset:17%;border-color:rgba(158,212,239,.65)}
@@ -83,7 +83,7 @@ svg{display:block}
 .body-copy{max-width:540px;margin:23px 0 0;color:var(--muted);font-size:13px;line-height:1.95}
 .inline-link{display:inline-flex;align-items:center;gap:22px;margin-top:27px;padding-bottom:9px;border-bottom:1px solid var(--gold);color:var(--blue);font-size:11px;font-weight:700}
 .inline-link svg{width:16px;height:16px}
-.intro-aside{align-self:center;justify-self:end;display:flex;flex-direction:column;align-items:flex-start;padding:25px 0 25px 26px;border-left:1px solid #d9d6ce}
+.intro-aside{align-self:center;justify-self:end;display:flex;flex-direction:column;align-items:flex-start;padding:25px;background:var(--blue-mist);border-left:3px solid var(--blue-sky)}
 .aside-big{font:700 clamp(18px,2.1vw,28px) Manrope,sans-serif;color:var(--blue);letter-spacing:.05em}
 .aside-small{margin-top:4px;color:var(--gold);font-size:9px;letter-spacing:.22em}
 .intro-aside svg{width:23px;height:23px;margin-top:30px;color:var(--blue-mid)}
@@ -117,11 +117,11 @@ svg{display:block}
 .quantity{display:flex;flex-direction:column;gap:6px;align-items:flex-end;color:var(--muted);font-size:9px;white-space:nowrap}
 .quantity input{width:62px;height:34px;padding:0 8px;border:1px solid #dfe1e5;background:var(--white);color:var(--blue);text-align:center;font-size:13px;outline:none}
 .quantity input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(20,45,112,.1)}
-.order-strip{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;padding:18px 20px;background:var(--ivory)}
+.order-strip{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;padding:18px 20px;background:var(--blue-mist)}
 .order-strip>div{display:flex;align-items:center;gap:13px;color:#626b76;font-size:11px}
 .order-icon{width:32px;height:32px;display:grid;place-items:center;background:var(--white);color:var(--blue)}
 .order-icon svg{width:18px;height:18px}
-.button-blue{background:var(--blue);color:var(--white)}
+.button-blue{background:var(--blue-cobalt);color:var(--white)}
 .button-blue:hover:not(:disabled){background:var(--blue-bright)}
 .button:disabled{opacity:.45;cursor:not-allowed}
 .distribution-section{padding:108px var(--gutter) 116px;background:var(--charcoal);color:var(--white)}
@@ -135,7 +135,7 @@ svg{display:block}
 .distribution-points{display:flex;gap:27px;margin-top:38px}
 .distribution-points>span{display:flex;align-items:center;gap:9px;color:#e7e9ed;font-size:10px}
 .distribution-points svg{width:20px;height:20px;color:var(--blue-sky)}
-.distribution-form{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;padding:29px;background:#303841;border:1px solid rgba(255,255,255,.09)}
+.distribution-form{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;padding:29px;background:#263b5d;border:1px solid rgba(255,255,255,.12)}
 .form-heading{grid-column:1/-1;margin:0 0 9px;color:var(--white);font:500 20px "Playfair Display",serif}
 .distribution-form label{margin-top:8px;color:#d7dbe0;font-size:9px;font-weight:600}
 .distribution-form input{grid-column:span 2;width:100%;height:38px;border:0;border-bottom:1px solid #66707c;border-radius:0;background:transparent;color:var(--white);font-size:13px;outline:none}
@@ -178,7 +178,7 @@ svg{display:block}
  .brand{gap:8px}
  .brand-mark{width:30px;height:30px}
  .brand-name{font-size:10px}
- .primary-navigation{display:none}
+ .site-header{height:auto;flex-wrap:wrap;padding-top:13px;padding-bottom:0}\n .primary-navigation{order:3;width:100%;display:flex;justify-content:flex-start;gap:23px;padding:0 0 13px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}\n .primary-navigation::-webkit-scrollbar{display:none}\n .primary-navigation a{flex:none;font-size:10px}\n .header-actions{order:2;margin-left:auto}\n .intro-aside{padding:17px 19px}
  .header-actions{gap:8px}
  .header-whatsapp{width:38px;height:38px;justify-content:center;padding:0}
  .header-whatsapp svg{width:18px;height:18px}
