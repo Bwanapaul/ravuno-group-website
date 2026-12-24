@@ -49,13 +49,15 @@ test("stylesheet includes responsive layouts and avoids a fixed-width page", asy
   assert.match(css, /overflow-wrap/);
 });
 
-test("product quantity labels retain their inputs when switching language", async () => {
+test("each DOSH product has an individual bilingual enquiry action", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /data-fr="Quantité" data-en="Quantity">Quantité<\/span><input/);
-  assert.match(html, /data-product-fr="DOSH 1 kg – Bleu ciel"/);
-  assert.match(html, /data-product-fr="DOSH 1 kg – Blanc"/);
-  assert.match(html, /data-product-fr="DOSH 800 g"/);
+  const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
+  assert.equal((products.match(/data-order-product=/g) || []).length, 3);
+  assert.match(products, /data-product-fr="DOSH 1 kg – Bleu ciel"/);
+  assert.match(products, /data-product-fr="DOSH 1 kg – Blanc"/);
+  assert.match(products, /data-product-fr="DOSH 800 g"/);
+  assert.doesNotMatch(products, /type="number"|class="quantity"/);
 });
 
 test("homepage follows a simple editorial flow without repeated contact panels", async () => {
@@ -120,7 +122,7 @@ test("legacy page URLs redirect to the relevant landing page section", async () 
 });
 
 
-test("navigation lives in a left-side drawer instead of the top header", async () => {
+test("navigation lives in a right-aligned compact popover, separate from the brand", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
@@ -130,6 +132,7 @@ test("navigation lives in a left-side drawer instead of the top header", async (
   assert.doesNotMatch(html, /class="header-whatsapp"/);
   assert.match(css, /\.navigation-drawer/);
   assert.match(css, /position:fixed/);
+  assert.match(css, /\.navigation-drawer\{left:auto;right:var\(--gutter\)\}/);
 });
 
 test("WhatsApp is a green floating action at the lower-right, not in the header", async () => {
