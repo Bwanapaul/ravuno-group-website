@@ -183,3 +183,32 @@ test("location is kept in the contact details, not repeated in the middle of the
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
   assert.doesNotMatch(hero, /MARAMVYA|BUJUMBURA|BURUNDI/i);
 });
+
+
+test("company story is a curved blue feature with readable white typography", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const intro = css.slice(css.lastIndexOf(".intro-section{"));
+  assert.match(intro, /background:[^;]*(?:gradient|#[0-9a-f]{3,8})/i);
+  assert.match(intro, /border-radius:[^;]*(?:\d{2,}|%)/i);
+  assert.match(intro, /\.intro-content h2[^}]*color:\s*(?:var\(--white\)|#fff(?:fff)?)/i);
+});
+
+test("floating WhatsApp action is icon-only and accessible", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const action = html.match(/<a class="whatsapp-float"[\s\S]*?<\/a>/)?.[0] || "";
+  assert.match(action, /aria-label=/);
+  assert.match(action, /<svg/);
+  assert.doesNotMatch(action, /<span[^>]*>\s*WhatsApp\s*<\/span>/i);
+});
+
+test("header hides on downward scroll and returns on upward scroll", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(js, /lastScrollY/);
+  assert.match(js, /scrollY\s*>\s*lastScrollY/);
+  assert.match(js, /scrollY\s*<\s*lastScrollY/);
+  assert.match(css, /\.site-header\.is-hidden/);
+});
