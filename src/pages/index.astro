@@ -46,6 +46,7 @@
     <a href="#top"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-home"/></svg><span data-fr="Accueil" data-en="Home">Accueil</span></a>
     <a href="#entreprise"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-building"/></svg><span data-fr="L’entreprise" data-en="Company">L’entreprise</span></a>
     <a href="#dosh"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-soap"/></svg><span data-fr="DOSH" data-en="DOSH">DOSH</span></a>
+    <a href="#gallery" data-gallery-nav hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-building"/></svg><span data-fr="Galerie" data-en="Gallery">Galerie</span></a>
     <a href="#distribution"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-truck"/></svg><span data-fr="Distribution" data-en="Distribution">Distribution</span></a>
     <a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-mail"/></svg><span data-fr="Contact" data-en="Contact">Contact</span></a>
   </nav>
@@ -78,13 +79,36 @@
 
   <section class="intro-section" id="entreprise">
     <div class="section-label"><span class="section-label-number">01</span><span data-fr="QUI NOUS SOMMES" data-en="WHO WE ARE">QUI NOUS SOMMES</span></div>
-    <div class="intro-content">
+    <div class="intro-content" data-reveal>
       <p class="overline" data-fr="NOTRE ENTREPRISE" data-en="OUR COMPANY">NOTRE ENTREPRISE</p>
       <h2 data-fr="Une entreprise ancrée ici, au service des besoins de tous les jours." data-en="A company rooted here, focused on everyday needs.">Une entreprise ancrée ici, au service des besoins de tous les jours.</h2>
       <p class="body-copy" data-fr="RAVUNO GROUP développe et distribue des produits destinés au quotidien. DOSH est notre gamme de savon polyvalent." data-en="RAVUNO GROUP develops and distributes everyday products. DOSH is our multipurpose soap range.">RAVUNO GROUP développe et distribue des produits destinés au quotidien. DOSH est notre gamme de savon polyvalent.</p>
+      <a class="read-more-link" href="about.html" data-read-more hidden><span data-fr="Lire la suite" data-en="Read more">Lire la suite</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       <a class="inline-link" href="#contact"><span data-fr="Entrer en relation" data-en="Send us a message">Entrer en relation</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <div class="company-people" data-company-people hidden>
+        <p class="company-people-label" data-fr="NOTRE ÉQUIPE" data-en="OUR PEOPLE">NOTRE ÉQUIPE</p>
+        <div class="company-people-grid" data-company-people-grid></div>
+      </div>
     </div>
     
+  </section>
+
+  <section class="gallery-section" id="gallery" data-reveal hidden aria-labelledby="gallery-heading">
+    <div class="gallery-heading">
+      <div>
+        <p class="overline" data-fr="RAVUNO EN IMAGES" data-en="RAVUNO IN PICTURES">RAVUNO EN IMAGES</p>
+        <h2 id="gallery-heading" data-fr="La vie de <em>RAVUNO.</em>" data-en="Life at <em>RAVUNO.</em>">La vie de <em>RAVUNO.</em></h2>
+      </div>
+      <p class="gallery-intro" data-fr="L’entreprise, ses équipes et ses activités." data-en="The company, its people and its work.">L’entreprise, ses équipes et ses activités.</p>
+    </div>
+    <div class="gallery-frame" data-gallery-track aria-live="off"></div>
+    <div class="gallery-footer">
+      <p class="gallery-status" data-gallery-status aria-live="polite"></p>
+      <div class="gallery-controls">
+        <button type="button" class="gallery-control" data-gallery-prev hidden aria-label="Photo précédente">←</button>
+        <button type="button" class="gallery-control" data-gallery-next hidden aria-label="Photo suivante">→</button>
+      </div>
+    </div>
   </section>
 
   <section class="range-section" id="dosh">
@@ -97,17 +121,17 @@
       <p class="body-copy" data-fr="Découvrez les différentes présentations de DOSH et contactez-nous pour le format qui vous intéresse." data-en="Explore the available DOSH formats and contact us about the one that interests you.">Découvrez les différentes présentations de DOSH et contactez-nous pour le format qui vous intéresse.</p>
     </div>
     <div class="product-grid">
-      <article class="product-card">
+      <article class="product-card" data-reveal>
         <div class="product-visual visual-blue"><span class="product-visual-label">DOSH / 01</span><div class="soap-mark"><span>DOSH</span><small>1 KG</small></div><span class="visual-caption" data-fr="BLEU CIEL" data-en="SKY BLUE">BLEU CIEL</span></div>
-        <div class="product-meta"><div><span class="product-type" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span><h3>DOSH 1 kg</h3><p data-fr="Bleu ciel" data-en="Sky blue">Bleu ciel</p></div><button type="button" class="product-order-button" data-order-product="DOSH 1 kg – Bleu ciel" data-product-fr="DOSH 1 kg – Bleu ciel" data-product-en="DOSH 1 kg – Sky blue"><span data-fr="Commander via WhatsApp" data-en="Enquire on WhatsApp">Commander via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+        <div class="product-meta"><div><span class="product-type" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span><h3>DOSH 1 kg</h3><p data-fr="Bleu ciel" data-en="Sky blue">Bleu ciel</p></div><button type="button" class="product-order-button" data-order-product="DOSH 1 kg – Bleu ciel" data-product-fr="DOSH 1 kg – Bleu ciel" data-product-en="DOSH 1 kg – Sky blue"><span data-fr="Commander via WhatsApp" data-en="Enquire on WhatsApp">Commander via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></button></div>
       </article>
       <article class="product-card">
         <div class="product-visual visual-white"><span class="product-visual-label">DOSH / 02</span><div class="soap-mark"><span>DOSH</span><small>1 KG</small></div><span class="visual-caption" data-fr="BLANC" data-en="WHITE">BLANC</span></div>
-        <div class="product-meta"><div><span class="product-type" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span><h3>DOSH 1 kg</h3><p data-fr="Blanc" data-en="White">Blanc</p></div><button type="button" class="product-order-button" data-order-product="DOSH 1 kg – Blanc" data-product-fr="DOSH 1 kg – Blanc" data-product-en="DOSH 1 kg – White"><span data-fr="Commander via WhatsApp" data-en="Enquire on WhatsApp">Commander via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+        <div class="product-meta"><div><span class="product-type" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span><h3>DOSH 1 kg</h3><p data-fr="Blanc" data-en="White">Blanc</p></div><button type="button" class="product-order-button" data-order-product="DOSH 1 kg – Blanc" data-product-fr="DOSH 1 kg – Blanc" data-product-en="DOSH 1 kg – White"><span data-fr="Commander via WhatsApp" data-en="Enquire on WhatsApp">Commander via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></button></div>
       </article>
       <article class="product-card">
         <div class="product-visual visual-ivory"><span class="product-visual-label">DOSH / 03</span><div class="soap-mark"><span>DOSH</span><small>800 G</small></div><span class="visual-caption" data-fr="FORMAT 800 G" data-en="800 G FORMAT">FORMAT 800 G</span></div>
-        <div class="product-meta"><div><span class="product-type" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span><h3>DOSH 800 g</h3><p data-fr="Format 800 g" data-en="800 g format">Format 800 g</p></div><button type="button" class="product-order-button" data-order-product="DOSH 800 g" data-product-fr="DOSH 800 g" data-product-en="DOSH 800 g"><span data-fr="Commander via WhatsApp" data-en="Enquire on WhatsApp">Commander via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+        <div class="product-meta"><div><span class="product-type" data-fr="SAVON POLYVALENT" data-en="MULTIPURPOSE SOAP">SAVON POLYVALENT</span><h3>DOSH 800 g</h3><p data-fr="Format 800 g" data-en="800 g format">Format 800 g</p></div><button type="button" class="product-order-button" data-order-product="DOSH 800 g" data-product-fr="DOSH 800 g" data-product-en="DOSH 800 g"><span data-fr="Commander via WhatsApp" data-en="Enquire on WhatsApp">Commander via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></button></div>
       </article>
     </div>
 
@@ -115,7 +139,7 @@
 
   <section class="distribution-section" id="distribution">
     <div class="section-label section-label-light"><span class="section-label-number">03</span><span data-fr="DÉVELOPPEMENT & DISTRIBUTION" data-en="GROWTH & DISTRIBUTION">DÉVELOPPEMENT & DISTRIBUTION</span></div>
-    <div class="distribution-content">
+    <div class="distribution-content" data-reveal>
       <div class="distribution-copy"><p class="overline" data-fr="PARTENAIRES DOSH" data-en="DOSH PARTNERS">PARTENAIRES DOSH</p><h2 data-fr="Faisons avancer DOSH, <em>ensemble.</em>" data-en="Let's move DOSH forward, <em>together.</em>">Faisons avancer DOSH, <em>ensemble.</em></h2><p data-fr="Vous êtes commerçant ou distributeur et souhaitez proposer DOSH dans votre région ? Parlons de votre projet." data-en="Are you a retailer or distributor interested in offering DOSH in your area? Tell us about your plans.">Vous êtes commerçant ou distributeur et souhaitez proposer DOSH dans votre région ? Parlons de votre projet.</p><div class="distribution-points"><span><svg viewBox="0 0 24 24" aria-label="Retailer"><use href="#icon-store"/></svg><span data-fr="Commerçants" data-en="Retailers">Commerçants</span></span><span><svg viewBox="0 0 24 24" aria-label="Distribution"><use href="#icon-box"/></svg><span data-fr="Distributeurs" data-en="Distributors">Distributeurs</span></span></div></div>
       <form id="distributor-form" class="distribution-form">
         <p class="form-heading" data-fr="Parlez-nous de votre activité." data-en="Tell us about your business.">Parlez-nous de votre activité.</p>
@@ -130,8 +154,8 @@
   </section>
 
   <section class="contact-section" id="contact">
-    <div class="contact-heading"><div class="section-label"><span class="section-label-number">04</span><span data-fr="NOUS JOINDRE" data-en="CONTACT">NOUS JOINDRE</span></div><h2 data-fr="Parlons de <em>DOSH.</em>" data-en="Let's talk <em>DOSH.</em>">Parlons de <em>DOSH.</em></h2><p class="body-copy" data-fr="Pour toute demande sur nos produits, la disponibilité ou la distribution, contactez directement notre équipe." data-en="For product, availability or distribution enquiries, contact our team directly.">Pour toute demande sur nos produits, la disponibilité ou la distribution, contactez directement notre équipe.</p></div>
-    <div class="contact-links">
+    <div class="contact-heading" data-reveal><div class="section-label"><span class="section-label-number">04</span><span data-fr="NOUS JOINDRE" data-en="CONTACT">NOUS JOINDRE</span></div><h2 data-fr="Parlons de <em>DOSH.</em>" data-en="Let's talk <em>DOSH.</em>">Parlons de <em>DOSH.</em></h2><p class="body-copy" data-fr="Pour toute demande sur nos produits, la disponibilité ou la distribution, contactez directement notre équipe." data-en="For product, availability or distribution enquiries, contact our team directly.">Pour toute demande sur nos produits, la disponibilité ou la distribution, contactez directement notre équipe.</p></div>
+    <div class="contact-links" data-reveal>
       <a href="https://wa.me/25764220115" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-label="WhatsApp"><use href="#icon-whatsapp"/></svg><span><small>WHATSAPP</small><strong>+257 64 22 01 15</strong></span><svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       <a href="tel:+25764220115"><svg viewBox="0 0 24 24" aria-label="Phone"><use href="#icon-phone"/></svg><span><small data-fr="TÉLÉPHONE" data-en="PHONE">TÉLÉPHONE</small><strong>+257 64 22 01 15</strong></span><svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       <a href="mailto:info@ravunogroup.com"><svg viewBox="0 0 24 24" aria-label="Email"><use href="#icon-mail"/></svg><span><small>EMAIL</small><strong>info@ravunogroup.com</strong></span><svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
