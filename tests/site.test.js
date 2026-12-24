@@ -92,7 +92,7 @@ test("homepage uses meaningful inline SVG icons and an accessible primary naviga
 test("visual system defines restrained charcoal, pure white, blue and limited gold surfaces", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /--charcoal:\s*#1[0-9a-f]{5}/i);
+  assert.match(css, /--charcoal:\s*#20252b/i);
   assert.match(css, /--white:\s*#ffffff/i);
   assert.match(css, /--blue:\s*#(?:0c2078|142d70)/i);
   assert.match(css, /--gold:\s*#c[0-9a-f]{5}/i);
