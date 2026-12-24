@@ -348,8 +348,8 @@ test("navigation drawer uses a soft translucent muted-blue surface with white te
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   const drawer = html.slice(html.indexOf('<aside class="navigation-drawer"'), html.indexOf("</aside>"));
   const links = drawer.match(/<a href=/g) || [];
-  assert.equal(links.length, 5);
-  assert.equal((drawer.match(/<svg/g) || []).length, 5);
+  assert.equal(links.length, 6);
+  assert.equal((drawer.match(/<svg/g) || []).length, 6);
   assert.match(css, /\.navigation-drawer\{[^}]*background:rgba\(47,91,132,\.78\)/i);
   assert.match(css, /backdrop-filter:blur\(14px\)/i);
   assert.match(css, /border-radius:14px/i);
