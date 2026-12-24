@@ -192,7 +192,7 @@ test("company story is a curved blue feature with readable white typography", as
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /\.intro-section\{[^}]*background:linear-gradient/i);
-  assert.match(css, /\.intro-section\{[^}]*border-radius:0 0 132px 0/i);
+  assert.match(css, /\.intro-section\{[^}]*border-radius:132px 0 132px 0/i);
   assert.match(css, /\.intro-section \.intro-content h2\{color:#fff\}/i);
 });
 
@@ -339,4 +339,27 @@ test("contact section is a sapphire-blue inset panel with four rounded corners",
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(html, /<section class="contact-section" id="contact">/);
   assert.match(css, /\.contact-section\{[^}]*background:#2856a5[^}]*border-radius:48px[^}]*margin:0 clamp\(16px,3vw,44px\)/s);
+});
+
+test("navigation drawer uses ocean blue with white text and an SVG icon for every destination", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const drawer = html.slice(html.indexOf('<aside class="navigation-drawer"'), html.indexOf("</aside>"));
+  const links = drawer.match(/<a href=/g) || [];
+  assert.equal(links.length, 5);
+  assert.equal((drawer.match(/<svg/g) || []).length, 5);
+  assert.match(css, /\.navigation-drawer\{[^}]*background:#176b91/i);
+  assert.match(css, /\.drawer-links a\{[^}]*color:#fff/i);
+  assert.match(css, /\.drawer-links a:hover[^}]*background:rgba\(255,255,255,/i);
+});
+
+test("language switch uses an accessible inline globe SVG icon", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const header = html.slice(html.indexOf('<header class="site-header">'), html.indexOf("</header>"));
+  const language = header.match(/<button class="language-switch"[\s\S]*?<\/button>/)?.[0] || "";
+  assert.match(language, /<svg/);
+  assert.match(language, /<use href="#icon-globe"/);
+  assert.match(html, /<symbol id="icon-globe"/);
 });
