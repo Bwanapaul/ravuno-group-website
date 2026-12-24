@@ -438,3 +438,10 @@ input:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .site-header,.whatsapp-float,.navigation-drawer{transition:none!important}
 }
+
+
+/* Final contrast correction for gold and white text on the company feature. */
+.intro-section{background:linear-gradient(122deg,#23458f 0%,#1b397d 52%,#142d70 100%)}
+.intro-section .section-label{color:#fff}
+.intro-section .intro-content .body-copy{color:#fff}
+.distribution-copy .overline{color:var(--gold-text)}
