@@ -260,9 +260,6 @@ svg{display:block}
  .header-actions{order:initial;margin-left:auto}
  .whatsapp-float{right:15px;bottom:15px;padding:12px 15px}
 }
-@media(prefers-reduced-motion:reduce){
- .navigation-drawer,
-}
 
 .hero .button-light{background:var(--blue-cobalt);color:var(--white)}
 .distribution-points>span{color:var(--charcoal)}
@@ -315,3 +312,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .drawer-links{display:flex;flex-direction:column;gap:0;padding:7px 0}
 .drawer-links a{display:block;padding:12px 15px;color:var(--charcoal);font-size:15px;font-weight:600;line-height:1.35;border-radius:5px}
 .drawer-links a:hover,.drawer-links a:focus-visible{background:var(--blue-mist);color:var(--blue-cobalt)}
+
+/* Keep the company introduction balanced after removing the location panel. */
+.intro-section{grid-template-columns:minmax(160px,.7fr) minmax(0,1.45fr);gap:4%}
+@media(max-width:760px){.intro-section{grid-template-columns:1fr}}
