@@ -28,7 +28,8 @@ if (typeof document !== "undefined") {
       node.innerHTML = node.dataset[language];
     });
     document.querySelectorAll(".language-switch").forEach(button => {
-      button.textContent = language === "fr" ? "EN" : "FR";
+      const label = button.querySelector("span");
+      if (label) label.textContent = language === "fr" ? "EN" : "FR";
       button.setAttribute("aria-label", language === "fr" ? "Passer en anglais" : "Switch to French");
     });
   };
