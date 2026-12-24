@@ -251,3 +251,13 @@ test("dark company feature keeps both white and gold typography above AA contras
   assert.match(css, /\.intro-section \.intro-content \.overline\{color:#f0d9a5\}/i);
   assert.match(css, /\.distribution-copy \.overline\{color:var\(--gold-text\)\}/i);
 });
+
+
+test("small footer text and essential control boundaries retain visible contrast", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.footer-bottom\{color:#59636f\}/i);
+  assert.match(css, /\.hero-bottomline\{color:#59636f\}/i);
+  assert.match(css, /\.drawer-toggle\{[^}]*border-color:#8b99aa/i);
+  assert.match(css, /\.quantity input\{[^}]*border:1px solid #9aa7b6/i);
+});
