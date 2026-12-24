@@ -2,6 +2,11 @@ export const WHATSAPP_NUMBER = "25764220115";
 export function buildWhatsAppUrl(message, number = WHATSAPP_NUMBER) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
+export function buildProductEnquiryMessage(name, language = "fr") {
+  const heading = language === "en" ? "Hello RAVUNO GROUP, I would like to enquire about:" : "Bonjour RAVUNO GROUP, je souhaite avoir des informations sur :";
+  const ending = language === "en" ? "Please share availability and details. Thank you." : "Merci de me communiquer la disponibilité et les détails. Merci.";
+  return [heading, `- ${name}`, ending].join("\\n");
+}
 export function buildOrderMessage(items, language = "fr") {
   const chosen = items.filter(item => Number.isInteger(item.quantity) && item.quantity > 0);
   if (!chosen.length) return "";
@@ -28,21 +33,6 @@ if (typeof document !== "undefined") {
     });
     updateOrderSummary();
   };
-  function getOrderItems() {
-    return [...document.querySelectorAll("[data-product]")].map(input => ({
-      name: language === "en" ? (input.dataset.productEn || input.dataset.product) : (input.dataset.productFr || input.dataset.product),
-      quantity: Number(input.value)
-    }));
-  }
-  function updateOrderSummary() {
-    const summary = document.querySelector("#order-summary");
-    const send = document.querySelector("#send-order");
-    if (!summary || !send) return;
-    const total = getOrderItems().reduce((sum, item) => sum + (Number.isInteger(item.quantity) && item.quantity > 0 ? item.quantity : 0), 0);
-    summary.textContent = total ? (language === "en" ? `${total} unit(s) selected.` : `${total} unité(s) sélectionnée(s).`) : (language === "en" ? "Select the quantities you need." : "Sélectionnez les quantités souhaitées.");
-    send.disabled = total === 0;
-  }
-
   const drawer = document.querySelector(".navigation-drawer");
   const drawerToggle = document.querySelector(".drawer-toggle");
   const setDrawerOpen = open => {
@@ -64,14 +54,10 @@ if (typeof document !== "undefined") {
     language = language === "fr" ? "en" : "fr";
     translate();
   }));
-  document.querySelectorAll("[data-product]").forEach(input => input.addEventListener("input", () => {
-    input.value = String(Math.max(0, Math.min(999, Math.floor(Number(input.value) || 0))));
-    updateOrderSummary();
+  document.querySelectorAll("[data-order-product]").forEach(button => button.addEventListener("click", () => {
+    const name = language === "en" ? (button.dataset.productEn || button.dataset.orderProduct) : (button.dataset.productFr || button.dataset.orderProduct);
+    window.open(buildWhatsAppUrl(buildProductEnquiryMessage(name, language)), "_blank", "noopener,noreferrer");
   }));
-  document.querySelector("#send-order")?.addEventListener("click", () => {
-    const message = buildOrderMessage(getOrderItems(), language);
-    if (message) window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-  });
   document.querySelector("#distributor-form")?.addEventListener("submit", event => {
     event.preventDefault();
     const form = event.currentTarget;
