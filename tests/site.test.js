@@ -45,7 +45,7 @@ test("responsive stylesheet prevents horizontal overflow and provides phone navi
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /overflow-x:clip/);
   assert.match(css, /@media\s*\(max-width:\s*760px\)/);
-  assert.match(css, /\.main-nav\.open/);
+  assert.match(css, /@media/);
   assert.match(css, /grid-template-columns:minmax\(0,1fr\)/);
 });
 test("product enquiry labels retain their input controls when switching language", async () => {
@@ -72,4 +72,25 @@ test("homepage follows a simple editorial flow without repeated contact panels",
   assert.doesNotMatch(html, /Un contact direct|Direct contact|Prendre contact|Get in touch/);
   assert.match(html, /class="home-products"/);
   assert.match(html, /class="distributor-invitation"/);
+});
+
+
+test("site is a single editorial landing page with three simple section links", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="entreprise"/);
+  assert.match(html, /id="dosh"/);
+  assert.match(html, /id="distribution"/);
+  assert.doesNotMatch(html, /href="(?:products|about|distributors|contact)\\.html"/);
+  assert.doesNotMatch(html, /class="menu-toggle"|class="main-nav"/);
+  assert.equal((html.match(/class="site-header"/g) || []).length, 0);
+});
+
+test("legacy page URLs redirect into the landing page rather than presenting five separate sites", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const [page, anchor] of [["products.html", "#dosh"], ["about.html", "#entreprise"], ["distributors.html", "#distribution"], ["contact.html", "#distribution"]]) {
+    const html = await readFile(new URL("../" + page, import.meta.url), "utf8");
+    assert.ok(html.includes(anchor));
+    assert.match(html, /http-equiv="refresh"/i);
+  }
 });
