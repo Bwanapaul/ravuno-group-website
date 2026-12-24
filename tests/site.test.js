@@ -442,3 +442,10 @@ test("subtle scroll reveals respect the reduced-motion preference", async () => 
   assert.match(css, /body\.motion-ready\s+\[data-reveal\]/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
 });
+
+test("Read More threshold distinguishes short company copy from long copy", async () => {
+  const { shouldShowReadMore, READ_MORE_THRESHOLD } = await import("../app.js");
+  assert.equal(READ_MORE_THRESHOLD, 320);
+  assert.equal(shouldShowReadMore("RAVUNO GROUP develops everyday products."), false);
+  assert.equal(shouldShowReadMore("Company information. ".repeat(20)), true);
+});
