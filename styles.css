@@ -165,7 +165,7 @@ svg{display:block}
  .quantity{flex-direction:row;align-items:center}
  .distribution-content{gap:6%}
 }
-@media(max-width:720px){
+@media(max-width:760px){
  :root{--gutter:23px}
  html{scroll-padding-top:18px}
  .site-header{height:70px;gap:10px}
