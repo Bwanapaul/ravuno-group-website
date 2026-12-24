@@ -316,3 +316,78 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 /* Keep the company introduction balanced after removing the location panel. */
 .intro-section{grid-template-columns:minmax(160px,.7fr) minmax(0,1.45fr);gap:4%}
 @media(max-width:760px){.intro-section{grid-template-columns:1fr}}
+
+
+/* Refined company story: blue editorial surface with a soft curved edge. */
+.intro-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:linear-gradient(122deg,#4f8db8 0%,#3d7eaa 52%,#326f9d 100%);
+  color:var(--white);
+  border-radius:0 0 132px 0;
+}
+.intro-section::before,
+.intro-section::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+}
+.intro-section::before{
+  width:min(48vw,650px);
+  aspect-ratio:1;
+  right:-13%;
+  top:-48%;
+  background:rgba(255,255,255,.045);
+}
+.intro-section::after{
+  width:min(58vw,780px);
+  aspect-ratio:1;
+  right:-20%;
+  bottom:-88%;
+}
+.intro-section>.section-label,
+.intro-section .intro-content{position:relative;z-index:1}
+.intro-section .section-label{color:rgba(255,255,255,.78)}
+.intro-section .section-label-number{color:#f0d9a5}
+.intro-section .intro-content .overline{color:#f0d9a5}
+.intro-section .intro-content h2{color:#fff}
+.intro-section .intro-content .body-copy{color:rgba(255,255,255,.88)}
+.intro-section .intro-content .inline-link{
+  color:#fff;
+  border-bottom-color:rgba(255,255,255,.56);
+}
+.intro-section .intro-content .inline-link svg{color:#fff}
+
+/* The header stays available on upward scroll and tucks away on downward scroll. */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  transform:translateY(0);
+  transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease;
+  box-shadow:0 1px 0 rgba(32,50,70,.045);
+}
+.site-header.is-hidden{transform:translateY(-105%)}
+.navigation-drawer{position:fixed;top:68px;z-index:60}
+.whatsapp-float{
+  width:58px;
+  height:58px;
+  padding:0;
+  justify-content:center;
+  gap:0;
+  border-radius:50%;
+  font-size:0;
+}
+.whatsapp-float svg{width:27px;height:27px}
+@media(max-width:760px){
+  .intro-section{border-radius:0 0 76px 0}
+  .whatsapp-float{width:52px;height:52px}
+  .whatsapp-float svg{width:25px;height:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header{transition:none}
+}
