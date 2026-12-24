@@ -157,7 +157,7 @@ test("hero and distributor surfaces use pure white with charcoal text", async ()
 
 
 
-test("navigation is a compact left popover, not a full-height app drawer", async () => {
+test("navigation is a compact popover, not a full-height app drawer", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /\.navigation-drawer\{[^}]*height:max-content/);
@@ -293,7 +293,8 @@ test("header reserves the left side for the brand and places the menu at the far
   const header = html.slice(html.indexOf('<header class="site-header">'), html.indexOf("</header>"));
   assert.match(header, /<div class="header-start">\s*<a class="brand"/);
   assert.match(header, /<div class="header-actions">[\s\S]*?class="language-switch"[\s\S]*?class="drawer-toggle"/);
-  assert.doesNotMatch(header, /<div class="header-start">[\s\S]*?class="drawer-toggle"/);
+  const brandArea = header.slice(header.indexOf('<div class="header-start">'), header.indexOf('<div class="header-actions">'));
+  assert.doesNotMatch(brandArea, /class="drawer-toggle"/);
 });
 
 test("DOSH product cards use individual WhatsApp enquiry actions instead of quantity inputs", async () => {
