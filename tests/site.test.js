@@ -282,3 +282,39 @@ test("gold display accents and secondary labels remain legible on their actual s
   assert.match(css, /\.distribution-form input\{border-bottom-color:#7f8da0\}/i);
   assert.match(css, /\.contact-links \.contact-arrow\{[^}]*color:#59636f/i);
 });
+
+
+test("header reserves the left side for the brand and places the menu at the far right", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const header = html.slice(html.indexOf('<header class="site-header">'), html.indexOf("</header>"));
+  assert.match(header, /<div class="header-start">\s*<a class="brand"/);
+  assert.match(header, /<div class="header-actions">[\s\S]*?class="language-switch"[\s\S]*?class="drawer-toggle"/);
+  assert.doesNotMatch(header, /<div class="header-start">[\s\S]*?class="drawer-toggle"/);
+});
+
+test("DOSH product cards use individual WhatsApp enquiry actions instead of quantity inputs", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
+  assert.equal((products.match(/data-order-product=/g) || []).length, 3);
+  assert.doesNotMatch(products, /type="number"|class="quantity"|id="send-order"|class="order-strip"/);
+  assert.match(products, /DOSH 1 kg – Bleu ciel/);
+  assert.match(products, /DOSH 1 kg – Blanc/);
+  assert.match(products, /DOSH 800 g/);
+});
+
+test("product enquiry message identifies one selected DOSH format without requiring quantity", async () => {
+  const { buildProductEnquiryMessage } = await import("../app.js");
+  assert.match(buildProductEnquiryMessage("DOSH 1 kg – Bleu ciel", "fr"), /DOSH 1 kg – Bleu ciel/);
+  assert.match(buildProductEnquiryMessage("DOSH 800 g", "en"), /DOSH 800 g/);
+});
+
+test("product actions use a high-contrast blue button style", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.product-order-button\{[^}]*background:#142d70/s);
+  assert.match(css, /\.product-order-button\{[^}]*color:#fff/s);
+  assert.match(css, /\.header-actions\{[^}]*gap:12px/s);
+  assert.match(css, /\.header-actions \.drawer-toggle\{order:2/);
+});
