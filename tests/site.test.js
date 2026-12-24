@@ -258,6 +258,6 @@ test("small footer text and essential control boundaries retain visible contrast
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /\.footer-bottom\{color:#59636f\}/i);
   assert.match(css, /\.hero-bottomline\{color:#59636f\}/i);
-  assert.match(css, /\.drawer-toggle\{[^}]*border-color:#8b99aa/i);
-  assert.match(css, /\.quantity input\{[^}]*border:1px solid #9aa7b6/i);
+  assert.match(css, /\.drawer-toggle\{[^}]*border-color:#7f8da0/i);
+  assert.match(css, /\.quantity input\{[^}]*border:1px solid #7f8da0/i);
 });
