@@ -80,5 +80,14 @@ if (typeof document !== "undefined") {
     window.open(buildWhatsAppUrl(buildDistributorMessage(fields, language)), "_blank", "noopener,noreferrer");
   });
   document.querySelectorAll(".year").forEach(node => { node.textContent = new Date().getFullYear(); });
+  const siteHeader = document.querySelector(".site-header");
+  let lastScrollY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const currentScrollY = Math.max(0, window.scrollY);
+    if (Math.abs(currentScrollY - lastScrollY) < 8) return;
+    const scrollingDown = currentScrollY > lastScrollY;
+    siteHeader?.classList.toggle("is-hidden", scrollingDown && currentScrollY > 90);
+    lastScrollY = currentScrollY;
+  }, { passive: true });
   translate();
 }
