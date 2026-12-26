@@ -61,6 +61,12 @@ svg{display:block}
 .button-light:hover{background:#eceff3}
 .hero-text-link{display:inline-flex;align-items:center;gap:9px;color:var(--white);font-size:11px;font-weight:600}
 .hero-text-link svg{width:18px;height:18px;color:var(--blue-sky)}
+.hero-product-slideshow{position:absolute;inset:4%;overflow:hidden;display:grid;place-items:center;background:transparent}
+.hero-product-slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.985);transition:opacity .9s ease,transform 1.2s ease;padding:5%;pointer-events:none}
+.hero-product-slideshow img.is-active{opacity:1;transform:scale(1)}
+.hero-art{isolation:isolate}
+.hero-art-caption{z-index:2}
+@media(prefers-reduced-motion:reduce){.hero-product-slideshow img{transition:none}}
 .hero-art{position:relative;z-index:1;justify-self:center;width:min(100%,410px);aspect-ratio:1/1;display:grid;place-items:center}
 .hero-art-orbit{position:absolute;inset:7%;border:1px solid rgba(255,255,255,.15);border-radius:50%}
 .orbit-two{inset:17%;border-color:rgba(158,212,239,.65)}
@@ -483,9 +489,13 @@ input:focus-visible{
 .navigation-drawer{left:auto;right:var(--gutter)}
 .product-meta{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:15px;padding:20px 0 24px}
 .product-meta>div{width:100%}
-.product-order-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 17px;border:1px solid #142d70;border-radius:2px;background:#142d70;color:#fff;font:700 11px "DM Sans",Arial,sans-serif;letter-spacing:.015em;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
-.product-order-button svg{width:16px;height:16px;flex:none}
-.product-order-button:hover{background:#23458f;border-color:#23458f;transform:translateY(-1px)}
+.product-order-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:0 16px;border:1px solid #128c7e;border-radius:3px;background:#128c7e;color:#fff;font:700 12px "DM Sans",Arial,sans-serif;letter-spacing:.01em;text-align:center;text-decoration:none;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.product-order-button svg{width:17px;height:17px;flex:none}
+.product-order-button:hover{background:#075e54;border-color:#075e54;transform:translateY(-1px)}
+.product-order-button:focus-visible{outline:3px solid #c4a15a;outline-offset:3px}
+.product-meta{align-items:stretch;flex-direction:column}
+.product-meta>div{width:100%}
+.product-meta .product-order-button{margin-top:2px}
 .product-order-button:focus-visible{outline:3px solid #c4a15a;outline-offset:3px}
 .product-visual-label{color:#142d70;opacity:1}
 .visual-blue{background:#9ed4ef;color:#142d70}
@@ -681,7 +691,7 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
 
 /* Original RAVUNO identity and additional Zuri product photography. */
 .brand-logo{display:block;width:clamp(42px,4.2vw,58px);height:clamp(42px,4.2vw,58px);object-fit:contain;flex:none}
-.footer-brand .brand-logo{width:64px;height:64px}
+.footer-brand .brand-logo{width:64px;height:64px;background:transparent;mix-blend-mode:multiply;object-fit:contain}
 .zuri-product-visual{display:grid;place-items:center;min-height:260px;padding:18px;background:#fff;overflow:hidden}
 .zuri-product-visual img{display:block;width:100%;height:100%;max-height:330px;object-fit:contain}
 .zuri-product-card .product-meta{align-items:center}
