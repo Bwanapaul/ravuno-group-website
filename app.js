@@ -68,16 +68,21 @@ if (typeof document !== "undefined") {
     translate();
   }));
   const heroProductSlides = [...document.querySelectorAll("[data-hero-product-slide]")];
-  if (heroProductSlides.length > 1) {
+  if (heroProductSlides.length) {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    heroProductSlides.forEach((slide, index) => slide.classList.toggle("is-active", index === 0));
-    if (!reducedMotion) {
-      let heroProductIndex = 0;
-      window.setInterval(() => {
-        heroProductSlides[heroProductIndex].classList.remove("is-active");
-        heroProductIndex = (heroProductIndex + 1) % heroProductSlides.length;
-        heroProductSlides[heroProductIndex].classList.add("is-active");
-      }, 3600);
+    let heroProductIndex = 0;
+    const showHeroProductSlide = index => {
+      heroProductIndex = (index + heroProductSlides.length) % heroProductSlides.length;
+      heroProductSlides.forEach((slide, slideIndex) => {
+        const active = slideIndex === heroProductIndex;
+        slide.hidden = !active;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+    };
+    showHeroProductSlide(0);
+    if (!reducedMotion && heroProductSlides.length > 1) {
+      window.setInterval(() => showHeroProductSlide(heroProductIndex + 1), 3600);
     }
   }
   document.querySelectorAll("[data-order-product]").forEach(button => button.addEventListener("click", () => {
