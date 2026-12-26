@@ -604,7 +604,7 @@ test("sector cards use midnight indigo, richer content, no carousel labels, and 
     assert.match(page, /class="sector-card-focus"/);
   }
   assert.match(css, /\.sector-card\{[^}]*background:#24245f/i);
-  assert.match(css, /\.sector-card\{[^}]*min-height:340px/i);
+  assert.match(css, /\.sector-card\{[^}]*min-height:350px/i);
   assert.match(css, /\.sector-card\{[^}]*color:#fff/i);
   assert.match(js, /setInterval\(/);
   assert.doesNotMatch(js, /userInteracted|mouseenter.*stopSectorAutoScroll|pointerdown.*stopSectorAutoScroll/);
