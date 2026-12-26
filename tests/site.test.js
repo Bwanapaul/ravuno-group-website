@@ -518,3 +518,13 @@ test("the hero slideshow is separate from catalogue images and all product order
   assert.match(css, /\.product-order-button\{[^}]*height:48px/);
   assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
 });
+
+test("hero product slideshow has no card treatment and preserves source image proportions", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const heroRules = css.slice(css.lastIndexOf("/* Hero product carousel"));
+  assert.match(heroRules, /\.hero-art\{[^}]*width:100%[^}]*max-width:none[^}]*aspect-ratio:auto/s);
+  assert.match(heroRules, /\.hero-product-slideshow\{[^}]*background:transparent[^}]*border:0[^}]*box-shadow:none/s);
+  assert.match(heroRules, /\.hero-product-slideshow img\{[^}]*object-fit:contain[^}]*padding:0/s);
+  assert.match(heroRules, /\.hero-product-slideshow img:first-child\{[^}]*position:relative[^}]*width:100%[^}]*height:auto/s);
+});
