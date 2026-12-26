@@ -558,7 +558,7 @@ test("corporate profile presents the group as a parent company and labels future
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
   assert.match(html, /id="portfolio"/);
-  assert.match(html, /Ces secteurs représentent des axes de développement envisagés/i);
+  assert.match(about, /Ces secteurs représentent|axes de développement/i);
   assert.match(about, /id="direction"/);
   assert.match(about, /société mère/i);
   assert.match(about, /data-about-full-story/);
@@ -587,5 +587,26 @@ test("corporate sectors are six accessible horizontal cards linking to individua
   assert.match(css, /scroll-snap-type:x mandatory/);
   assert.match(css, /border-radius:24px/);
   assert.match(js, /data-sector-carousel/);
+  assert.match(js, /prefers-reduced-motion/);
+});
+
+
+test("sector cards use midnight indigo, richer content, no carousel labels, and uninterrupted automatic movement", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  for (const page of [html, astro]) {
+    assert.equal((page.match(/class="sector-card"/g) || []).length, 6);
+    assert.doesNotMatch(page, /FAITES DÉFILER POUR EXPLORER|SCROLL TO EXPLORE|data-sector-prev|data-sector-next|sector-development-note/);
+    assert.match(page, /class="sector-card" href="manufacturing.html"/);
+    assert.match(page, /Zones d’intervention|Domaines clés|Key areas|Focus areas/i);
+  }
+  assert.match(css, /\.sector-card\{[^}]*background:#24245f/i);
+  assert.match(css, /\.sector-card\{[^}]*min-height:340px/i);
+  assert.match(css, /\.sector-card\{[^}]*color:#fff/i);
+  assert.match(js, /setInterval\(/);
+  assert.doesNotMatch(js, /userInteracted|mouseenter.*stopSectorAutoScroll|pointerdown.*stopSectorAutoScroll/);
   assert.match(js, /prefers-reduced-motion/);
 });
