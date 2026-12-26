@@ -211,7 +211,8 @@ test("header collapses on downward scroll and returns on upward scroll", async (
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(js, /lastScrollY/);
-  assert.match(js, /siteHeader\.classList\.toggle\("is-hidden"/);
+  assert.match(js, /siteHeader\.classList\.add\("is-hidden"\)/);
+  assert.match(js, /siteHeader\.classList\.remove\("is-hidden"\)/);
   assert.match(js, /requestAnimationFrame/);
   assert.match(css, /\.site-header\.is-hidden\{transform:translateY\(-105%\)\}/);
   assert.match(css, /\.site-header\{[^}]*position:sticky/s);
