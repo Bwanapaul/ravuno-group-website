@@ -541,3 +541,15 @@ test("hero slideshow shows exactly one photograph at a time without collapsing i
   assert.match(css, /\.hero-product-slideshow\{aspect-ratio:1\.5;height:auto\}/);
   assert.match(css, /\.hero-product-slideshow img:first-child\{position:absolute;inset:0;width:100%;height:100%;object-fit:contain\}/);
 });
+
+
+test("site masthead uses the deep-blue brand background with accessible light controls", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const headerTheme = css.slice(css.lastIndexOf("/* Deep-blue masthead:"));
+  assert.match(headerTheme, /\.site-header\{background:var\(--blue\);color:var\(--white\)\}/);
+  assert.match(headerTheme, /\.site-header \.brand-name\{color:#fff\}/);
+  assert.match(headerTheme, /\.site-header \.language-switch\{color:#fff\}/);
+  assert.match(headerTheme, /\.site-header \.drawer-toggle\{color:#fff\}/);
+  assert.match(headerTheme, /\.site-header \.brand-logo\{background:#fff/);
+});
