@@ -525,8 +525,9 @@ test("hero product slideshow has no card treatment and preserves source image pr
   const heroRules = css.slice(css.lastIndexOf("/* Hero product images:"));
   assert.match(heroRules, /\.hero-art\{[^}]*width:100%[^}]*max-width:none[^}]*aspect-ratio:auto/s);
   assert.match(heroRules, /\.hero-product-slideshow\{[^}]*background:transparent[^}]*border:0[^}]*box-shadow:none/s);
-  assert.match(heroRules, /\.hero-product-slideshow img\{[^}]*object-fit:contain[^}]*padding:0/s);
-  assert.match(heroRules, /\.hero-product-slideshow img:first-child\{[^}]*position:relative[^}]*width:100%[^}]*height:auto/s);
+  assert.match(heroRules, /\.hero-product-slideshow img\{[^}]*padding:0[^}]*object-fit:contain/s);
+  assert.match(css, /\.hero-product-slideshow\{aspect-ratio:1\.5;height:auto\}/);
+  assert.match(css, /\.hero-product-slideshow img:first-child\{position:absolute;inset:0;width:100%;height:100%;object-fit:contain\}/);
 });
 
 test("hero slideshow shows exactly one photograph at a time without collapsing its image stage", async () => {
