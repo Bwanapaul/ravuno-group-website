@@ -914,3 +914,60 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   .sector-card-focus{gap:7px;padding-top:12px}
   .sector-card-focus li{font-size:12px;line-height:1.4}
 }
+
+
+/* Refined RAVUNO sector cards: taller proportions, narrower cards and blue/charcoal typography. */
+.corporate-portfolio{
+  padding-top:clamp(54px,6vw,78px);
+  padding-bottom:32px;
+}
+.corporate-sector-grid{
+  gap:14px;
+  padding-bottom:8px;
+}
+.sector-card{
+  flex-basis:clamp(270px,26vw,330px);
+  min-height:410px;
+  padding:30px 26px 26px;
+  background:#f3efe6;
+  color:#252b33;
+}
+.sector-card-number{
+  color:#2856a5;
+}
+.sector-card h3{
+  color:#142d70;
+}
+.sector-card p{
+  color:#303841;
+}
+.sector-card-focus{
+  border-top-color:#d7dfeb;
+}
+.sector-card-focus li{
+  color:#303841;
+}
+.sector-card-focus li::before{
+  background:#2856a5;
+}
+.sector-card:hover,.sector-card:focus-visible{
+  background:#edf2f7;
+  border-color:#cbd8e7;
+  box-shadow:0 12px 26px rgba(20,45,112,.09);
+  outline-color:#8eacd0;
+}
+@media(max-width:760px){
+  .corporate-portfolio{
+    padding-top:48px;
+    padding-bottom:26px;
+  }
+  .corporate-sector-grid{
+    gap:12px;
+    padding-bottom:6px;
+  }
+  .sector-card{
+    flex-basis:min(78vw,320px);
+    min-height:420px;
+    padding:28px 24px 25px;
+  }
+}
