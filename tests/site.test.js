@@ -473,3 +473,33 @@ test("uploaded DOSH and A-Posh product images appear in the product range withou
   for (const existing of ["DOSH 1 kg","DOSH 800 g","Zuri Beauty Soap"]) assert.ok(products.includes(existing), existing + " must remain visible");
   assert.equal((products.match(/data-order-product=/g) || []).length, 6);
 });
+
+test("hero product display rotates through all available product photographs", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const hero = html.slice(html.indexOf('<div class="hero-art"'), html.indexOf('<div class="hero-bottomline"'));
+  assert.match(hero, /data-hero-product-slideshow/);
+  for (const image of ["WA0057", "WA0058", "WA0059", "WA0060", "WA0061", "WA0062"]) assert.match(hero, new RegExp(image));
+  assert.match(js, /data-hero-product-slide/);
+  assert.match(js, /heroProductSlides/);
+});
+
+test("all product enquiry actions share one WhatsApp button implementation", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
+  assert.equal((products.match(/data-order-product=/g) || []).length, 9);
+  assert.equal((products.match(/class="product-order-button"/g) || []).length, 9);
+  assert.doesNotMatch(products, /<a class="product-order-button"/);
+  assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
+  assert.match(css, /\.product-order-button\{[^}]*width:100%/s);
+});
+
+test("footer logo has no separate white tile behind it", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.footer-brand \.brand-logo\{[^}]*background:transparent/s);
+  assert.match(css, /\.footer-brand \.brand-logo\{[^}]*mix-blend-mode:multiply/s);
+});
