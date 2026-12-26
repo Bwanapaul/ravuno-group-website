@@ -206,13 +206,15 @@ test("floating WhatsApp action is icon-only and accessible", async () => {
   assert.doesNotMatch(action, /<span[^>]*>\s*WhatsApp\s*<\/span>/i);
 });
 
-test("header remains stable and visible while the page scrolls", async () => {
+test("header collapses on downward scroll and returns on upward scroll", async () => {
   const { readFile } = await import("node:fs/promises");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.doesNotMatch(js, /lastScrollY|is-hidden/);
-  assert.match(css, /\.site-header,\s*\.site-header\.is-hidden\{\s*transform:none !important;/s);
-  assert.match(css, /position:sticky/);
+  assert.match(js, /lastScrollY/);
+  assert.match(js, /siteHeader\.classList\.toggle\("is-hidden"/);
+  assert.match(js, /requestAnimationFrame/);
+  assert.match(css, /\.site-header\.is-hidden\{transform:translateY\(-105%\)\}/);
+  assert.match(css, /\.site-header\{[^}]*position:sticky/s);
 });
 
 
@@ -323,12 +325,17 @@ test("product actions use a high-contrast green WhatsApp style", async () => {
 });
 
 
-test("hero uses a concise corporate eyebrow before the main RAVUNO headline", async () => {
+test("hero removes the eyebrow and places the headline first with compact spacing", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
-  assert.match(hero, /<div class="hero-copy">\s*<p class="eyebrow">[\s\S]*?<h1/);
-  assert.match(hero, /UN GROUPE BURUNDAIS|A BURUNDIAN GROUP/);
+  const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  for (const page of [html, astro]) {
+    const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="intro-section"'));
+    assert.doesNotMatch(hero, /UN GROUPE BURUNDAIS, UNE AMBITION AFRICAINE|A BURUNDIAN GROUP, AN AFRICAN AMBITION/);
+    assert.match(hero, /<div class="hero-copy">\s*<h1/);
+  }
+  assert.match(css, /\.hero-copy\s*\{[^}]*padding-top:\s*0/s);
 });
 
 test("contact section is a sapphire-blue inset panel with four rounded corners", async () => {
