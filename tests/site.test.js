@@ -179,13 +179,13 @@ test("mobile reading sizes are comfortable and section spacing is restrained", a
   assert.ok(css.includes(".distribution-section{padding:52px"));
 });
 
-test("location is kept in the contact details, not repeated in the middle of the page", async () => {
+test("company origin is stated without repeating the street-level contact location", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const intro = html.slice(html.indexOf('<section class="intro-section"'), html.indexOf('<section class="range-section"'));
+  const intro = html.slice(html.indexOf('<section class="intro-section"'), html.indexOf('<section class="corporate-portfolio"'));
   assert.doesNotMatch(intro, /intro-aside|Bujumbura|Maramvya|Location/i);
-  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
-  assert.doesNotMatch(hero, /MARAMVYA|BUJUMBURA|BURUNDI/i);
+  assert.match(intro, /Burundi/i);
+  assert.doesNotMatch(intro, /Maramvya|Bujumbura/i);
 });
 
 
@@ -228,16 +228,15 @@ test("high-contrast design tokens protect small text and key controls", async ()
   assert.match(css, /env\(safe-area-inset-bottom\)/i);
 });
 
-test("the hero identifies both the company and DOSH range at first glance", async () => {
+test("the hero establishes RAVUNO GROUP as the parent-company identity and leads to its products", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
   assert.match(hero, /RAVUNO GROUP/);
-  assert.match(hero, /DOSH, le savon polyvalent/i);
-  assert.match(hero, /DOSH, multipurpose soap/i);
-  assert.match(hero, /1 kg bleu ciel/i);
-  assert.match(hero, /1 kg blanc/i);
-  assert.match(hero, /800 g/i);
+  assert.match(hero, /Bâtir l’industrie|Building industries/i);
+  assert.match(hero, /Créer des opportunités|Creating opportunities/i);
+  assert.match(hero, /href="#dosh"/);
+  assert.doesNotMatch(hero, /DOSH, le savon polyvalent|DOSH, multipurpose soap/i);
 });
 
 test("distribution uses a distinct light-blue surface with dark readable copy", async () => {
@@ -326,12 +325,12 @@ test("product actions use a high-contrast green WhatsApp style", async () => {
 });
 
 
-test("hero removes the redundant range eyebrow and keeps the headline as the first copy element", async () => {
+test("hero uses a concise corporate eyebrow before the main RAVUNO headline", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
-  assert.doesNotMatch(hero, /RAVUNO GROUP · GAMME DOSH|RAVUNO GROUP · DOSH RANGE/);
-  assert.match(hero, /<div class="hero-copy">\s*<h1/);
+  assert.match(hero, /<div class="hero-copy">\s*<p class="eyebrow">[\s\S]*?<h1/);
+  assert.match(hero, /UN GROUPE BURUNDAIS|A BURUNDIAN GROUP/);
 });
 
 test("contact section is a sapphire-blue inset panel with four rounded corners", async () => {
@@ -552,4 +551,17 @@ test("site masthead uses the deep-blue brand background with accessible light co
   assert.match(headerTheme, /\.site-header \.language-switch\{color:#fff\}/);
   assert.match(headerTheme, /\.site-header \.drawer-toggle\{color:#fff\}/);
   assert.match(headerTheme, /\.site-header \.brand-logo\{background:#fff/);
+});
+
+test("corporate profile presents the group as a parent company and labels future sectors as planned", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
+  assert.match(html, /id="portfolio"/);
+  assert.match(html, /not des divisions toutes déjà opérationnelles/i);
+  assert.match(about, /id="direction"/);
+  assert.match(about, /société mère/i);
+  assert.match(about, /data-about-full-story/);
+  assert.match(about, /DÉVELOPPEMENT INITIAL/);
+  assert.match(about, /ENVISAGÉ/);
 });
