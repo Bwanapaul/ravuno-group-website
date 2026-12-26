@@ -533,8 +533,9 @@ test("hero slideshow shows exactly one photograph at a time without cross-image 
   const { readFile } = await import("node:fs/promises");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(js, /slide\.hidden\s*=\s*index\s*!==\s*0/);
-  assert.match(js, /heroProductSlides\.forEach\(\(slide,\s*index\)\s*=>\s*\{[\s\S]*?slide\.hidden\s*=\s*index\s*!==\s*heroProductIndex/);
+  assert.match(js, /const active = slideIndex === heroProductIndex/);
+  assert.match(js, /slide.hidden = !active/);
+  assert.match(js, /slide.setAttribute\("aria-hidden", String\(!active\)\)/);
   assert.match(css, /\.hero-product-slideshow img\[hidden\]\{display:none!important\}/);
   assert.doesNotMatch(css.slice(css.lastIndexOf("/* Hero product images:")), /\.hero-product-slideshow img\.is-active\{opacity:1\}/);
 });
