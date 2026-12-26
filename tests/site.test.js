@@ -601,7 +601,7 @@ test("sector cards use midnight indigo, richer content, no carousel labels, and 
     assert.equal((page.match(/class="sector-card"/g) || []).length, 6);
     assert.doesNotMatch(page, /FAITES DÉFILER POUR EXPLORER|SCROLL TO EXPLORE|data-sector-prev|data-sector-next|sector-development-note/);
     assert.match(page, /class="sector-card" href="manufacturing.html"/);
-    assert.match(page, /Zones d’intervention|Domaines clés|Key areas|Focus areas/i);
+    assert.match(page, /class="sector-card-focus"/);
   }
   assert.match(css, /\.sector-card\{[^}]*background:#24245f/i);
   assert.match(css, /\.sector-card\{[^}]*min-height:340px/i);
