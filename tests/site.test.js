@@ -478,9 +478,10 @@ test("hero product display rotates through all available product photographs", a
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  const hero = html.slice(html.indexOf('<div class="hero-art"'), html.indexOf('<div class="hero-bottomline"'));
-  assert.match(hero, /data-featured-product-slideshow/);
-  for (const image of ["WA0057", "WA0058", "WA0059", "WA0060", "WA0061", "WA0062"]) assert.match(hero, new RegExp(image));
+  const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
+  const firstSlot = products.slice(products.indexOf('data-featured-product-slideshow'), products.indexOf('</div>', products.indexOf('data-featured-product-slideshow')));
+  assert.match(firstSlot, /data-featured-product-slideshow/);
+  for (const image of ["WA0057", "WA0058", "WA0059", "WA0060", "WA0061", "WA0062"]) assert.match(firstSlot, new RegExp(image));
   assert.match(js, /data-featured-product-slide/);
   assert.match(js, /featuredProductSlides/);
 });
