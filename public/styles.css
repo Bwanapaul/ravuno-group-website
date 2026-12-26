@@ -677,3 +677,14 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){
   .read-more-link svg,.gallery-slide,.gallery-control,body.motion-ready [data-reveal]{transition:none!important;transform:none!important}
 }
+
+
+/* Original RAVUNO identity and additional Zuri product photography. */
+.brand-logo{display:block;width:clamp(42px,4.2vw,58px);height:clamp(42px,4.2vw,58px);object-fit:contain;flex:none}
+.footer-brand .brand-logo{width:64px;height:64px}
+.zuri-product-visual{display:grid;place-items:center;min-height:260px;padding:18px;background:#fff;overflow:hidden}
+.zuri-product-visual img{display:block;width:100%;height:100%;max-height:330px;object-fit:contain}
+.zuri-product-card .product-meta{align-items:center}
+.zuri-product-card .product-order-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:3px;text-decoration:none;font-size:12px;font-weight:700}
+.zuri-product-card .product-order-button:hover{background:#075e54;color:#fff}
+@media(max-width:760px){.zuri-product-visual{min-height:190px;padding:12px}.footer-brand .brand-logo{width:54px;height:54px}}
