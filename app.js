@@ -192,7 +192,7 @@ if (typeof document !== "undefined") {
   }
 
   document.querySelectorAll(".year").forEach(node => { node.textContent = new Date().getFullYear(); });
-  // Collapse the masthead on downward scroll and reveal it on upward scroll.
+  // Direction-aware masthead: collapse on downward scroll and reveal on upward scroll.
   const siteHeader = document.querySelector(".site-header");
   if (siteHeader) {
     let lastScrollY = Math.max(0, window.scrollY);
