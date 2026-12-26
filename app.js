@@ -67,6 +67,19 @@ if (typeof document !== "undefined") {
     language = language === "fr" ? "en" : "fr";
     translate();
   }));
+  const heroProductSlides = [...document.querySelectorAll("[data-hero-product-slide]")];
+  if (heroProductSlides.length > 1) {
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    heroProductSlides.forEach((slide, index) => slide.classList.toggle("is-active", index === 0));
+    if (!reducedMotion) {
+      let heroProductIndex = 0;
+      window.setInterval(() => {
+        heroProductSlides[heroProductIndex].classList.remove("is-active");
+        heroProductIndex = (heroProductIndex + 1) % heroProductSlides.length;
+        heroProductSlides[heroProductIndex].classList.add("is-active");
+      }, 4200);
+    }
+  }
   document.querySelectorAll("[data-order-product]").forEach(button => button.addEventListener("click", () => {
     const name = language === "en" ? (button.dataset.productEn || button.dataset.orderProduct) : (button.dataset.productFr || button.dataset.orderProduct);
     window.open(buildWhatsAppUrl(buildProductEnquiryMessage(name, language)), "_blank", "noopener,noreferrer");
