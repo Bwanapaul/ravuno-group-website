@@ -845,3 +845,25 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
  .corporate-sector-grid{scroll-behavior:auto}
  .sector-card{transition:none}
 }
+
+/* Editorial sector detail pages */
+.sector-detail-page{background:#fff}
+.sector-detail-hero{padding:clamp(76px,10vw,130px) var(--gutter) clamp(68px,8vw,100px);background:#f0f6fb}
+.sector-detail-hero .overline{color:#56799b}
+.sector-detail-status{display:inline-flex;margin:22px 0 0;padding:8px 12px;border-radius:999px;background:#dcecf8;color:#355c80;font-size:9px;font-weight:800;letter-spacing:.1em}
+.sector-detail-hero h1{max-width:950px;margin:22px 0 24px;color:var(--blue);font:600 clamp(42px,7vw,78px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:-.035em}
+.sector-detail-intro{max-width:720px;margin:0;color:#596a7b;font-size:clamp(16px,1.7vw,19px);line-height:1.8}
+.sector-detail-content{display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.25fr);gap:clamp(34px,8vw,110px);padding:clamp(64px,9vw,110px) var(--gutter)}
+.sector-detail-content h2{margin:16px 0 0;color:var(--blue);font:600 clamp(30px,4vw,46px)/1.12 "Playfair Display",Georgia,serif}
+.sector-detail-content>div+div>p{margin:0;color:#566474;font-size:15px;line-height:1.9}
+.sector-detail-content h3{margin:36px 0 16px;color:var(--blue);font:600 22px "Playfair Display",Georgia,serif}
+.sector-detail-content ul{margin:0;padding-left:20px;color:#566474;font-size:14px;line-height:1.9}
+.sector-detail-content li+li{margin-top:10px}
+.sector-detail-note{margin:0 var(--gutter) 70px;padding:clamp(28px,5vw,54px);border-radius:28px;background:#e6f1f9}
+.sector-detail-note>p{margin:0;color:#557b9f;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.sector-detail-note h2{margin:15px 0 10px;color:var(--blue);font:600 clamp(26px,3.5vw,40px)/1.15 "Playfair Display",Georgia,serif}
+.sector-detail-note>span{display:block;max-width:760px;color:#586b7c;font-size:13px;line-height:1.7}
+.sector-detail-page .profile-footer{padding:0 var(--gutter)}
+.sector-detail-page .footer-bottom{display:flex;justify-content:space-between;gap:20px;padding:22px 0;color:#68717c;font-size:11px}
+.sector-detail-page .footer-bottom a{color:var(--blue);font-weight:700}
+@media(max-width:760px){.sector-detail-content{grid-template-columns:1fr;gap:25px}.sector-detail-note{margin-bottom:44px}.sector-detail-page .footer-bottom{flex-wrap:wrap}}
