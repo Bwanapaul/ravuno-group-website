@@ -720,3 +720,13 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
  
 /* The footer logo keeps its original white artwork background, without blending. */
 .footer-brand .brand-logo{background:#fff;padding:5px;border-radius:2px;mix-blend-mode:normal;object-fit:contain}
+
+ 
+/* Hero product images: no framed tile; keep each source photograph's native proportions. */
+.hero-art{width:100%;max-width:none;height:auto;aspect-ratio:auto;display:block;justify-self:stretch;align-self:center}
+.hero-product-slideshow{position:relative;width:100%;max-width:none;height:auto;aspect-ratio:auto;overflow:hidden;display:block;background:transparent;border:0;border-radius:0;box-shadow:none;isolation:isolate}
+.hero-product-slideshow img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;padding:0;margin:0;object-fit:contain;opacity:0;transition:opacity .85s ease;pointer-events:none}
+.hero-product-slideshow img:first-child{position:relative;inset:auto;width:100%;height:auto;max-width:100%;object-fit:contain;opacity:1}
+.hero-product-slideshow img.is-active{opacity:1}
+@media(max-width:760px){.hero-art{width:100%;max-width:100%;aspect-ratio:auto}.hero-product-slideshow img{padding:0}}
+@media(prefers-reduced-motion:reduce){.hero-product-slideshow img{transition:none}}
