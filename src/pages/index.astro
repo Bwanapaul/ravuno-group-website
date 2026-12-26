@@ -93,21 +93,51 @@
     
   </section>
 
-  <section class="corporate-portfolio" id="portfolio">
+  <section class="corporate-portfolio" id="portfolio" aria-labelledby="portfolio-heading">
     <div class="corporate-portfolio-heading">
-      <p class="overline" data-fr="UN GROUPE, PLUSIEURS HORIZONS" data-en="ONE GROUP, MULTIPLE HORIZONS">UN GROUPE, PLUSIEURS HORIZONS</p>
-      <h2 data-fr="Développer des entreprises. <em>Construire l’avenir.</em>" data-en="Developing businesses. <em>Building the future.</em>">Développer des entreprises. <em>Construire l’avenir.</em></h2>
-      <p data-fr="RAVUNO GROUP entend développer progressivement un portefeuille d’activités dans des secteurs productifs et commerciaux. Les domaines ci-dessous représentent des axes de développement envisagés, et non des divisions toutes déjà opérationnelles." data-en="RAVUNO GROUP intends to progressively develop a portfolio of businesses across productive and commercial sectors. The areas below are planned development priorities, not divisions that are all currently operational.">RAVUNO GROUP entend développer progressivement un portefeuille d’activités dans des secteurs productifs et commerciaux. Les domaines ci-dessous représentent des axes de développement envisagés, et non des divisions toutes déjà opérationnelles.</p>
+      <p class="overline" data-fr="NOS DOMAINES D’ACTIVITÉ" data-en="OUR BUSINESS AREAS">NOS DOMAINES D’ACTIVITÉ</p>
+      <h2 id="portfolio-heading" data-fr="Des secteurs. <em>Une même ambition.</em>" data-en="Different sectors. <em>One shared ambition.</em>">Des secteurs. <em>Une même ambition.</em></h2>
+      <p data-fr="Découvrez les domaines dans lesquels RAVUNO GROUP entend développer ses activités." data-en="Explore the areas in which RAVUNO GROUP intends to develop its businesses.">Découvrez les domaines dans lesquels RAVUNO GROUP entend développer ses activités.</p>
     </div>
-    <div class="corporate-sector-grid">
-      <article><span>01</span><h3 data-fr="Fabrication & produits de consommation" data-en="Manufacturing & consumer products">Fabrication & produits de consommation</h3><p data-fr="Produits ménagers, d’hygiène et biens de consommation." data-en="Household, personal-care and consumer goods.">Produits ménagers, d’hygiène et biens de consommation.</p><small data-fr="ACTIVITÉ INITIALE EN DÉVELOPPEMENT" data-en="INITIAL ACTIVITY IN DEVELOPMENT">ACTIVITÉ INITIALE EN DÉVELOPPEMENT</small></article>
-      <article><span>02</span><h3 data-fr="Agriculture & agro-industrie" data-en="Agriculture & agro-industry">Agriculture & agro-industrie</h3><p data-fr="Chaînes de valeur agricoles, transformation des céréales et production alimentaire." data-en="Agricultural value chains, grain processing and food production.">Chaînes de valeur agricoles, transformation des céréales et production alimentaire.</p><small data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</small></article>
-      <article><span>03</span><h3 data-fr="Transformation alimentaire" data-en="Food processing">Transformation alimentaire</h3><p data-fr="Transformation, conditionnement et produits alimentaires de consommation." data-en="Food processing, packaging and consumer food products.">Transformation, conditionnement et produits alimentaires de consommation.</p><small data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</small></article>
-      <article><span>04</span><h3 data-fr="Ingénierie & industrie" data-en="Engineering & industry">Ingénierie & industrie</h3><p data-fr="Fabrication, équipements industriels et services techniques." data-en="Fabrication, industrial equipment and technical services.">Fabrication, équipements industriels et services techniques.</p><small data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</small></article>
-      <article><span>05</span><h3 data-fr="Négoce & fournitures" data-en="Trading & supplies">Négoce & fournitures</h3><p data-fr="Quincaillerie, fournitures industrielles et matériaux de construction." data-en="Hardware, industrial supplies and building materials.">Quincaillerie, fournitures industrielles et matériaux de construction.</p><small data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</small></article>
-      <article><span>06</span><h3 data-fr="Eau & services associés" data-en="Water & related services">Eau & services associés</h3><p data-fr="Traitement, transformation, distribution et services liés à l’eau." data-en="Water treatment, processing, distribution and related services.">Traitement, transformation, distribution et services liés à l’eau.</p><small data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</small></article>
+    <div class="sector-carousel" data-sector-carousel aria-label="Secteurs d’activité">
+      <div class="corporate-sector-grid" data-sector-track tabindex="0" aria-label="Faites défiler les six secteurs horizontalement">
+        <a class="sector-card" href="manufacturing.html">
+          <span class="sector-card-number">01</span><h3 data-fr="Fabrication & produits de consommation" data-en="Manufacturing & consumer products">Fabrication & produits de consommation</h3>
+          <p data-fr="Développer des produits ménagers, d’hygiène et de consommation courante." data-en="Developing household, personal-care and everyday consumer products.">Développer des produits ménagers, d’hygiène et de consommation courante.</p>
+          <small data-fr="ACTIVITÉ INITIALE EN DÉVELOPPEMENT" data-en="INITIAL ACTIVITY IN DEVELOPMENT">ACTIVITÉ INITIALE EN DÉVELOPPEMENT</small><span class="sector-card-link" aria-hidden="true">↗</span>
+        </a>
+        <a class="sector-card" href="agriculture.html">
+          <span class="sector-card-number">02</span><h3 data-fr="Agriculture & agro-industrie" data-en="Agriculture & agro-industry">Agriculture & agro-industrie</h3>
+          <p data-fr="Explorer les chaînes de valeur agricoles, les cultures et l’agro-industrie." data-en="Exploring agricultural value chains, crop production and agribusiness.">Explorer les chaînes de valeur agricoles, les cultures et l’agro-industrie.</p>
+          <small data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</small><span class="sector-card-link" aria-hidden="true">↗</span>
+        </a>
+        <a class="sector-card" href="food-processing.html">
+          <span class="sector-card-number">03</span><h3 data-fr="Transformation alimentaire" data-en="Food processing">Transformation alimentaire</h3>
+          <p data-fr="Étudier la transformation, le conditionnement et la valorisation des aliments." data-en="Exploring food transformation, packaging and value addition.">Étudier la transformation, le conditionnement et la valorisation des aliments.</p>
+          <small data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</small><span class="sector-card-link" aria-hidden="true">↗</span>
+        </a>
+        <a class="sector-card" href="engineering.html">
+          <span class="sector-card-number">04</span><h3 data-fr="Ingénierie & industrie" data-en="Engineering & industry">Ingénierie & industrie</h3>
+          <p data-fr="Développer à terme des capacités techniques, des équipements et des solutions industrielles." data-en="Building future technical capabilities, equipment and industrial solutions.">Développer à terme des capacités techniques, des équipements et des solutions industrielles.</p>
+          <small data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</small><span class="sector-card-link" aria-hidden="true">↗</span>
+        </a>
+        <a class="sector-card" href="trading.html">
+          <span class="sector-card-number">05</span><h3 data-fr="Négoce & fournitures" data-en="Trading & supplies">Négoce & fournitures</h3>
+          <p data-fr="Envisager le commerce de matériaux, de quincaillerie et de fournitures professionnelles." data-en="Exploring trade in building materials, hardware and professional supplies.">Envisager le commerce de matériaux, de quincaillerie et de fournitures professionnelles.</p>
+          <small data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</small><span class="sector-card-link" aria-hidden="true">↗</span>
+        </a>
+        <a class="sector-card" href="water-services.html">
+          <span class="sector-card-number">06</span><h3 data-fr="Eau & services associés" data-en="Water & related services">Eau & services associés</h3>
+          <p data-fr="Étudier les solutions de traitement, de distribution et les services liés à l’eau." data-en="Exploring water treatment, distribution and related services.">Étudier les solutions de traitement, de distribution et les services liés à l’eau.</p>
+          <small data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</small><span class="sector-card-link" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="sector-carousel-controls">
+        <span data-fr="FAITES DÉFILER POUR EXPLORER" data-en="SCROLL TO EXPLORE">FAITES DÉFILER POUR EXPLORER</span>
+        <div><button type="button" data-sector-prev aria-label="Secteur précédent" disabled>←</button><button type="button" data-sector-next aria-label="Secteur suivant">→</button></div>
+      </div>
     </div>
-    <a class="inline-link" href="about.html"><span data-fr="Lire le profil du groupe" data-en="Read the group profile">Lire le profil du groupe</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+    <p class="sector-development-note" data-fr="Ces secteurs représentent des axes de développement envisagés ; ils ne constituent pas tous des divisions actuellement opérationnelles." data-en="These sectors represent planned areas of development; they are not all currently operating divisions.">Ces secteurs représentent des axes de développement envisagés ; ils ne constituent pas tous des divisions actuellement opérationnelles.</p>
   </section>
 
   <section class="gallery-section" id="gallery" data-reveal hidden aria-labelledby="gallery-heading">
