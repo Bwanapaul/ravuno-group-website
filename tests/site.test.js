@@ -474,16 +474,18 @@ test("uploaded DOSH and A-Posh product images appear in the product range withou
   assert.equal((products.match(/data-order-product=/g) || []).length, 9);
 });
 
-test("hero product display rotates through all available product photographs", async () => {
+test("hero image area below Explore DOSH rotates through every supplied product photograph", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
+  const heroSlideshow = hero.slice(hero.indexOf('data-hero-product-slideshow'), hero.indexOf('</div>', hero.indexOf('data-hero-product-slideshow')));
+  assert.match(heroSlideshow, /data-hero-product-slideshow/);
+  for (const image of ["WA0057", "WA0058", "WA0059", "WA0060", "WA0061", "WA0062"]) assert.match(heroSlideshow, new RegExp(image));
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
-  const firstSlot = products.slice(products.indexOf('data-featured-product-slideshow'), products.indexOf('</div>', products.indexOf('data-featured-product-slideshow')));
-  assert.match(firstSlot, /data-featured-product-slideshow/);
-  for (const image of ["WA0057", "WA0058", "WA0059", "WA0060", "WA0061", "WA0062"]) assert.match(firstSlot, new RegExp(image));
-  assert.match(js, /data-featured-product-slide/);
-  assert.match(js, /featuredProductSlides/);
+  assert.doesNotMatch(products, /data-hero-product-slideshow|data-hero-product-slide/);
+  assert.match(js, /data-hero-product-slide/);
+  assert.match(js, /heroProductSlides/);
 });
 
 test("all product enquiry actions share one WhatsApp button implementation", async () => {
@@ -498,9 +500,21 @@ test("all product enquiry actions share one WhatsApp button implementation", asy
   assert.match(css, /\.product-order-button\{[^}]*width:100%/s);
 });
 
-test("footer logo has no separate white tile behind it", async () => {
+test("footer logo sits on a clean white background matching the logo artwork", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.footer-brand \.brand-logo\{[^}]*background:transparent/s);
-  assert.match(css, /\.footer-brand \.brand-logo\{[^}]*mix-blend-mode:multiply/s);
+  assert.match(css, /\.footer-brand \.brand-logo\{[^}]*background:#fff/s);
+  assert.doesNotMatch(css, /\.footer-brand \.brand-logo\{[^}]*mix-blend-mode:multiply/s);
+});
+
+test("the hero slideshow is separate from catalogue images and all product order buttons share one style", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
+  assert.match(hero, /data-hero-product-slideshow/);
+  assert.match(css, /\.hero-product-slideshow/);
+  assert.match(css, /\.product-order-button\{[^}]*width:100%/s);
+  assert.match(css, /\.product-order-button\{[^}]*height:48px/);
+  assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
 });
