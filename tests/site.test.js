@@ -529,7 +529,7 @@ test("hero product slideshow has no card treatment and preserves source image pr
   assert.match(heroRules, /\.hero-product-slideshow img:first-child\{[^}]*position:relative[^}]*width:100%[^}]*height:auto/s);
 });
 
-test("hero slideshow shows exactly one photograph at a time without cross-image layering", async () => {
+test("hero slideshow shows exactly one photograph at a time without collapsing its image stage", async () => {
   const { readFile } = await import("node:fs/promises");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
@@ -537,5 +537,6 @@ test("hero slideshow shows exactly one photograph at a time without cross-image 
   assert.match(js, /slide.hidden = !active/);
   assert.match(js, /slide.setAttribute\("aria-hidden", String\(!active\)\)/);
   assert.match(css, /\.hero-product-slideshow img\[hidden\]\{display:none!important\}/);
-  assert.doesNotMatch(css.slice(css.lastIndexOf("/* Hero product images:")), /\.hero-product-slideshow img\.is-active\{opacity:1\}/);
+  assert.match(css, /\.hero-product-slideshow\{aspect-ratio:1\.5;height:auto\}/);
+  assert.match(css, /\.hero-product-slideshow img:first-child\{position:absolute;inset:0;width:100%;height:100%;object-fit:contain\}/);
 });
