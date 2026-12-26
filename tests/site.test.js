@@ -522,7 +522,7 @@ test("the hero slideshow is separate from catalogue images and all product order
 test("hero product slideshow has no card treatment and preserves source image proportions", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const heroRules = css.slice(css.lastIndexOf("/* Hero product carousel"));
+  const heroRules = css.slice(css.lastIndexOf("/* Hero product images:"));
   assert.match(heroRules, /\.hero-art\{[^}]*width:100%[^}]*max-width:none[^}]*aspect-ratio:auto/s);
   assert.match(heroRules, /\.hero-product-slideshow\{[^}]*background:transparent[^}]*border:0[^}]*box-shadow:none/s);
   assert.match(heroRules, /\.hero-product-slideshow img\{[^}]*object-fit:contain[^}]*padding:0/s);
