@@ -996,12 +996,16 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   outline-offset:3px;
 }
 
-/* Stability and motion pass: preserve layout, remove automatic card movement and smooth hero fades. */
-.site-header,
-.site-header.is-hidden{
-  transform:none !important;
-  transition:box-shadow .18s ease !important;
+/* Keep the collapsing masthead responsive without layout jumps. */
+.site-header{
+  will-change:transform;
+  transition:transform .24s cubic-bezier(.22,.61,.36,1),box-shadow .2s ease !important;
 }
+.site-header.is-hidden{
+  transform:translateY(-105%) !important;
+  pointer-events:none;
+}
+.hero-copy{padding-top:0}
 .hero-product-slideshow{
   position:relative;
   aspect-ratio:1.5;
