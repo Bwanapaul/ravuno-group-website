@@ -879,17 +879,17 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   letter-spacing:.08em;
 }
 .sector-card h3{
-  margin:20px 0 9px;
+  margin:12px 0 4px;
   color:#252b33;
   font-size:23px;
   line-height:1.24;
   letter-spacing:-.018em;
 }
 .sector-card p{
-  margin:0 0 15px;
-  color:#5e6268;
+  margin:0 0 11px;
+  color:#4e5359;
   font-size:13px;
-  line-height:1.58;
+  line-height:1.48;
 }
 .sector-card-focus{
   gap:7px;
@@ -909,8 +909,8 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   background:#a18c63;
 }
 @media(max-width:760px){
-  .sector-card h3{margin-top:17px;font-size:22px}
-  .sector-card p{font-size:13px;line-height:1.55}
+  .sector-card h3{margin:10px 0 4px;font-size:22px}
+  .sector-card p{margin-bottom:10px;font-size:13px;line-height:1.46}
   .sector-card-focus{gap:7px;padding-top:12px}
   .sector-card-focus li{font-size:12px;line-height:1.4}
 }
