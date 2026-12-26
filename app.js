@@ -75,14 +75,27 @@ if (typeof document !== "undefined") {
       heroProductIndex = (index + heroProductSlides.length) % heroProductSlides.length;
       heroProductSlides.forEach((slide, slideIndex) => {
         const active = slideIndex === heroProductIndex;
-        slide.hidden = !active;
         slide.classList.toggle("is-active", active);
         slide.setAttribute("aria-hidden", String(!active));
       });
     };
     showHeroProductSlide(0);
     if (!reducedMotion && heroProductSlides.length > 1) {
-      window.setInterval(() => showHeroProductSlide(heroProductIndex + 1), 3600);
+      let heroTimer = null;
+      const stopHeroTimer = () => { if (heroTimer) window.clearInterval(heroTimer); heroTimer = null; };
+      const startHeroTimer = () => {
+        stopHeroTimer();
+        if (document.hidden || !heroProductSlides.length) return;
+        heroTimer = window.setInterval(() => showHeroProductSlide(heroProductIndex + 1), 4200);
+      };
+      document.addEventListener("visibilitychange", startHeroTimer);
+      if ("IntersectionObserver" in window) {
+        const heroObserver = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) startHeroTimer();
+          else stopHeroTimer();
+        }, { threshold: 0.15 });
+        heroObserver.observe(document.querySelector("[data-hero-product-slideshow]"));
+      } else startHeroTimer();
     }
   }
   document.querySelectorAll("[data-order-product]").forEach(button => button.addEventListener("click", () => {
@@ -163,26 +176,7 @@ if (typeof document !== "undefined") {
   }
 
 
-  const sectorCarousel = document.querySelector("[data-sector-carousel]");
-  const sectorTrack = sectorCarousel?.querySelector("[data-sector-track]");
-  if (sectorCarousel && sectorTrack) {
-    const cards = [...sectorTrack.querySelectorAll(".sector-card")];
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const advanceSector = () => {
-      if (cards.length < 2) return;
-      const gap = parseFloat(getComputedStyle(sectorTrack).gap) || 20;
-      const step = cards[0].getBoundingClientRect().width + gap;
-      const end = Math.max(0, sectorTrack.scrollWidth - sectorTrack.clientWidth);
-      if (sectorTrack.scrollLeft >= end - 8) {
-        sectorTrack.scrollTo({ left: 0, behavior: reducedMotion ? "auto" : "smooth" });
-      } else {
-        sectorTrack.scrollBy({ left: step, behavior: reducedMotion ? "auto" : "smooth" });
-      }
-    };
-    if (!reducedMotion && cards.length > 1) {
-      window.setInterval(advanceSector, 4200);
-    }
-  }
+  // Sector cards remain user-controlled: no automatic horizontal movement.
   const revealTargets = [...document.querySelectorAll("[data-reveal]")];
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   if (revealTargets.length && !reduceMotion && "IntersectionObserver" in window) {
@@ -198,14 +192,6 @@ if (typeof document !== "undefined") {
   }
 
   document.querySelectorAll(".year").forEach(node => { node.textContent = new Date().getFullYear(); });
-  const siteHeader = document.querySelector(".site-header");
-  let lastScrollY = window.scrollY;
-  window.addEventListener("scroll", () => {
-    const currentScrollY = Math.max(0, window.scrollY);
-    if (Math.abs(currentScrollY - lastScrollY) < 8) return;
-    const scrollingDown = currentScrollY > lastScrollY;
-    siteHeader?.classList.toggle("is-hidden", scrollingDown && currentScrollY > 90);
-    lastScrollY = currentScrollY;
-  }, { passive: true });
+  // Keep the sticky masthead stable; do not hide/show it during scroll.
   translate();
 }
