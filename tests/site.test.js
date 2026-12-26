@@ -565,3 +565,27 @@ test("corporate profile presents the group as a parent company and labels future
   assert.match(about, /DÉVELOPPEMENT INITIAL/);
   assert.match(about, /ENVISAGÉ/);
 });
+
+
+test("corporate sectors are six accessible horizontal cards linking to individual sector pages", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  for (const page of ["manufacturing.html", "agriculture.html", "food-processing.html", "engineering.html", "trading.html", "water-services.html"]) {
+    assert.match(html, new RegExp('href="' + page + '"'));
+    assert.match(astro, new RegExp('href="' + page + '"'));
+    const detail = await readFile(new URL("../" + page, import.meta.url), "utf8");
+    assert.match(detail, /<html lang="fr">/i);
+    assert.match(detail, /name="viewport"/i);
+    assert.match(detail, /data-sector-detail/);
+  }
+  assert.equal((html.match(/class="sector-card"/g) || []).length, 6);
+  assert.match(html, /aria-label="Secteurs d’activité"/);
+  assert.match(css, /\.corporate-sector-grid\{[^}]*display:flex/);
+  assert.match(css, /scroll-snap-type:x mandatory/);
+  assert.match(css, /border-radius:24px/);
+  assert.match(js, /data-sector-carousel/);
+  assert.match(js, /prefers-reduced-motion/);
+});
