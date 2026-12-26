@@ -732,3 +732,8 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
 .hero-product-slideshow img.is-active{opacity:1}
 @media(max-width:760px){.hero-art{width:100%;max-width:100%;aspect-ratio:auto}.hero-product-slideshow img{padding:0}}
 @media(prefers-reduced-motion:reduce){.hero-product-slideshow img{transition:none}}
+
+
+/* A single visible hero slide prevents outgoing photographs from showing beneath the next one. */
+.hero-product-slideshow img[hidden]{display:none!important}
+.hero-product-slideshow img{opacity:1!important;transition:none!important}
