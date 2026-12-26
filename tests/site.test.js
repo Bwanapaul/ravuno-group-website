@@ -449,3 +449,15 @@ test("Read More threshold distinguishes short company copy from long copy", asyn
   assert.equal(shouldShowReadMore("RAVUNO GROUP develops everyday products."), false);
   assert.equal(shouldShowReadMore("Company information. ".repeat(20)), true);
 });
+
+test("RAVUNO logo replaces the header and footer monograms and Zuri is an additional product", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const brands = html.match(/class="brand-logo"[^>]*src="\/IMG-20261223-WA0037\.jpg"/g) || [];
+  assert.equal(brands.length, 2);
+  assert.match(html, /src="\/IMG-20261223-WA0057\.jpg"[^>]*alt="Zuri Beauty Soap/);
+  const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
+  assert.match(products, /Zuri Beauty Soap/);
+  assert.match(products, /125 g, 225 g and 250 g formats/);
+  assert.equal((products.match(/data-order-product=/g) || []).length, 3);
+});
