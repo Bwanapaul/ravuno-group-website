@@ -162,6 +162,54 @@ if (typeof document !== "undefined") {
     showSlide(0);
   }
 
+
+  const sectorCarousel = document.querySelector("[data-sector-carousel]");
+  const sectorTrack = sectorCarousel?.querySelector("[data-sector-track]");
+  if (sectorCarousel && sectorTrack) {
+    const cards = [...sectorTrack.querySelectorAll(".sector-card")];
+    const previous = sectorCarousel.querySelector("[data-sector-prev]");
+    const next = sectorCarousel.querySelector("[data-sector-next]");
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const canAutoScroll = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches ?? false;
+    let autoTimer = null;
+    let userInteracted = false;
+    const updateSectorControls = () => {
+      const maxScroll = Math.max(0, sectorTrack.scrollWidth - sectorTrack.clientWidth);
+      if (previous) previous.disabled = sectorTrack.scrollLeft <= 4;
+      if (next) next.disabled = sectorTrack.scrollLeft >= maxScroll - 4;
+    };
+    const moveSectorTrack = direction => {
+      const firstCard = cards[0];
+      const gap = parseFloat(getComputedStyle(sectorTrack).columnGap || getComputedStyle(sectorTrack).gap) || 18;
+      const distance = firstCard ? firstCard.getBoundingClientRect().width + gap : sectorTrack.clientWidth * .8;
+      sectorTrack.scrollBy({ left: direction * distance, behavior: reducedMotion ? "auto" : "smooth" });
+    };
+    previous?.addEventListener("click", () => { userInteracted = true; stopSectorAutoScroll(); moveSectorTrack(-1); });
+    next?.addEventListener("click", () => { userInteracted = true; stopSectorAutoScroll(); moveSectorTrack(1); });
+    sectorTrack.addEventListener("scroll", updateSectorControls, { passive: true });
+    sectorTrack.addEventListener("pointerdown", () => { userInteracted = true; stopSectorAutoScroll(); }, { passive: true });
+    sectorTrack.addEventListener("focusin", () => { userInteracted = true; stopSectorAutoScroll(); });
+    function stopSectorAutoScroll() { if (autoTimer) window.clearInterval(autoTimer); autoTimer = null; }
+    if (canAutoScroll && !reducedMotion && cards.length > 1) {
+      sectorCarousel.addEventListener("mouseenter", stopSectorAutoScroll);
+      sectorCarousel.addEventListener("mouseleave", () => { if (!userInteracted) startSectorAutoScroll(); });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopSectorAutoScroll();
+        else if (!userInteracted) startSectorAutoScroll();
+      });
+      function startSectorAutoScroll() {
+        stopSectorAutoScroll();
+        if (document.hidden || userInteracted) return;
+        autoTimer = window.setInterval(() => {
+          const end = sectorTrack.scrollWidth - sectorTrack.clientWidth;
+          if (sectorTrack.scrollLeft >= end - 8) sectorTrack.scrollTo({ left: 0, behavior: "smooth" });
+          else moveSectorTrack(1);
+        }, 4800);
+      }
+      startSectorAutoScroll();
+    }
+    updateSectorControls();
+  }
   const revealTargets = [...document.querySelectorAll("[data-reveal]")];
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   if (revealTargets.length && !reduceMotion && "IntersectionObserver" in window) {
