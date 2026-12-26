@@ -995,3 +995,64 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
   outline:2px solid #8eacd0;
   outline-offset:3px;
 }
+
+/* Stability and motion pass: preserve layout, remove automatic card movement and smooth hero fades. */
+.site-header,
+.site-header.is-hidden{
+  transform:none !important;
+  transition:box-shadow .18s ease !important;
+}
+.hero-product-slideshow{
+  position:relative;
+  aspect-ratio:1.5;
+  overflow:hidden;
+}
+.hero-product-slideshow img,
+.hero-product-slideshow img:first-child{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  padding:0;
+  margin:0;
+  object-fit:contain;
+  opacity:0 !important;
+  transition:opacity .55s ease !important;
+}
+.hero-product-slideshow img.is-active{
+  opacity:1 !important;
+}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:88px;
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-product-slideshow img{transition:none!important}
+}
+
+/* Unified six-sector page */
+.all-sectors-heading{padding:clamp(52px,7vw,90px) var(--gutter) clamp(36px,5vw,60px);background:#f3efe6}
+.all-sectors-heading .overline{margin-bottom:18px}
+.all-sectors-heading h1{margin:0 0 18px;color:var(--blue);font:600 clamp(40px,6vw,68px)/1.06 "Playfair Display",Georgia,serif;letter-spacing:-.03em}
+.all-sectors-heading>p:not(.overline){max-width:780px;margin:0;color:#4e5965;font-size:15px;line-height:1.8}
+.all-sectors-nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px}
+.all-sectors-nav a{color:var(--blue);font-size:11px;font-weight:700}
+.all-sectors-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.all-sector-entry{scroll-margin-top:24px;border-bottom:1px solid #e7ebef;padding-bottom:34px}
+.all-sector-entry .sector-detail-hero{padding-top:clamp(46px,6vw,76px);padding-bottom:clamp(38px,5vw,62px)}
+.all-sector-entry .sector-detail-hero h2{max-width:950px;margin:22px 0 24px;color:var(--blue);font:600 clamp(36px,5.5vw,64px)/1.07 "Playfair Display",Georgia,serif;letter-spacing:-.03em}
+.all-sector-entry .sector-detail-content{padding-top:clamp(38px,5vw,64px);padding-bottom:clamp(38px,5vw,64px)}
+.all-sector-entry .sector-detail-content h3{margin:16px 0 0;color:var(--blue);font:600 clamp(25px,3.3vw,40px)/1.12 "Playfair Display",Georgia,serif}
+.all-sector-entry .sector-detail-content h4{margin:30px 0 14px;color:var(--blue);font:600 20px "Playfair Display",Georgia,serif}
+.all-sector-entry .sector-detail-note{margin-bottom:20px;border-radius:4px}
+.all-sectors-footer{padding:0 var(--gutter)}
+@media(max-width:760px){
+ .all-sectors-heading{padding-top:42px}
+ .all-sectors-heading>p:not(.overline){font-size:14px}
+ .all-sectors-nav{gap:13px 18px}
+ .all-sector-entry{padding-bottom:20px}
+ .all-sector-entry .sector-detail-content{padding-top:34px;padding-bottom:34px}
+ .all-sector-entry .sector-detail-note{margin-bottom:12px}
+}
