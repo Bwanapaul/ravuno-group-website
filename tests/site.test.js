@@ -461,3 +461,15 @@ test("RAVUNO logo replaces the header and footer monograms and Zuri is an additi
   assert.match(products, /125 g, 225 g and 250 g formats/);
   assert.equal((products.match(/data-order-product=/g) || []).length, 3);
 });
+
+test("uploaded DOSH and A-Posh product images appear in the product range without replacing existing products", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
+  for (const filename of ["IMG-20261223-WA0058.jpg","IMG-20261223-WA0059.jpg","IMG-20261223-WA0060.jpg","IMG-20261223-WA0061.jpg","IMG-20261223-WA0062.jpg"]) {
+    assert.ok(products.includes(filename), filename + " should be displayed in the product range");
+  }
+  for (const name of ["DOSH 600 g","Carton DOSH","A-Posh"]) assert.ok(products.includes(name), name + " product label should be present");
+  for (const existing of ["DOSH 1 kg","DOSH 800 g","Zuri Beauty Soap"]) assert.ok(products.includes(existing), existing + " must remain visible");
+  assert.equal((products.match(/data-order-product=/g) || []).length, 6);
+});
