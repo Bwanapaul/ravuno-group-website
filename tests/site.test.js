@@ -558,7 +558,7 @@ test("corporate profile presents the group as a parent company and labels future
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
   assert.match(html, /id="portfolio"/);
-  assert.match(about, /Ces secteurs représentent|axes de développement/i);
+  assert.match(about, /ENVISAGÉ|DÉVELOPPEMENT/i);
   assert.match(about, /id="direction"/);
   assert.match(about, /société mère/i);
   assert.match(about, /data-about-full-story/);
