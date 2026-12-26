@@ -388,7 +388,7 @@ test("product WhatsApp actions use the WhatsApp icon and green treatment", async
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
   assert.equal((products.match(/data-order-product=/g) || []).length, 9);
-  assert.equal((products.match(/<use href="#icon-whatsapp"\/>/g) || []).length, 6);
+  assert.equal((products.match(/<use href="#icon-whatsapp"\/>/g) || []).length, 9);
   assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
   assert.match(css, /\.product-order-button\{[^}]*color:#fff/s);
 });
