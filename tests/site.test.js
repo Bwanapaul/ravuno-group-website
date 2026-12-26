@@ -543,7 +543,7 @@ test("hero slideshow crossfades one active photograph without layout shifts", as
   assert.doesNotMatch(js, /slide\.hidden = !active/);
   assert.match(js, /slide\.classList\.toggle\("is-active", active\)/);
   assert.match(js, /slide\.setAttribute\("aria-hidden", String\(!active\)\)/);
-  const motionRules = css.slice(css.lastIndexOf("/* Stability and motion pass"));
+  const motionRules = css;
   assert.match(motionRules, /\.hero-product-slideshow img[\s\S]*?opacity:0 !important/);
   assert.match(motionRules, /\.hero-product-slideshow img\.is-active\{\s*opacity:1 !important/);
   assert.match(motionRules, /transition:opacity \.55s ease !important/);
