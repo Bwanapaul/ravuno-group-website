@@ -206,15 +206,13 @@ test("floating WhatsApp action is icon-only and accessible", async () => {
   assert.doesNotMatch(action, /<span[^>]*>\s*WhatsApp\s*<\/span>/i);
 });
 
-test("header hides on downward scroll and returns on upward scroll", async () => {
+test("header remains stable and visible while the page scrolls", async () => {
   const { readFile } = await import("node:fs/promises");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(js, /lastScrollY/);
-  assert.match(js, /currentScrollY\s*>\s*lastScrollY/);
-  assert.match(js, /scrollingDown\s*=\s*currentScrollY\s*>\s*lastScrollY/);
-  assert.match(js, /classList\.toggle\("is-hidden",\s*scrollingDown\s*&&\s*currentScrollY\s*>\s*90\)/);
-  assert.match(css, /\.site-header\.is-hidden/);
+  assert.doesNotMatch(js, /lastScrollY|is-hidden/);
+  assert.match(css, /\.site-header,\s*\.site-header\.is-hidden\{\s*transform:none !important;/s);
+  assert.match(css, /position:sticky/);
 });
 
 
@@ -529,16 +527,19 @@ test("hero product slideshow has no card treatment and preserves source image pr
   assert.match(css, /\.hero-product-slideshow img:first-child\{position:absolute;inset:0;width:100%;height:100%;object-fit:contain\}/);
 });
 
-test("hero slideshow shows exactly one photograph at a time without collapsing its image stage", async () => {
+test("hero slideshow crossfades one active photograph without layout shifts", async () => {
   const { readFile } = await import("node:fs/promises");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(js, /const active = slideIndex === heroProductIndex/);
-  assert.match(js, /slide.hidden = !active/);
-  assert.match(js, /slide.setAttribute\("aria-hidden", String\(!active\)\)/);
-  assert.match(css, /\.hero-product-slideshow img\[hidden\]\{display:none!important\}/);
+  assert.doesNotMatch(js, /slide\.hidden = !active/);
+  assert.match(js, /slide\.classList\.toggle\("is-active", active\)/);
+  assert.match(js, /slide\.setAttribute\("aria-hidden", String\(!active\)\)/);
+  const motionRules = css.slice(css.lastIndexOf("/* Stability and motion pass"));
+  assert.match(motionRules, /\.hero-product-slideshow img[\s\S]*?opacity:0 !important/);
+  assert.match(motionRules, /\.hero-product-slideshow img\.is-active\{\s*opacity:1 !important/);
+  assert.match(motionRules, /transition:opacity \.55s ease !important/);
   assert.match(css, /\.hero-product-slideshow\{aspect-ratio:1\.5;height:auto\}/);
-  assert.match(css, /\.hero-product-slideshow img:first-child\{position:absolute;inset:0;width:100%;height:100%;object-fit:contain\}/);
 });
 
 
@@ -567,31 +568,31 @@ test("corporate profile presents the group as a parent company and labels future
 });
 
 
-test("corporate sectors are six accessible horizontal cards linking to individual sector pages", async () => {
+test("six homepage sector cards open their matching anchor on one all-sectors page", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  const sectors = await readFile(new URL("../sectors.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  for (const page of ["manufacturing.html", "agriculture.html", "food-processing.html", "engineering.html", "trading.html", "water-services.html"]) {
-    assert.match(html, new RegExp('href="' + page + '"'));
-    assert.match(astro, new RegExp('href="' + page + '"'));
-    const detail = await readFile(new URL("../" + page, import.meta.url), "utf8");
-    assert.match(detail, /<html lang="fr">/i);
-    assert.match(detail, /name="viewport"/i);
-    assert.match(detail, /data-sector-detail/);
+  const anchors = ["sector-manufacturing", "sector-agriculture", "sector-food-processing", "sector-engineering", "sector-trading", "sector-water"];
+  for (const page of [html, astro]) {
+    assert.equal((page.match(/class="sector-card"/g) || []).length, 6);
+    anchors.forEach(anchor => assert.match(page, new RegExp('href="sectors\\.html#' + anchor + '"')));
+    assert.match(page, /aria-label="Secteurs d’activité"/);
+    assert.doesNotMatch(page, /href="(?:manufacturing|agriculture|food-processing|engineering|trading|water-services)\.html"/);
   }
-  assert.equal((html.match(/class="sector-card"/g) || []).length, 6);
-  assert.match(html, /aria-label="Secteurs d’activité"/);
+  assert.equal((sectors.match(/class="all-sector-entry"/g) || []).length, 6);
+  anchors.forEach(anchor => assert.match(sectors, new RegExp('id="' + anchor + '"')));
+  assert.match(sectors, /id="sector-trading"[\s\S]*?Négoce &amp; fournitures|id="sector-trading"[\s\S]*?Négoce & fournitures/);
+  assert.match(sectors, /href="#sector-water"/);
   assert.match(css, /\.corporate-sector-grid\{[^}]*display:flex/);
   assert.match(css, /scroll-snap-type:x mandatory/);
-  assert.match(css, /border-radius:24px/);
-  assert.match(js, /data-sector-carousel/);
-  assert.match(js, /prefers-reduced-motion/);
+  assert.match(css, /\.sector-card\{[^}]*min-height:410px/i);
+  assert.doesNotMatch(js, /advanceSector|data-sector-carousel/);
 });
 
-
-test("sector cards use midnight indigo, richer content, no carousel labels, and uninterrupted automatic movement", async () => {
+test("sector cards use warm ivory, stable interaction states, and user-controlled movement", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
@@ -600,13 +601,12 @@ test("sector cards use midnight indigo, richer content, no carousel labels, and 
   for (const page of [html, astro]) {
     assert.equal((page.match(/class="sector-card"/g) || []).length, 6);
     assert.doesNotMatch(page, /FAITES DÉFILER POUR EXPLORER|SCROLL TO EXPLORE|data-sector-prev|data-sector-next|sector-development-note/);
-    assert.match(page, /class="sector-card" href="manufacturing.html"/);
     assert.match(page, /class="sector-card-focus"/);
   }
-  assert.match(css, /\.sector-card\{[^}]*background:#24245f/i);
-  assert.match(css, /\.sector-card\{[^}]*min-height:350px/i);
-  assert.match(css, /\.sector-card\{[^}]*color:#fff/i);
-  assert.match(js, /setInterval\(/);
-  assert.doesNotMatch(js, /userInteracted|mouseenter.*stopSectorAutoScroll|pointerdown.*stopSectorAutoScroll/);
+  assert.match(css, /\.sector-card\{[\s\S]*?background:#f3efe6/i);
+  assert.match(css, /\.sector-card\{[^}]*min-height:410px/i);
+  assert.match(css, /\.sector-card:focus-visible/);
+  assert.match(css, /-webkit-tap-highlight-color:transparent/);
+  assert.doesNotMatch(js, /advanceSector|data-sector-carousel/);
   assert.match(js, /prefers-reduced-motion/);
 });
