@@ -192,6 +192,32 @@ if (typeof document !== "undefined") {
   }
 
   document.querySelectorAll(".year").forEach(node => { node.textContent = new Date().getFullYear(); });
-  // Keep the sticky masthead stable; do not hide/show it during scroll.
+  // Collapse the masthead on downward scroll and reveal it on upward scroll.
+  const siteHeader = document.querySelector(".site-header");
+  if (siteHeader) {
+    let lastScrollY = Math.max(0, window.scrollY);
+    let scrollFrame = 0;
+    const updateHeader = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const delta = currentY - lastScrollY;
+      if (currentY < 72) {
+        siteHeader.classList.remove("is-hidden");
+      } else if (delta > 7 && currentY > 140) {
+        siteHeader.classList.add("is-hidden");
+      } else if (delta < -7) {
+        siteHeader.classList.remove("is-hidden");
+      }
+      lastScrollY = currentY;
+      scrollFrame = 0;
+    };
+    window.addEventListener("scroll", () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(updateHeader);
+    }, { passive: true });
+    window.addEventListener("pageshow", () => {
+      lastScrollY = Math.max(0, window.scrollY);
+      siteHeader.classList.remove("is-hidden");
+    });
+  }
   translate();
 }
