@@ -49,11 +49,11 @@ test("stylesheet includes responsive layouts and avoids a fixed-width page", asy
   assert.match(css, /overflow-wrap/);
 });
 
-test("each DOSH product has an individual bilingual enquiry action", async () => {
+test("each product has an individual bilingual enquiry action", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
-  assert.equal((products.match(/data-order-product=/g) || []).length, 3);
+  assert.equal((products.match(/data-order-product=/g) || []).length, 6);
   assert.match(products, /data-product-fr="DOSH 1 kg – Bleu ciel"/);
   assert.match(products, /data-product-fr="DOSH 1 kg – Blanc"/);
   assert.match(products, /data-product-fr="DOSH 800 g"/);
@@ -303,7 +303,7 @@ test("DOSH product cards use individual WhatsApp enquiry actions instead of quan
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
-  assert.equal((products.match(/data-order-product=/g) || []).length, 3);
+  assert.equal((products.match(/data-order-product=/g) || []).length, 6);
   assert.doesNotMatch(products, /type="number"|class="quantity"|id="send-order"|class="order-strip"/);
   assert.match(products, /DOSH 1 kg – Bleu ciel/);
   assert.match(products, /DOSH 1 kg – Blanc/);
@@ -387,8 +387,8 @@ test("product WhatsApp actions use the WhatsApp icon and green treatment", async
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
-  assert.equal((products.match(/data-order-product=/g) || []).length, 3);
-  assert.equal((products.match(/<use href="#icon-whatsapp"\/>/g) || []).length, 3);
+  assert.equal((products.match(/data-order-product=/g) || []).length, 6);
+  assert.equal((products.match(/<use href="#icon-whatsapp"\/>/g) || []).length, 6);
   assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
   assert.match(css, /\.product-order-button\{[^}]*color:#fff/s);
 });
@@ -459,7 +459,7 @@ test("RAVUNO logo replaces the header and footer monograms and Zuri is an additi
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
   assert.match(products, /Zuri Beauty Soap/);
   assert.match(products, /125 g, 225 g and 250 g formats/);
-  assert.equal((products.match(/data-order-product=/g) || []).length, 3);
+  assert.equal((products.match(/data-order-product=/g) || []).length, 6);
 });
 
 test("uploaded DOSH and A-Posh product images appear in the product range without replacing existing products", async () => {
