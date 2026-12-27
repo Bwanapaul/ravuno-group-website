@@ -618,3 +618,31 @@ test("sector cards use warm ivory, stable interaction states, and user-controlle
   assert.doesNotMatch(js, /advanceSector|data-sector-carousel/);
   assert.match(js, /prefers-reduced-motion/);
 });
+
+
+test("homepage displays the complete corporate motto and removes redundant section eyebrows", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  for (const page of [html, astro]) {
+    const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="intro-section"'));
+    assert.match(hero, /data-en="BUILDING INDUSTRIES\. CREATING OPPORTUNITIES\. TRANSFORMING AFRICA\."/);
+    assert.match(hero, /data-fr="BÂTIR L’INDUSTRIE\. CRÉER DES OPPORTUNITÉS\. TRANSFORMER L’AFRIQUE\."/);
+    assert.doesNotMatch(page, /OUR BUSINESS AREAS|NOS DOMAINES D’ACTIVITÉ/);
+    assert.doesNotMatch(page, /DOSH PARTNERS|PARTENAIRES DOSH/);
+    const distribution = page.slice(page.indexOf('<section class="distribution-section"'), page.indexOf('<section class="contact-section"'));
+    assert.match(distribution, /data-en="Distributors"/);
+    assert.match(distribution, /data-en="Retailers"/);
+  }
+});
+
+test("homepage section navigation keeps smooth anchor movement and a responsive masthead transition", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  assert.match(css, /html\s*\{[^}]*scroll-behavior:\s*smooth/s);
+  assert.match(css, /\.site-header\s*\{[^}]*transition:\s*transform\s+\.24s/s);
+  assert.match(css, /\.corporate-portfolio-heading h2\s*\{[^}]*margin:\s*0\s+0\s+12px/s);
+  assert.match(css, /\.distribution-points\s*\{[^}]*margin-top:\s*22px/s);
+  assert.match(js, /requestAnimationFrame\(updateHeader\)/);
+});
