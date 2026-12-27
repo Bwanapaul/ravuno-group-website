@@ -1215,3 +1215,91 @@ body:not(.ravuno-profile-page) .hero-bottomline span:last-child{color:#fff}
 @media(prefers-reduced-motion:reduce){
   body:not(.ravuno-profile-page) .hero{scroll-behavior:auto}
 }
+
+
+/* Homepage hero refinement: balanced corporate headline and restored product photography. */
+body:not(.ravuno-profile-page) .hero{
+  grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);
+  align-items:center;
+  column-gap:clamp(28px,5vw,76px);
+}
+body:not(.ravuno-profile-page) .hero-copy{
+  width:100%;
+  max-width:760px;
+}
+body:not(.ravuno-profile-page) .hero h1{
+  max-width:760px;
+  text-wrap:balance;
+}
+body:not(.ravuno-profile-page) .hero h1 .hero-brand{
+  display:block;
+  margin:0 0 .12em;
+  color:#d8b46a;
+  font-family:Manrope,sans-serif;
+  font-size:.48em;
+  font-weight:800;
+  line-height:1.12;
+  letter-spacing:.095em;
+  text-transform:uppercase;
+  text-shadow:0 2px 18px rgba(0,0,0,.28);
+}
+body:not(.ravuno-profile-page) .hero h1 em{
+  color:#e5edf8;
+  font-weight:500;
+}
+body:not(.ravuno-profile-page) .hero-art{
+  display:flex;
+  width:100%;
+  max-width:560px;
+  min-width:0;
+  justify-self:end;
+  align-items:center;
+}
+body:not(.ravuno-profile-page) .hero-product-slideshow{
+  width:100%;
+  max-width:560px;
+  aspect-ratio:1.12;
+  height:auto;
+  overflow:hidden;
+}
+body:not(.ravuno-profile-page) .hero-product-slideshow img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:0!important;
+  transition:opacity .55s ease!important;
+}
+body:not(.ravuno-profile-page) .hero-product-slideshow img.is-active{
+  opacity:1!important;
+}
+body:not(.ravuno-profile-page) .hero-bottomline{grid-column:1/-1}
+@media(max-width:760px){
+  body:not(.ravuno-profile-page) .hero{
+    grid-template-columns:minmax(0,1fr);
+    gap:24px;
+    min-height:0;
+    padding:clamp(104px,17vw,138px) var(--gutter) 46px;
+  }
+  body:not(.ravuno-profile-page) .hero-copy{max-width:680px}
+  body:not(.ravuno-profile-page) .hero h1{font-size:clamp(39px,9.6vw,60px)}
+  body:not(.ravuno-profile-page) .hero h1 .hero-brand{
+    font-size:.42em;
+    letter-spacing:.085em;
+  }
+  body:not(.ravuno-profile-page) .hero-art{
+    width:100%;
+    max-width:460px;
+    justify-self:center;
+    margin:0 auto;
+  }
+  body:not(.ravuno-profile-page) .hero-product-slideshow{
+    max-width:460px;
+    aspect-ratio:1.45;
+  }
+  body:not(.ravuno-profile-page) .hero-bottomline{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.ravuno-profile-page) .hero-product-slideshow img{transition:none!important}
+}
