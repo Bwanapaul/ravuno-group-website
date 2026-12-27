@@ -1990,6 +1990,7 @@ button{
 }
 .sector-visual-credit{
   position:absolute;
+  z-index:1;
   right:22px;
   bottom:18px;
   max-width:calc(100% - 44px);
