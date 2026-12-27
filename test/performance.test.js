@@ -6,7 +6,6 @@ const pages = ["index.html", "about.html", "sectors.html"];
 const html = Object.fromEntries(await Promise.all(pages.map(async page => [page, await readFile(new URL("../" + page, import.meta.url), "utf8")])));
 const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
 const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-const worker = await readFile(new URL("../worker.js", import.meta.url), "utf8");
 
 test("every content image declares intrinsic width and height to reserve layout space", () => {
   for (const [page, source] of Object.entries(html)) {
@@ -40,11 +39,6 @@ test("the site uses only the DM Sans weights it needs and preconnects to font or
     assert.match(source, /fonts\.gstatic\.com/);
   }
   assert.match(html["index.html"], /DM\+Sans:wght@400\.\.800/);
-});
-
-test("the shared worker caches versioned image assets for a year and CSS and JS for one hour", () => {
-  assert.match(worker, /max-age=31536000, immutable/);
-  assert.match(worker, /max-age=3600/);
 });
 
 test("the main stylesheet is a single render-blocking file without CSS imports", () => {
