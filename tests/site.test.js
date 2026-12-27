@@ -627,13 +627,14 @@ test("homepage no longer contains the repetitive Who We Are company introduction
 });
 
 
-test("About Us is a standalone reading page with only a back-to-home control", async () => {
+test("About Us uses the shared site top bar with its page title and no duplicate controls", async () => {
   const { readFile } = await import("node:fs/promises");
   const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(about, /<h1[^>]*>About Us<\/h1>/i);
-  assert.match(about, /class="about-back"[^>]*href="index\.html"/i);
-  assert.doesNotMatch(about, /class="site-header|class="profile-header|class="profile-nav|class="profile-hero/);
-  assert.doesNotMatch(about, /profile-nav|profile-hero|site-header/);
-  assert.match(homepage, /href="about\.html"><span[^>]*>About Us<\/span>/);
+  assert.match(about, /<header class="site-header">[\s\S]*?<span class="brand-name">About Us<\/span>[\s\S]*?<\/header>/);
+  assert.match(about, /class="language-switch"/);
+  assert.match(about, /class="drawer-toggle"/);
+  assert.doesNotMatch(about, /about-back|about-language|<h1[^>]*>About Us<\/h1>/);
+  assert.doesNotMatch(about, /class="profile-nav|class="profile-hero/);
+  assert.match(homepage, /href="about\.html"><span>About Us<\/span>/);
 });
