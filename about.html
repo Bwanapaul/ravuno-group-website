@@ -12,16 +12,31 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="about-page">
-<main class="about-reading-page">
-  <div class="about-topline">
-    <a class="about-back" href="index.html" aria-label="Back to home"><span aria-hidden="true">←</span><span data-fr="Retour à l’accueil" data-en="Back to home">Retour à l’accueil</span></a>
-    <button class="language-switch about-language" type="button" aria-label="Passer en anglais"><span>EN</span></button>
+<header class="site-header">
+  <div class="header-start">
+    <a class="brand" href="index.html#top" aria-label="RAVUNO GROUP — home"><img class="brand-logo" src="/IMG-20261223-WA0037.jpg" alt="RAVUNO GROUP logo" /><span class="brand-name">About Us</span></a>
   </div>
-  <header class="about-heading">
-    <p class="about-eyebrow">RAVUNO GROUP</p>
-    <h1>About Us</h1>
+  <div class="header-actions">
+    <button class="language-switch" type="button" aria-label="Passer en anglais"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-globe"/></svg><span>EN</span></button>
+    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="site-drawer" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<aside class="navigation-drawer" id="site-drawer" aria-label="Navigation principale" aria-hidden="true">
+  <nav class="drawer-links" aria-label="Navigation principale">
+    <a href="index.html#top"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-home"/></svg><span data-fr="Accueil" data-en="Home">Accueil</span></a>
+    <a href="index.html#entreprise"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-building"/></svg><span data-fr="L’entreprise" data-en="Company">L’entreprise</span></a>
+    <a href="index.html#dosh"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-soap"/></svg><span data-fr="DOSH" data-en="DOSH">DOSH</span></a>
+    <a href="index.html#gallery" data-gallery-nav hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-building"/></svg><span data-fr="Galerie" data-en="Gallery">Galerie</span></a>
+    <a href="index.html#distribution"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-truck"/></svg><span data-fr="Distribution" data-en="Distribution">Distribution</span></a>
+    <a href="index.html#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-mail"/></svg><span data-fr="Contact" data-en="Contact">Contact</span></a>
+  </nav>
+</aside>
+<main class="about-reading-page">
+  <div class="about-heading">
     <p data-fr="RAVUNO GROUP est un groupe d’entreprises privé d’origine burundaise, en développement avec une ambition de croissance industrielle et commerciale à long terme en Afrique de l’Est et centrale." data-en="RAVUNO GROUP is a privately owned business group originating in Burundi, being developed with a long-term ambition for industrial and commercial growth across East and Central Africa.">RAVUNO GROUP est un groupe d’entreprises privé d’origine burundaise, en développement avec une ambition de croissance industrielle et commerciale à long terme en Afrique de l’Est et centrale.</p>
-  </header>
+  </div>
 <section class="profile-section profile-story" id="background">
   <div class="profile-kicker">01 / <span data-fr="NOTRE HISTOIRE" data-en="OUR BACKGROUND">NOTRE HISTOIRE</span></div>
   <div data-about-full-story><h2 data-fr="Une vision qui dépasse une seule activité." data-en="A vision beyond a single business.">Une vision qui dépasse une seule activité.</h2>
