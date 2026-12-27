@@ -1422,3 +1422,149 @@ body:not(.ravuno-profile-page) .hero-product-slideshow{display:none!important}
   .about-reading-page .profile-sector-list small{grid-column:2;text-align:left}
   .about-footer{flex-wrap:wrap}
 }
+
+
+/* About Us — consistent editorial reading system */
+.about-page{font-family:"DM Sans",Arial,sans-serif;background:#fff;color:#303841}
+.about-page .about-reading-page{
+  width:min(100%,1100px);
+  margin:0 auto;
+  padding:54px clamp(24px,6vw,76px) 76px;
+}
+.about-page .about-intro{
+  max-width:860px;
+  margin:0 0 48px;
+  padding:0;
+}
+.about-page .about-lead{
+  margin:0;
+  color:#26364d;
+  font-size:clamp(19px,2.1vw,23px);
+  font-weight:500;
+  line-height:1.62;
+  letter-spacing:-.015em;
+}
+.about-page .about-section{
+  display:block;
+  margin:0;
+  padding:34px 0 38px;
+  border:0;
+  border-top:1px solid #e7e9ec;
+}
+.about-page .about-section>h2{
+  max-width:760px;
+  margin:0 0 18px;
+  color:#142d70;
+  font-family:"DM Sans",Arial,sans-serif;
+  font-size:clamp(25px,3vw,32px);
+  font-weight:700;
+  line-height:1.22;
+  letter-spacing:-.035em;
+}
+.about-page .about-copy{
+  max-width:790px;
+}
+.about-page .about-copy p,
+.about-page .about-direction-grid p,
+.about-page .about-values-grid p,
+.about-page .about-sector-list p{
+  margin:0 0 14px;
+  color:#515c68;
+  font-size:15px;
+  font-weight:400;
+  line-height:1.78;
+}
+.about-page .about-copy p:last-child,
+.about-page .about-direction-grid p:last-child,
+.about-page .about-values-grid p:last-child,
+.about-page .about-sector-list p:last-child{margin-bottom:0}
+.about-page .about-motto{
+  margin-top:22px!important;
+  color:#142d70!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  letter-spacing:.075em;
+  line-height:1.6!important;
+}
+.about-page .about-direction-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:42px;
+  max-width:900px;
+}
+.about-page .about-direction-grid h3,
+.about-page .about-values-grid h3,
+.about-page .about-sector-list h3{
+  margin:0 0 8px;
+  color:#243b67;
+  font-family:"DM Sans",Arial,sans-serif;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.35;
+  letter-spacing:-.015em;
+}
+.about-page .about-values-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:52px;
+  row-gap:22px;
+  max-width:900px;
+}
+.about-page .about-values-grid article{
+  padding-top:14px;
+  border-top:1px solid #e7e9ec;
+}
+.about-page .about-values-grid p{font-size:14px;line-height:1.68}
+.about-page .about-sector-list{
+  max-width:920px;
+  margin-top:22px;
+  border-top:1px solid #e7e9ec;
+}
+.about-page .about-sector-list article{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:17px 0;
+  border-bottom:1px solid #e7e9ec;
+}
+.about-page .about-sector-list h3{margin-bottom:4px;font-size:16px}
+.about-page .about-sector-list p{font-size:13px;line-height:1.55}
+.about-page .about-status{
+  flex:none;
+  color:#737d89;
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.about-page .about-status-current{color:#2856a5}
+.about-page .about-growth{padding-bottom:8px}
+.about-page .about-footer{
+  max-width:1100px;
+  margin:0 auto;
+  padding:22px clamp(24px,6vw,76px);
+  border-top:1px solid #e7e9ec;
+  color:#737d89;
+  font-family:"DM Sans",Arial,sans-serif;
+  font-size:12px;
+}
+@media(max-width:760px){
+  .about-page .about-reading-page{padding:34px 24px 54px}
+  .about-page .about-intro{margin-bottom:30px}
+  .about-page .about-lead{font-size:18px;line-height:1.65}
+  .about-page .about-section{padding:26px 0 28px}
+  .about-page .about-section>h2{margin-bottom:14px;font-size:25px;line-height:1.25}
+  .about-page .about-copy p,
+  .about-page .about-direction-grid p,
+  .about-page .about-values-grid p{font-size:14px;line-height:1.72}
+  .about-page .about-direction-grid,
+  .about-page .about-values-grid{grid-template-columns:1fr;gap:20px}
+  .about-page .about-direction-grid{gap:22px}
+  .about-page .about-direction-grid h3,
+  .about-page .about-values-grid h3{font-size:16px}
+  .about-page .about-sector-list article{align-items:flex-start;gap:12px;padding:15px 0}
+  .about-page .about-sector-list h3{font-size:15px}
+  .about-page .about-sector-list p{font-size:12px;line-height:1.55}
+  .about-page .about-status{font-size:10px}
+  .about-page .about-footer{padding:18px 24px}
+}
