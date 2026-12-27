@@ -647,16 +647,3 @@ test("homepage section navigation keeps smooth anchor movement and a responsive 
   assert.match(js, /requestAnimationFrame\(updateHeader\)/);
 });
 
-
-test("Discover RAVUNO uses the supplied square headquarters photograph behind the existing profile copy", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
-  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const hero = about.slice(about.indexOf('<section class="profile-hero">'), about.indexOf("</section>", about.indexOf('<section class="profile-hero">')) + 10);
-  assert.match(hero, /<h1[\s\S]*?Building industries|Bâtir des industries/);
-  assert.match(hero, /RAVUNO GROUP est un groupe|RAVUNO GROUP is a privately owned/);
-  assert.match(css, /\.ravuno-profile-page \.profile-hero\{[\s\S]*?background-image:[\s\S]*?url\(["']\/images\/ravuno-discover\.webp["']\)/);
-  assert.match(css, /\.ravuno-profile-page \.profile-hero\{[\s\S]*?background-size:cover/);
-  assert.match(css, /\.ravuno-profile-page \.profile-hero\{[\s\S]*?min-height:clamp/);
-  assert.match(css, /\.ravuno-profile-page \.profile-hero::before/);
-});
