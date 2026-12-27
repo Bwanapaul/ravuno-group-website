@@ -54,11 +54,18 @@ if (typeof document !== "undefined") {
   const siteHeader = document.querySelector(".site-header");
   const setDrawerOpen = open => {
     if (!drawer || !drawerToggle) return;
+    const wasOpen = drawer.getAttribute("aria-hidden") === "false";
     drawer.classList.toggle("is-open", open);
     drawer.setAttribute("aria-hidden", String(!open));
+    drawer.inert = !open;
     drawerToggle.setAttribute("aria-expanded", String(open));
     drawerToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-    if (open) siteHeader?.classList.remove("is-hidden");
+    if (open) {
+      siteHeader?.classList.remove("is-hidden");
+      drawer.querySelector("a")?.focus();
+    } else if (wasOpen && drawer.contains(document.activeElement)) {
+      drawerToggle.focus();
+    }
   };
   drawerToggle?.addEventListener("click", () => setDrawerOpen(drawer?.getAttribute("aria-hidden") === "true"));
   drawer?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
@@ -69,7 +76,10 @@ if (typeof document !== "undefined") {
     if (!drawer?.contains(event.target) && !drawerToggle?.contains(event.target)) setDrawerOpen(false);
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") setDrawerOpen(false);
+    if (event.key === "Escape" && drawer?.getAttribute("aria-hidden") === "false") {
+      event.preventDefault();
+      setDrawerOpen(false);
+    }
   });
   document.querySelectorAll(".language-switch").forEach(button => button.addEventListener("click", () => {
     language = language === "fr" ? "en" : "fr";
