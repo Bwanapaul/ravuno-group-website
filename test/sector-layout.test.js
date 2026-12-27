@@ -54,7 +54,7 @@ test("mobile sector page uses one full-width column for header, introduction, im
   assert.match(mobileFix, /\.all-sectors-page\s+\.site-header[\s\S]*?width:\s*100%\s*!important/);
   assert.match(mobileFix, /main\.all-sectors-main[\s\S]*?width:\s*100%\s*!important/);
   assert.match(mobileFix, /\.all-sectors-heading[\s\S]*?width:\s*100%\s*!important/);
-  assert.match(mobileFix, /\.all-sector-entry\s+\.sector-detail-content[\s\S]*?grid-template-columns:\s*minmax\(0,1fr\)\s*!important/);
+  assert.match(mobileFix, /\.all-sector-entry\s+\.sector-detail-content[\s\S]*?flex-direction:\s*column\s*!important/);
   assert.match(mobileFix, /\.sector-detail-image[\s\S]*?position:\s*relative\s*!important/);
   assert.match(mobileFix, /\.sector-detail-picture img[\s\S]*?object-fit:\s*cover/);
 });
@@ -91,8 +91,8 @@ test("sector page uses the expressive blue editorial composition without replaci
   assert.match(css, /--sector-blue-ice:/);
   assert.match(css, /\.all-sectors-page \.sector-feature[\s\S]*?grid-template-columns/);
   assert.match(css, /\.all-sectors-page \.sector-media img[\s\S]*?object-fit:\s*cover/);
-  assert.match(css, /\.all-sectors-page \.sector-tone-2[\s\S]*?linear-gradient/);
-  assert.match(css, /\.all-sectors-page \.sector-tone-5[\s\S]*?linear-gradient/);
+  assert.match(css, /\.all-sectors-page \[data-sector-tone="2"\][\s\S]*?linear-gradient/);
+  assert.match(css, /\.all-sectors-page \[data-sector-tone="5"\][\s\S]*?linear-gradient/);
   assert.doesNotMatch(css, /\.all-sectors-page \.sector-tone-[1-6][^{]*\{[^}]*background(?:-color)?:\s*#(?:20252b|252b33|303841)/i);
 });
 
