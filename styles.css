@@ -769,7 +769,7 @@ body.motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
 .corporate-sector-grid p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.7}
 .corporate-sector-grid small{color:#657b91;font-size:9px;font-weight:700;letter-spacing:.1em}
 .corporate-portfolio>.inline-link{display:flex;width:max-content;margin:0 auto}
-.ravuno-profile-page{background:#fff;color:var(--ink)}
+.about-page{background:#fff;color:var(--ink)}
 .ravuno-profile-page .site-header{position:relative}
 .profile-header .brand-logo,.profile-footer .brand-logo{width:40px;height:40px;object-fit:contain;background:#fff;padding:3px}
 .profile-back{color:#fff;font-size:11px;font-weight:600}
