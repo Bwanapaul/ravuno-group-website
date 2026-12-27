@@ -625,8 +625,12 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
   assert.match(hero, /Building Industries\. Creating Opportunities\. Transforming Africa\./);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-image:[\s\S]*?url\(["']\/file_00000000db54921183a967b781807ccb\.png["']\)/);
-  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1\{[^}]*color:#fff/);
-  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero-art\{display:none\}/);
+  assert.match(hero, /<span class="hero-brand">RAVUNO GROUP\.<\/span>/);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 \.hero-brand\{[^}]*color:#d8b46a/);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero-art\{[^}]*display:flex/);
+  assert.doesNotMatch(css, /body:not\(\.ravuno-profile-page\) \.hero-art\{display:none\}/);
+  assert.match(css, /\.hero-product-slideshow img\.is-active\{opacity:1 !important/);
+  assert.match(css, /transition:opacity \.55s ease !important/);
   assert.match(css, /@media\(max-width:760px\)[\s\S]*?body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-position:56% center/);
 });
 
