@@ -2614,6 +2614,11 @@ html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
   max-width:100%;
   overflow-x:clip;
 }
+html:has(body.all-sectors-page),
+body.all-sectors-page{
+  max-width:100%;
+  overflow-x:clip;
+}
 .all-sectors-page .site-header,
 .all-sectors-page main.all-sectors-main,
 .all-sectors-page .all-sectors-heading,
@@ -2703,7 +2708,7 @@ html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
     max-width:100%!important;
     min-width:0;
     min-height:0!important;
-    height:clamp(220px,62vw,320px)!important;
+    height:clamp(160px,52vw,200px)!important;
     margin:0;
     overflow:hidden;
   }
