@@ -20,5 +20,5 @@ test("the shared stylesheet uses one family and readable typography defaults", a
   assert.match(css, /--font-sans:\s*"DM Sans",\s*Arial,\s*sans-serif/);
   assert.match(css, /font-size:\s*16px/);
   assert.match(css, /p\s*\{[^}]*line-height:\s*1\.6/);
-  assert.match(css, /max-width:\s*70ch/);
+  assert.match(css, /--reading-measure:\s*70ch/);
 });
