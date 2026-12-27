@@ -30,7 +30,7 @@ test("closed navigation is removed from keyboard focus and Escape restores focus
   }
   assert.match(app, /drawer\.inert\s*=\s*!open/);
   assert.match(app, /event\.key === "Escape"[\s\S]*?setDrawerOpen\(false\)/);
-  assert.match(app, /drawerToggle\?\.focus\(\)/);
+  assert.match(app, /drawerToggle\.focus\(\)/);
   assert.match(app, /drawerToggle\.setAttribute\("aria-expanded", String\(open\)\)/);
 });
 
