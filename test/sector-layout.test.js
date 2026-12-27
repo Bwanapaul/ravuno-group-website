@@ -110,3 +110,18 @@ test("sector redesign preserves all six existing photographs and prevents horizo
   assert.match(css, /\.all-sectors-page[\s\S]*?overflow-x:\s*clip/);
   assert.match(css, /\.all-sectors-page \.sector-media[\s\S]*?min-width:\s*0/);
 });
+
+
+test("sector page is genuinely edge-to-edge with balanced text and large responsive photography", () => {
+  const finalFix = css.slice(css.lastIndexOf("/* RAVUNO sector page — edge-to-edge balance and contrast correction */"));
+  assert.match(finalFix, /main\.all-sectors-main\s*\{[^}]*width:\s*100%\s*!important/);
+  assert.match(finalFix, /main\.all-sectors-main\s*\{[^}]*padding:\s*0\s*!important/);
+  assert.match(finalFix, /\.sector-feature\s*\{[^}]*width:\s*100%\s*!important/);
+  assert.match(finalFix, /\.sector-media\s*\{[^}]*min-height:\s*360px/);
+  assert.match(finalFix, /\.sector-media\s*\{[^}]*width:\s*100%\s*!important/);
+  assert.match(finalFix, /\.sector-copy\s*\{[^}]*padding-inline:/);
+  assert.match(finalFix, /\.sector-detail-hero\s*\{[^}]*background:\s*transparent\s*!important/);
+  assert.match(finalFix, /\[data-sector-tone="2"\][\s\S]*?\.sector-detail-content[\s\S]*?color:\s*#fff\s*!important/);
+  assert.match(finalFix, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.sector-media\s*\{[^}]*min-height:\s*240px/);
+  assert.match(finalFix, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.sector-feature\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/);
+});
