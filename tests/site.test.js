@@ -174,28 +174,18 @@ test("mobile reading sizes are comfortable and section spacing is restrained", a
   assert.ok(css.includes(".hero-intro{font-size:16px"));
   assert.ok(css.includes(".body-copy{font-size:16px"));
   assert.ok(css.includes(".distribution-copy>p:not(.overline){font-size:16px"));
-  assert.ok(css.includes(".intro-section{padding:52px"));
   assert.ok(css.includes(".range-section{padding:52px"));
   assert.ok(css.includes(".distribution-section{padding:52px"));
 });
 
-test("company origin is stated without repeating the street-level contact location", async () => {
+test("company origin remains clearly stated on the dedicated corporate profile page", async () => {
   const { readFile } = await import("node:fs/promises");
-  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const intro = html.slice(html.indexOf('<section class="intro-section"'), html.indexOf('<section class="corporate-portfolio"'));
-  assert.doesNotMatch(intro, /intro-aside|Bujumbura|Maramvya|Location/i);
-  assert.match(intro, /Burundi/i);
-  assert.doesNotMatch(intro, /Maramvya|Bujumbura/i);
+  const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
+  assert.match(about, /Burundi/i);
+  assert.doesNotMatch(about, /Maramvya|Bujumbura/i);
 });
 
 
-test("company story is a curved blue feature with readable white typography", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.intro-section\{[^}]*background:linear-gradient/i);
-  assert.match(css, /\.intro-section\{[^}]*border-radius:132px 0 132px 0/i);
-  assert.match(css, /\.intro-section \.intro-content h2\{color:#fff\}/i);
-});
 
 test("floating WhatsApp action is icon-only and accessible", async () => {
   const { readFile } = await import("node:fs/promises");
@@ -232,7 +222,7 @@ test("high-contrast design tokens protect small text and key controls", async ()
 test("the hero establishes RAVUNO GROUP as the parent-company identity and leads to its products", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
   assert.match(hero, /RAVUNO GROUP/);
   assert.match(hero, /Bâtir l’industrie|Building industries/i);
   assert.match(hero, /Créer des opportunités|Creating opportunities/i);
@@ -248,14 +238,6 @@ test("distribution uses a distinct light-blue surface with dark readable copy", 
 });
 
 
-test("dark company feature keeps both white and gold typography above AA contrast", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /background:linear-gradient\(122deg,#23458f 0%,#1b397d 52%,#142d70 100%\)/i);
-  assert.match(css, /\.intro-section \.section-label\{color:#fff\}/i);
-  assert.match(css, /\.intro-section \.intro-content \.overline\{color:#f0d9a5\}/i);
-  assert.match(css, /\.distribution-copy \.overline\{color:var\(--gold-text\)\}/i);
-});
 
 
 test("small footer text and essential control boundaries retain visible contrast", async () => {
@@ -332,7 +314,7 @@ test("hero removes the eyebrow and places the headline first with compact spacin
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   for (const page of [html, astro]) {
-    const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="intro-section"'));
+    const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="corporate-portfolio"'));
     assert.doesNotMatch(hero, /UN GROUPE BURUNDAIS, UNE AMBITION AFRICAINE|A BURUNDIAN GROUP, AN AFRICAN AMBITION/);
     assert.match(hero, /<div class="hero-copy">\s*<h1/);
   }
@@ -362,12 +344,6 @@ test("navigation drawer uses a soft translucent muted-blue surface with white te
   assert.match(css, /\.drawer-links a:hover[\s\S]*?background:rgba\(255,255,255,/i);
 });
 
-test("company section keeps its original corner treatment", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.intro-section\{[\s\S]*?border-radius:132px 0 132px 0;/);
-  assert.match(css, /\.intro-section\{border-radius:0 0 76px 0\}/);
-});
 
 test("language switch uses an accessible inline globe SVG icon", async () => {
   const { readFile } = await import("node:fs/promises");
@@ -428,13 +404,6 @@ test("gallery is separate from DOSH product cards and waits for real uploaded ph
   assert.doesNotMatch(products, /data-gallery-slide/);
 });
 
-test("About section has an optional staff-photo area that stays hidden until real profiles are added", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const intro = html.slice(html.indexOf('<section class="intro-section"'), html.indexOf('<section class="gallery-section"'));
-  assert.match(intro, /data-company-people[^>]*hidden/);
-  assert.match(intro, /data-company-people-grid/);
-});
 
 test("subtle scroll reveals respect the reduced-motion preference", async () => {
   const { readFile } = await import("node:fs/promises");
@@ -483,7 +452,7 @@ test("hero image area below Explore DOSH rotates through every supplied product 
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
   const heroSlideshow = hero.slice(hero.indexOf('data-hero-product-slideshow'), hero.indexOf('</div>', hero.indexOf('data-hero-product-slideshow')));
   assert.match(heroSlideshow, /data-hero-product-slideshow/);
   for (const image of ["WA0057", "WA0058", "WA0059", "WA0060", "WA0061", "WA0062"]) assert.match(heroSlideshow, new RegExp(image));
@@ -516,7 +485,7 @@ test("the hero slideshow is separate from catalogue images and all product order
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
   assert.match(hero, /data-hero-product-slideshow/);
   assert.match(css, /\.hero-product-slideshow/);
   assert.match(css, /\.product-order-button\{[^}]*width:100%/s);
@@ -625,7 +594,7 @@ test("homepage displays the complete corporate motto and removes redundant secti
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
   for (const page of [html, astro]) {
-    const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="intro-section"'));
+    const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="corporate-portfolio"'));
     assert.match(hero, /data-en="Building Industries\. Creating Opportunities\. Transforming Africa\."/);
     assert.match(hero, /data-fr="Bâtir l’industrie\. Créer des opportunités\. Transformer l’Afrique\."/);
     assert.doesNotMatch(page, /OUR BUSINESS AREAS|NOS DOMAINES D’ACTIVITÉ/);
@@ -653,10 +622,22 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
   assert.match(hero, /Building Industries\. Creating Opportunities\. Transforming Africa\./);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-image:[\s\S]*?url\(["']\/file_00000000db54921183a967b781807ccb\.png["']\)/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1\{[^}]*color:#fff/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero-art\{display:none\}/);
   assert.match(css, /@media\(max-width:760px\)[\s\S]*?body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-position:56% center/);
+});
+
+
+test("homepage no longer contains the repetitive Who We Are company introduction", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  for (const page of [html, astro]) {
+    assert.doesNotMatch(page, /class="intro-section"|QUI NOUS SOMMES|WHO WE ARE|NOTRE ENTREPRISE|OUR COMPANY/);
+    assert.match(page, /<section class="hero"/);
+    assert.match(page, /<section class="corporate-portfolio"/);
+  }
 });
