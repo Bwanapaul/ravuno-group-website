@@ -626,7 +626,7 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 \.hero-brand\{[^}]*color:#d8b46a/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero-art\{[^}]*display:flex/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero-art\{[\s\S]*?display:flex/);
-  assert.match(css, /\.hero-product-slideshow img\.is-active\{opacity:1 !important/);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero-product-slideshow img\.is-active\{[\s\S]*?opacity:1!important/);
   assert.match(css, /transition:opacity \.55s ease !important/);
   assert.match(css, /@media\(max-width:760px\)[\s\S]*?body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-position:56% center/);
 });
