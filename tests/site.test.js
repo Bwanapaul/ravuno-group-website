@@ -620,6 +620,7 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
   assert.match(hero, /Building Industries\. Creating Opportunities\. Transforming Africa\./);
   assert.match(hero, /<em>Building industries\.<\/em> Creating opportunities\. Transforming Africa\./);
