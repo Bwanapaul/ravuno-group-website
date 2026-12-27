@@ -1329,6 +1329,7 @@ body:not(.ravuno-profile-page) .hero h1{
 body:not(.ravuno-profile-page) .hero h1 .hero-brand{
   margin-bottom:.16em;
 }
+body:not(.ravuno-profile-page) .hero h1 em{color:#e5edf8}
 body:not(.ravuno-profile-page) .hero-intro{
   max-width:650px;
   margin-top:0;
