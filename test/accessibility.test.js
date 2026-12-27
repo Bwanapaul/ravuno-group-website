@@ -43,7 +43,7 @@ test("language switching updates the document language but never auto-switches o
 
 test("focus is visible for keyboard users across links, buttons and form controls", () => {
   assert.match(css, /:focus-visible/);
-  assert.match(css, /select:focus-visible/);
+  assert.match(css, /:where\(select,textarea\):focus-visible/);
   assert.match(css, /textarea:focus-visible/);
   assert.match(css, /outline:\s*3px solid/);
   assert.match(css, /outline-offset:\s*3px/);
@@ -52,7 +52,7 @@ test("focus is visible for keyboard users across links, buttons and form control
 test("all primary interactive controls meet the 44px touch target minimum", () => {
   assert.match(css, /button\s*\{[^}]*min-height:\s*44px/s);
   assert.match(css, /\.language-switch\s*\{[^}]*min-width:\s*44px/s);
-  assert.match(css, /\.drawer-toggle\s*\{[^}]*min-width:\s*44px/s);
+  assert.match(css, /\.site-header \.drawer-toggle\s*\{[^}]*min-width:\s*44px/s);
   assert.match(css, /\.button\s*\{[^}]*min-height:\s*48px/s);
   assert.match(css, /\.product-order-button\s*\{[^}]*min-height:\s*48px/s);
   assert.match(css, /\.distribution-form input\s*\{[^}]*min-height:\s*48px/s);
@@ -71,4 +71,27 @@ test("text-spacing overrides can be applied without clipping content", () => {
   assert.match(css, /max-width:\s*100%/);
   assert.match(css, /@media\s*\(max-width:\s*760px\)/);
   assert.match(css, /:focus-visible/);
+});
+
+function relativeLuminance(hex) {
+  const rgb = hex.replace("#", "").match(/.{2}/g).map(value => parseInt(value, 16) / 255);
+  const linear = rgb.map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+}
+function contrastRatio(foreground, background) {
+  const values = [relativeLuminance(foreground), relativeLuminance(background)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+test("small gold text and green action labels meet WCAG AA contrast on white", () => {
+  assert.match(css, /--gold-accessible:\s*#80601c/i);
+  assert.match(css, /--action-green:\s*#0b6b5f/i);
+  assert.ok(contrastRatio("#80601c", "#ffffff") >= 4.5);
+  assert.ok(contrastRatio("#0b6b5f", "#ffffff") >= 4.5);
+});
+test("the homepage has one unique top anchor and all skip links resolve to one main landmark", () => {
+  assert.equal((html["index.html"].match(/id="top"/g) || []).length, 1);
+  for (const page of pages) {
+    assert.equal((html[page].match(/id="main-content"/g) || []).length, 1);
+    assert.match(html[page], /href="#main-content"/);
+  }
 });
