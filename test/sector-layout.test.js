@@ -38,3 +38,11 @@ test("sector navigation and action controls retain at least 48px touch height", 
   assert.match(css, /\.all-sectors-nav a[\s\S]*?min-height:\s*48px/);
   assert.match(css, /\.sector-detail-content a[\s\S]*?min-height:\s*48px|\.sector-detail-content button[\s\S]*?min-height:\s*48px/);
 });
+
+test("sector photography stays inside fixed image frames without causing page overflow", () => {
+  assert.match(css, /\.sector-card-media[\s\S]*?height:\s*clamp\(150px,17vw,190px\)/);
+  assert.match(css, /\.sector-card-picture img[\s\S]*?width:\s*100%[\s\S]*?height:\s*100%[\s\S]*?object-fit:\s*cover/);
+  assert.match(css, /\.all-sectors-page \.sector-detail-image[\s\S]*?width:\s*100%[\s\S]*?min-width:\s*0/);
+  assert.match(css, /\.all-sectors-page \.sector-detail-hero[\s\S]*?grid-template-rows:\s*auto auto auto auto/);
+  assert.match(css, /\.all-sectors-page\s*\{[^}]*overflow-x:\s*clip/s);
+});
