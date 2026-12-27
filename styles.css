@@ -3338,3 +3338,41 @@ body.all-sectors-page{
     padding:22px 24px 28px!important;
   }
 }
+
+
+/* RAVUNO development and distribution blue treatment */
+.distribution-section{
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(75,190,232,.2),transparent 34%),
+    linear-gradient(118deg,#0755b7 0%,#0869c4 54%,#0a5baa 100%);
+  color:#fff;
+}
+.distribution-section .section-label,
+.distribution-section .section-label-light{color:#fff}
+.distribution-section .section-label-number{color:#f1d38e}
+.distribution-copy .overline{color:#f1d38e}
+.distribution-copy h2,
+.distribution-copy h2 em{color:#fff}
+.distribution-copy>p:not(.overline){color:rgba(255,255,255,.94)}
+.distribution-points>span{color:#fff}
+.distribution-points svg{color:#bfeaff}
+.distribution-form{
+  background:#fff!important;
+  color:#252b33!important;
+  border:1px solid rgba(16,42,67,.12);
+  box-shadow:0 18px 48px rgba(0,28,72,.16);
+}
+.distribution-form .form-heading,
+.distribution-form label,
+.distribution-form .form-note{color:#252b33!important}
+.distribution-form input{
+  background:#fff!important;
+  color:#252b33!important;
+  border-bottom-color:#8998a8;
+}
+.distribution-form input:focus{border-bottom-color:#2457a6}
+.distribution-form .form-submit{
+  background:#2457a6;
+  color:#fff;
+}
+.distribution-form .form-submit:hover{background:#174887}
