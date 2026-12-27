@@ -1381,7 +1381,7 @@ body:not(.ravuno-profile-page) .hero-product-slideshow{display:none!important}
 
 /* About Us: a quiet, independent reading layout rather than the homepage shell. */
 .ravuno-profile-page{background:#fff;color:var(--ink)}
-.about-reading-page{width:min(100% - 2 * var(--gutter),1120px);margin:0 auto;padding:26px 0 88px}
+.about-reading-page{width:min(1120px,100%);box-sizing:border-box;margin:0 auto;padding:26px var(--gutter) 88px}
 .about-topline{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:clamp(54px,8vw,104px)}
 .about-back{display:inline-flex;align-items:center;gap:12px;color:var(--blue);font-size:13px;font-weight:600;text-decoration:none}
 .about-back span:first-child{font-size:25px;line-height:1;transition:transform .18s ease}
