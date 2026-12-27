@@ -96,13 +96,17 @@ if (typeof document !== "undefined") {
     const next = gallery.querySelector("[data-gallery-next]");
     const status = gallery.querySelector("[data-gallery-status]");
     let activeIndex = 0;
-    let timer = null;
-    let paused = false;
-    let manuallyPaused = false;
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const showSlide = index => {
       activeIndex = (index + gallerySlides.length) % gallerySlides.length;
       gallerySlides.forEach((slide, slideIndex) => {
+        const active = slideIndex === activeIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      const caption = gallerySlides[activeIndex].querySelector("img")?.alt || "";
+      if (status) status.textContent = caption ? `${activeIndex + 1} / ${gallerySlides.length} — ${caption}` : `${activeIndex + 1} / ${gallerySlides.length}`;
+    };
+    gallerySlides.forEach((slide, slideIndex) => {
         const active = slideIndex === activeIndex;
         slide.classList.toggle("is-active", active);
         slide.setAttribute("aria-hidden", String(!active));
@@ -123,26 +127,16 @@ if (typeof document !== "undefined") {
     if (gallerySlides.length > 1) {
       if (previous) previous.hidden = false;
       if (next) next.hidden = false;
-      previous?.addEventListener("click", () => { manuallyPaused = true; showSlide(activeIndex - 1); stopTimer(); });
-      next?.addEventListener("click", () => { manuallyPaused = true; showSlide(activeIndex + 1); stopTimer(); });
-      gallery.addEventListener("mouseenter", () => { paused = true; stopTimer(); });
-      gallery.addEventListener("mouseleave", () => { paused = false; startTimer(); });
-      gallery.addEventListener("focusin", () => { paused = true; stopTimer(); });
-      gallery.addEventListener("focusout", event => {
-        if (!gallery.contains(event.relatedTarget)) { paused = false; startTimer(); }
-      });
-      document.addEventListener("visibilitychange", startTimer);
+      previous?.addEventListener("click", () => showSlide(activeIndex - 1));
+      next?.addEventListener("click", () => showSlide(activeIndex + 1));
       let touchStartX = 0;
       galleryTrack.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0]?.clientX ?? 0; }, { passive: true });
       galleryTrack.addEventListener("touchend", event => {
         const endX = event.changedTouches[0]?.clientX ?? touchStartX;
         const delta = endX - touchStartX;
         if (Math.abs(delta) < 45) return;
-        manuallyPaused = true;
         showSlide(activeIndex + (delta < 0 ? 1 : -1));
-        stopTimer();
       }, { passive: true });
-      startTimer();
     }
     showSlide(0);
   }
