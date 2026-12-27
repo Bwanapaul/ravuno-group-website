@@ -1060,3 +1060,35 @@ html{
  .all-sector-entry .sector-detail-content{padding-top:34px;padding-bottom:34px}
  .all-sector-entry .sector-detail-note{margin-bottom:12px}
 }
+
+
+/* Compact the two homepage headings after removing their redundant overlines. */
+.corporate-portfolio-heading{margin-bottom:30px}
+.corporate-portfolio-heading h2{margin:0 0 12px}
+.corporate-portfolio-heading>p:last-child{line-height:1.65}
+.distribution-copy h2{margin:0 0 14px}
+.distribution-copy>p:not(.overline){margin-top:14px}
+.distribution-points{gap:22px;margin-top:22px}
+
+/* Restore deliberate, predictable in-page navigation and a softer masthead response. */
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--header-height, 76px) + 12px);
+}
+#entreprise,#portfolio,#dosh,#distribution,#contact{
+  scroll-margin-top:calc(var(--header-height, 76px) + 12px);
+}
+.site-header{
+  transition:transform .32s cubic-bezier(.22,.61,.36,1),box-shadow .24s ease !important;
+}
+@media(max-width:760px){
+  .corporate-portfolio-heading{margin-bottom:24px}
+  .corporate-portfolio-heading h2{margin-bottom:10px}
+  .distribution-copy h2{margin-bottom:12px}
+  .distribution-copy>p:not(.overline){margin-top:12px}
+  .distribution-points{gap:18px;margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .site-header{transition:none!important}
+}
