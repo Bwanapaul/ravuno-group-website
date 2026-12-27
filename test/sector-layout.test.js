@@ -17,11 +17,11 @@ test("each portfolio entry is a semantic section with a named heading and descri
   }
 });
 
-test("sector detail layouts alternate image and editorial copy on wider screens", () => {
-  assert.match(css, /\.all-sector-entry\s+\.sector-detail-hero[\s\S]*?display:\s*grid/);
-  assert.match(css, /\.all-sector-entry:nth-of-type\(odd\)[\s\S]*?\.sector-detail-image[\s\S]*?grid-column:\s*2/);
-  assert.match(css, /\.all-sector-entry:nth-of-type\(even\)[\s\S]*?\.sector-detail-image[\s\S]*?grid-column:\s*1/);
-  assert.match(css, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.sector-detail-hero[\s\S]*?grid-template-columns:\s*1fr/);
+test("sector detail images remain contained as full-bleed hero backgrounds", () => {
+  assert.match(css, /\.all-sectors-page \.all-sector-entry \.sector-detail-hero[\s\S]*?display:flex/);
+  assert.match(css, /\.all-sectors-page \.sector-detail-image[\s\S]*?position:absolute[\s\S]*?inset:0/);
+  assert.match(css, /\.all-sectors-page \.sector-detail-picture img[\s\S]*?width:100%[\s\S]*?height:100%[\s\S]*?object-fit:cover/);
+  assert.match(css, /\.all-sectors-main[\s\S]*?width:100%[\s\S]*?max-width:1200px/);
 });
 
 test("sector typography and palette use shared design tokens", () => {
