@@ -335,8 +335,8 @@ test("navigation drawer uses a soft translucent muted-blue surface with white te
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   const drawer = html.slice(html.indexOf('<aside class="navigation-drawer"'), html.indexOf("</aside>"));
   const links = drawer.match(/<a href=/g) || [];
-  assert.equal(links.length, 6);
-  assert.equal((drawer.match(/<svg/g) || []).length, 6);
+  assert.equal(links.length, 4);
+  assert.equal((drawer.match(/<svg/g) || []).length, 4);
   assert.match(css, /\.navigation-drawer\{[^}]*background:rgba\(47,91,132,\.78\)/i);
   assert.match(css, /backdrop-filter:blur\(14px\)/i);
   assert.match(css, /border-radius:14px/i);
@@ -380,11 +380,11 @@ test("homepage keeps the company story on the dedicated Discover RAVUNO page", a
   const detail = await readFile(new URL("../about.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /data-read-more|class="intro-section"/);
   assert.match(html, /href="about\.html"/);
-  assert.match(detail, /data-about-full-story/);
+  assert.match(detail, /class="about-lead"/);
   assert.doesNotMatch(detail, /http-equiv="refresh"/i);
 });
 
-test("gallery is separate from DOSH product cards and waits for real uploaded photographs", async () => {
+test("gallery is separate from DOSH product cards and uses manual controls", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
@@ -394,13 +394,14 @@ test("gallery is separate from DOSH product cards and waits for real uploaded ph
   assert.match(gallery, /data-gallery-track/);
   assert.match(gallery, /data-gallery-prev/);
   assert.match(gallery, /data-gallery-next/);
-  assert.match(html, /data-gallery-nav[^>]*hidden/);
+  assert.doesNotMatch(html, /data-gallery-nav/);
   assert.match(js, /data-gallery-slide/);
-  assert.doesNotMatch(js, /setInterval\\s*\\(/);\n  assert.match(js, /showSlide\\(activeIndex \\+ 1\\)/);\n  assert.match(js, /showSlide\\(activeIndex - 1\\)/);
+  assert.doesNotMatch(js, /setInterval\s*\(/);
+  assert.match(js, /showSlide\(activeIndex \+ 1\)/);
+  assert.match(js, /showSlide\(activeIndex - 1\)/);
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
   assert.doesNotMatch(products, /data-gallery-slide/);
 });
-
 
 test("subtle scroll reveals respect the reduced-motion preference", async () => {
   const { readFile } = await import("node:fs/promises");
@@ -515,7 +516,7 @@ test("corporate profile presents the group as a parent company and labels future
   assert.match(about, /ENVISAGÉ|DÉVELOPPEMENT/i);
   assert.match(about, /id="direction"/);
   assert.match(about, /société mère/i);
-  assert.match(about, /data-about-full-story/);
+  assert.match(about, /class="about-lead"/);
   assert.match(about, /DÉVELOPPEMENT INITIAL/);
   assert.match(about, /ENVISAGÉ/);
 });
@@ -631,10 +632,11 @@ test("About Us uses the shared site top bar with its page title and no duplicate
   const { readFile } = await import("node:fs/promises");
   const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(about, /<header class="site-header">[\s\S]*?<span class="brand-name">About Us<\/span>[\s\S]*?<\/header>/);
+  assert.match(about, /<header class="site-header">[\s\S]*?<h1 class="brand-name">About Us<\/h1>[\s\S]*?<\/header>/);
   assert.match(about, /class="language-switch"/);
   assert.match(about, /class="drawer-toggle"/);
-  assert.doesNotMatch(about, /about-back|about-language|<h1[^>]*>About Us<\/h1>/);
+  assert.doesNotMatch(about, /about-back|about-language/);
+  assert.equal((about.match(/<h1\b/g) || []).length, 1);
   assert.doesNotMatch(about, /class="profile-nav|class="profile-hero/);
-  assert.match(homepage, /href="about\.html"><span>About Us<\/span>/);
+  assert.match(homepage, /href="about\.html"[\s\S]*?data-en="About Us"/);
 });
