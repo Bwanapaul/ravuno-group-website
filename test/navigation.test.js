@@ -52,3 +52,10 @@ test("the gallery never advances automatically and reduced-motion preferences su
   assert.doesNotMatch(app, /setInterval\s*\(/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?transition-duration:\s*0(?:s|\.01ms)/);
 });
+
+test("every public page exposes exactly one semantic page-level h1", async () => {
+  for (const path of pages) {
+    const html = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    assert.equal((html.match(/<h1\\b/g) || []).length, 1, path + " must expose one h1");
+  }
+});
