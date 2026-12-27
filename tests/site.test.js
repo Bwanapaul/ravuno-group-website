@@ -396,7 +396,7 @@ test("gallery is separate from DOSH product cards and waits for real uploaded ph
   assert.match(gallery, /data-gallery-next/);
   assert.match(html, /data-gallery-nav[^>]*hidden/);
   assert.match(js, /data-gallery-slide/);
-  assert.match(js, /5500/);
+  assert.doesNotMatch(js, /setInterval\\s*\\(/);\n  assert.match(js, /showSlide\\(activeIndex \\+ 1\\)/);\n  assert.match(js, /showSlide\\(activeIndex - 1\\)/);
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
   assert.doesNotMatch(products, /data-gallery-slide/);
 });
