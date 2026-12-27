@@ -1857,3 +1857,11 @@ button{
     scroll-behavior:auto!important;
   }
 }
+
+/* The About Us header title is the page's single semantic h1. */
+.about-page .site-header .brand-name{
+  display:inline-block;
+  margin:0;
+  font:inherit;
+  line-height:1;
+}
