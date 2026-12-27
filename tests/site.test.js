@@ -625,3 +625,15 @@ test("homepage no longer contains the repetitive Who We Are company introduction
     assert.match(page, /<section class="corporate-portfolio"/);
   }
 });
+
+
+test("About Us is a standalone reading page with only a back-to-home control", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
+  const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(about, /<h1[^>]*>About Us<\/h1>/i);
+  assert.match(about, /class="about-back"[^>]*href="index\.html"/i);
+  assert.doesNotMatch(about, /class="site-header|class="profile-header|class="profile-nav|class="profile-hero/);
+  assert.doesNotMatch(about, /profile-nav|profile-hero|ravuno-profile-page/);
+  assert.match(homepage, /href="about\.html"><span[^>]*>About Us<\/span>/);
+});
