@@ -22,3 +22,22 @@ test("the shared stylesheet uses one family and readable typography defaults", a
   assert.match(css, /p\s*\{[^}]*line-height:\s*1\.6/);
   assert.match(css, /--reading-measure:\s*70ch/);
 });
+
+
+test("the shared layout system uses an 8px rhythm and responsive 12-column grid", async () => {
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /--space-unit:\s*8px/);
+  assert.match(css, /--space-\d+:\s*calc\(var\(--space-unit\)\s*\*\s*\d+\)/);
+  assert.match(css, /--content-width:\s*min\(100%\s*,\s*1200px\)/);
+  assert.match(css, /grid-template-columns:\s*repeat\(12,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css, /@media\s*\(min-width:\s*768px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*1200px\)/);
+});
+
+test("paragraph rhythm and user text-spacing overrides remain readable", async () => {
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /p\s*\{[^}]*margin-bottom:\s*1em/);
+  assert.match(css, /p\s*\{[^}]*line-height:\s*1\.65/);
+  assert.match(css, /\.all-sectors-page[\s\S]*?max-width:\s*var\(--reading-measure\)/);
+  assert.match(css, /\.all-sectors-page[\s\S]*?grid-template-columns:\s*repeat\(12,/);
+});
