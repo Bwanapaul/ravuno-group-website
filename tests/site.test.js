@@ -445,18 +445,13 @@ test("uploaded DOSH and A-Posh product images appear in the product range withou
   assert.equal((products.match(/data-order-product=/g) || []).length, 9);
 });
 
-test("hero image area below Explore DOSH rotates through every supplied product photograph", async () => {
+test("homepage hero no longer contains animated product photographs", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
-  const heroSlideshow = hero.slice(hero.indexOf('data-hero-product-slideshow'), hero.indexOf('</div>', hero.indexOf('data-hero-product-slideshow')));
-  assert.match(heroSlideshow, /data-hero-product-slideshow/);
-  for (const image of ["WA0057", "WA0058", "WA0059", "WA0060", "WA0061", "WA0062"]) assert.match(heroSlideshow, new RegExp(image));
-  const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
-  assert.doesNotMatch(products, /data-hero-product-slideshow|data-hero-product-slide/);
-  assert.match(js, /data-hero-product-slide/);
-  assert.match(js, /heroProductSlides/);
+  assert.doesNotMatch(hero, /data-hero-product-slideshow|data-hero-product-slide|hero-product-slideshow|hero-art/);
+  assert.doesNotMatch(js, /heroProductSlides|data-hero-product-slide/);
 });
 
 test("all product enquiry actions share one WhatsApp button implementation", async () => {
@@ -478,45 +473,28 @@ test("footer logo sits on a clean white background matching the logo artwork", a
   assert.doesNotMatch(css, /\.footer-brand \.brand-logo\{[^}]*mix-blend-mode:multiply/s);
 });
 
-test("the hero slideshow is separate from catalogue images and all product order buttons share one style", async () => {
+test("catalogue product order buttons retain their shared WhatsApp styling", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
-  assert.match(hero, /data-hero-product-slideshow/);
-  assert.match(css, /\.hero-product-slideshow/);
+  const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
+  assert.equal((products.match(/data-order-product=/g) || []).length, 9);
   assert.match(css, /\.product-order-button\{[^}]*width:100%/s);
   assert.match(css, /\.product-order-button\{[^}]*height:48px/);
   assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
 });
 
-test("hero product slideshow has no card treatment and preserves source image proportions", async () => {
+test("homepage hero contains no animated product slideshow styling", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const heroRules = css.slice(css.lastIndexOf("/* Hero product images:"));
-  assert.match(heroRules, /\.hero-art\{[^}]*width:100%[^}]*max-width:none[^}]*aspect-ratio:auto/s);
-  assert.match(heroRules, /\.hero-product-slideshow\{[^}]*background:transparent[^}]*border:0[^}]*box-shadow:none/s);
-  assert.match(heroRules, /\.hero-product-slideshow img\{[^}]*padding:0[^}]*object-fit:contain/s);
-  assert.match(css, /\.hero-product-slideshow\{aspect-ratio:1\.5;height:auto\}/);
-  assert.match(css, /\.hero-product-slideshow img:first-child\{position:absolute;inset:0;width:100%;height:100%;object-fit:contain\}/);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero-art,\s*body:not\(\.ravuno-profile-page\) \.hero-product-slideshow\{display:none!important\}/);
 });
 
-test("hero slideshow crossfades one active photograph without layout shifts", async () => {
+test("homepage hero slideshow behavior has been removed", async () => {
   const { readFile } = await import("node:fs/promises");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(js, /const active = slideIndex === heroProductIndex/);
-  assert.doesNotMatch(js, /slide\.hidden = !active/);
-  assert.match(js, /slide\.classList\.toggle\("is-active", active\)/);
-  assert.match(js, /slide\.setAttribute\("aria-hidden", String\(!active\)\)/);
-  const motionRules = css;
-  assert.match(motionRules, /\.hero-product-slideshow img[\s\S]*?opacity:0 !important/);
-  assert.match(motionRules, /\.hero-product-slideshow img\.is-active\{\s*opacity:1 !important/);
-  assert.match(motionRules, /transition:opacity \.55s ease !important/);
-  assert.match(css, /\.hero-product-slideshow\{aspect-ratio:1\.5;height:auto\}/);
+  assert.doesNotMatch(js, /heroProductSlides|heroProductIndex|showHeroProductSlide/);
 });
-
 
 test("site masthead uses the deep-blue brand background with accessible light controls", async () => {
   const { readFile } = await import("node:fs/promises");
