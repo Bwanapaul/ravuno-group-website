@@ -44,7 +44,6 @@ test("language switching updates the document language but never auto-switches o
 test("focus is visible for keyboard users across links, buttons and form controls", () => {
   assert.match(css, /:focus-visible/);
   assert.match(css, /:where\(select,textarea\):focus-visible/);
-  assert.match(css, /textarea:focus-visible/);
   assert.match(css, /outline:\s*3px solid/);
   assert.match(css, /outline-offset:\s*3px/);
 });
