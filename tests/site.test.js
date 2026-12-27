@@ -647,3 +647,16 @@ test("homepage section navigation keeps smooth anchor movement and a responsive 
   assert.match(js, /requestAnimationFrame\(updateHeader\)/);
 });
 
+
+
+test("homepage hero uses the headquarters photograph with readable text layered over it", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="intro-section"'));
+  assert.match(hero, /Building Industries\. Creating Opportunities\. Transforming Africa\./);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-image:[\s\S]*?url\(["']\/file_00000000db54921183a967b781807ccb\.png["']\)/);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1\{[^}]*color:#fff/);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero-art\{display:none\}/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-position:56% center/);
+});
