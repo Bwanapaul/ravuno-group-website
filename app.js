@@ -72,37 +72,6 @@ if (typeof document !== "undefined") {
     language = language === "fr" ? "en" : "fr";
     translate();
   }));
-  const heroProductSlides = [...document.querySelectorAll("[data-hero-product-slide]")];
-  if (heroProductSlides.length) {
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    let heroProductIndex = 0;
-    const showHeroProductSlide = index => {
-      heroProductIndex = (index + heroProductSlides.length) % heroProductSlides.length;
-      heroProductSlides.forEach((slide, slideIndex) => {
-        const active = slideIndex === heroProductIndex;
-        slide.classList.toggle("is-active", active);
-        slide.setAttribute("aria-hidden", String(!active));
-      });
-    };
-    showHeroProductSlide(0);
-    if (!reducedMotion && heroProductSlides.length > 1) {
-      let heroTimer = null;
-      const stopHeroTimer = () => { if (heroTimer) window.clearInterval(heroTimer); heroTimer = null; };
-      const startHeroTimer = () => {
-        stopHeroTimer();
-        if (document.hidden || !heroProductSlides.length) return;
-        heroTimer = window.setInterval(() => showHeroProductSlide(heroProductIndex + 1), 4200);
-      };
-      document.addEventListener("visibilitychange", startHeroTimer);
-      if ("IntersectionObserver" in window) {
-        const heroObserver = new IntersectionObserver(entries => {
-          if (entries.some(entry => entry.isIntersecting)) startHeroTimer();
-          else stopHeroTimer();
-        }, { threshold: 0.15 });
-        heroObserver.observe(document.querySelector("[data-hero-product-slideshow]"));
-      } else startHeroTimer();
-    }
-  }
   document.querySelectorAll("[data-order-product]").forEach(button => button.addEventListener("click", () => {
     const name = language === "en" ? (button.dataset.productEn || button.dataset.orderProduct) : (button.dataset.productFr || button.dataset.orderProduct);
     window.open(buildWhatsAppUrl(buildProductEnquiryMessage(name, language)), "_blank", "noopener,noreferrer");
