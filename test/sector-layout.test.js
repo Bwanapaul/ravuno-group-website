@@ -46,3 +46,15 @@ test("sector photography stays inside fixed image frames without causing page ov
   assert.match(css, /\.all-sectors-page \.sector-detail-hero[\s\S]*?grid-template-rows:\s*auto auto auto auto/);
   assert.match(css, /\.all-sectors-page\s*\{[^}]*overflow-x:\s*clip/s);
 });
+
+
+test("mobile sector page uses one full-width column for header, introduction, images and copy", () => {
+  const mobileFix = css.slice(css.lastIndexOf("/* Mobile-first sector layout regression fix */"));
+  assert.match(mobileFix, /@media\s*\(max-width:\s*767px\)/);
+  assert.match(mobileFix, /\.all-sectors-page\s+\.site-header[\s\S]*?width:\s*100%\s*!important/);
+  assert.match(mobileFix, /main\.all-sectors-main[\s\S]*?width:\s*100%\s*!important/);
+  assert.match(mobileFix, /\.all-sectors-heading[\s\S]*?width:\s*100%\s*!important/);
+  assert.match(mobileFix, /\.all-sector-entry\s+\.sector-detail-content[\s\S]*?grid-template-columns:\s*minmax\(0,1fr\)\s*!important/);
+  assert.match(mobileFix, /\.sector-detail-image[\s\S]*?position:\s*relative\s*!important/);
+  assert.match(mobileFix, /\.sector-detail-picture img[\s\S]*?object-fit:\s*cover/);
+});
