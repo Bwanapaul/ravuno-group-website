@@ -1093,3 +1093,53 @@ html{
   .site-header{transition:none!important}
 }
 
+
+
+/* Discover RAVUNO — headquarters photograph replaces the solid-blue profile hero. */
+.ravuno-profile-page .profile-hero{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:clamp(540px,66vw,780px);
+  padding:clamp(76px,10vw,142px) var(--gutter);
+  overflow:hidden;
+  color:#fff;
+  background-color:#142d70;
+  background-image:
+    linear-gradient(90deg,rgba(8,23,52,.82) 0%,rgba(8,23,52,.62) 48%,rgba(8,23,52,.20) 100%),
+    url("/file_00000000db54921183a967b781807ccb.png");
+  background-size:cover;
+  background-position:center 52%;
+}
+.ravuno-profile-page .profile-hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(0deg,rgba(8,22,49,.28),transparent 45%);
+  pointer-events:none;
+}
+.ravuno-profile-page .profile-hero .overline,
+.ravuno-profile-page .profile-hero h1,
+.ravuno-profile-page .profile-hero>p:last-child{
+  position:relative;
+  z-index:1;
+  text-shadow:0 2px 18px rgba(0,0,0,.28);
+}
+.ravuno-profile-page .profile-hero .overline{color:#e0edff}
+.ravuno-profile-page .profile-hero h1{max-width:1000px;margin:24px 0 26px}
+.ravuno-profile-page .profile-hero h1 em{color:#dceaff}
+.ravuno-profile-page .profile-hero>p:last-child{color:rgba(255,255,255,.96)}
+@media(max-width:760px){
+  .ravuno-profile-page .profile-hero{
+    min-height:clamp(570px,88svh,740px);
+    padding:88px var(--gutter) 76px;
+    background-image:
+      linear-gradient(90deg,rgba(8,23,52,.78),rgba(8,23,52,.42)),
+      url("/file_00000000db54921183a967b781807ccb.png");
+    background-position:54% center;
+  }
+  .ravuno-profile-page .profile-hero h1{font-size:clamp(40px,10vw,60px);margin:18px 0 20px}
+}
