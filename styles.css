@@ -2141,3 +2141,199 @@ html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
 .hero-bottomline{color:#f1f4f8}
 .intro-section .intro-content h2 em{color:#80601c}
 .hero-art-caption{color:#59636f}
+
+
+/* Sector editorial system: shared tokens and alternating image/copy composition. */
+:root{
+  --color-primary:#142d70;
+  --color-accent:#80601c;
+  --color-bg:#faf9f6;
+  --sector-body:1.125rem;
+  --sector-h1:clamp(2.5rem,5.2vw,3rem);
+  --sector-h2:2rem;
+  --sector-h3:1.5rem;
+  --sector-heading-leading:1.25;
+}
+.all-sectors-page .all-sectors-heading h1{
+  font-size:var(--sector-h1);
+  line-height:1.15;
+}
+.all-sectors-page .all-sector-entry .sector-detail-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  grid-template-rows:1fr;
+  align-items:center;
+  align-content:center;
+  min-height:400px;
+  padding:0;
+  overflow:hidden;
+  background:var(--color-bg)!important;
+  color:#252b33;
+}
+.all-sectors-page .sector-detail-image{
+  position:relative;
+  z-index:0;
+  grid-column:1;
+  grid-row:1 / span 5;
+  align-self:stretch;
+  min-height:400px;
+  overflow:hidden;
+  background:#dfe6ed;
+}
+.all-sectors-page .sector-detail-picture,
+.all-sectors-page .sector-detail-picture img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+}
+.all-sectors-page .sector-detail-picture img{
+  object-fit:cover;
+  object-position:var(--sector-image-position,50% 50%);
+  filter:saturate(.82) contrast(1.02);
+}
+.all-sectors-page .sector-detail-hero::before{content:none}
+.all-sectors-page .sector-detail-hero>.overline,
+.all-sectors-page .sector-detail-hero>.sector-detail-status,
+.all-sectors-page .sector-detail-hero>h2,
+.all-sectors-page .sector-detail-hero>.sector-detail-intro{
+  grid-column:2;
+  justify-self:start;
+  width:min(100% - 56px,560px);
+  margin:0 28px;
+}
+.all-sectors-page .sector-detail-hero>.overline{
+  align-self:end;
+  padding-top:42px;
+  color:var(--color-accent);
+  font-size:12px;
+  letter-spacing:.12em;
+}
+.all-sectors-page .sector-detail-hero>.sector-detail-status{
+  align-self:end;
+  width:max-content;
+  max-width:calc(100% - 56px);
+  margin-top:18px;
+  padding:8px 10px;
+  background:#e9edf4;
+  color:var(--color-primary);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.all-sectors-page .sector-detail-hero>h2{
+  align-self:end;
+  max-width:560px;
+  margin-top:18px;
+  color:var(--color-primary)!important;
+  font-size:clamp(2rem,3.2vw,2.65rem);
+  line-height:var(--sector-heading-leading);
+  letter-spacing:-.035em;
+}
+.all-sectors-page .sector-detail-hero>.sector-detail-intro{
+  align-self:start;
+  max-width:560px;
+  margin-top:14px;
+  padding-bottom:42px;
+  color:#303841;
+  font-size:var(--sector-body);
+  line-height:1.5;
+}
+.all-sectors-page .sector-visual-credit{
+  right:auto;
+  bottom:16px;
+  left:16px;
+  max-width:calc(52% - 32px);
+  padding:7px 10px;
+  background:rgba(12,29,63,.78);
+  color:#fff;
+  font-size:10px;
+  line-height:1.4;
+}
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-image{
+  grid-column:2;
+}
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-visual-credit{
+  right:16px;
+  left:auto;
+}
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.overline,
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.sector-detail-status,
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>h2,
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.sector-detail-intro{
+  grid-column:1;
+}
+.all-sectors-page .sector-detail-content h2{
+  color:var(--color-primary);
+  font-size:var(--sector-h2);
+  line-height:var(--sector-heading-leading);
+}
+.all-sectors-page .sector-detail-content h3{
+  color:#252b33;
+  font-size:var(--sector-h3);
+  line-height:var(--sector-heading-leading);
+}
+.all-sectors-page .sector-detail-content>div+div>p,
+.all-sectors-page .sector-detail-content ul,
+.all-sectors-page .sector-detail-note>span{
+  font-size:var(--sector-body);
+  line-height:1.5;
+}
+.all-sectors-page .sector-detail-content a,
+.all-sectors-page .sector-detail-content button{
+  min-height:48px;
+}
+@media(max-width:767px){
+  .all-sectors-page .all-sector-entry .sector-detail-hero{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:260px auto auto auto auto;
+    min-height:0;
+    align-items:start;
+    padding:0 0 28px;
+  }
+  .all-sectors-page .sector-detail-image,
+  .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-image{
+    grid-column:1;
+    grid-row:1;
+    min-height:260px;
+    height:260px;
+  }
+  .all-sectors-page .sector-detail-hero>.overline,
+  .all-sectors-page .sector-detail-hero>.sector-detail-status,
+  .all-sectors-page .sector-detail-hero>h2,
+  .all-sectors-page .sector-detail-hero>.sector-detail-intro,
+  .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.overline,
+  .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.sector-detail-status,
+  .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>h2,
+  .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.sector-detail-intro{
+    grid-column:1;
+    width:auto;
+    max-width:none;
+    margin-inline:24px;
+  }
+  .all-sectors-page .sector-detail-hero>.overline{padding-top:28px}
+  .all-sectors-page .sector-detail-hero>.sector-detail-status{margin-top:14px}
+  .all-sectors-page .sector-detail-hero>h2{
+    margin-top:16px;
+    font-size:clamp(1.8rem,7vw,2.25rem);
+  }
+  .all-sectors-page .sector-detail-hero>.sector-detail-intro{
+    margin-top:12px;
+    padding-bottom:0;
+    font-size:1rem;
+  }
+  .all-sectors-page .sector-visual-credit,
+  .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-visual-credit{
+    right:12px;
+    bottom:auto;
+    left:12px;
+    top:220px;
+    width:max-content;
+    max-width:calc(100% - 24px);
+    font-size:9px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .all-sectors-page .sector-detail-hero{scroll-behavior:auto}
+}
