@@ -2137,3 +2137,7 @@ button{min-height:44px}
 .site-header{min-height:88px;height:auto}
 #main-content{scroll-margin-top:24px}
 html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+
+.hero-bottomline{color:#f1f4f8}
+.intro-section .intro-content h2 em{color:#80601c}
+.hero-art-caption{color:#59636f}
