@@ -13,7 +13,7 @@
   --blue-bright:#23458f;
   --gold:#c4a15a;
   --ink:#242a32;
-  --muted:#68717c;
+  --muted:#5d6671;
   --line:#e4e5e6;
   --gutter:clamp(24px,7.4vw,112px);
   font-family:"DM Sans",Arial,sans-serif;
@@ -2122,3 +2122,18 @@ button{
     transition-duration:.01ms!important;
   }
 }
+
+/* Bring secondary copy on light surfaces above the 4.5:1 AA text threshold. */
+.about-page .about-status:not(.about-status-current),
+.about-page .about-footer,
+.footer-bottom,
+.profile-sector-list small,
+.corporate-sector-grid small,
+.sector-detail-page .footer-bottom{
+  color:#4f5965;
+}
+.sector-detail-note>p{color:#2856a5}
+button{min-height:44px}
+.site-header{min-height:88px;height:auto}
+#main-content{scroll-margin-top:24px}
+html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
