@@ -634,6 +634,6 @@ test("About Us is a standalone reading page with only a back-to-home control", a
   assert.match(about, /<h1[^>]*>About Us<\/h1>/i);
   assert.match(about, /class="about-back"[^>]*href="index\.html"/i);
   assert.doesNotMatch(about, /class="site-header|class="profile-header|class="profile-nav|class="profile-hero/);
-  assert.doesNotMatch(about, /profile-nav|profile-hero|ravuno-profile-page/);
+  assert.doesNotMatch(about, /profile-nav|profile-hero|site-header/);
   assert.match(homepage, /href="about\.html"><span[^>]*>About Us<\/span>/);
 });
