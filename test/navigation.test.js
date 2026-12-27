@@ -12,43 +12,43 @@ const expected = [
 
 test("all public pages use the same concise four-destination primary navigation", async () => {
   const drawers = await Promise.all(pages.map(async path => {
-    const html = await readFile(new URL(`../${path}`, import.meta.url), "utf8");
-    const drawer = html.match(/<aside class="navigation-drawer"[\\s\\S]*?<\\/aside>/)?.[0];
-    assert.ok(drawer, `${path} must contain the primary navigation drawer`);
+    const html = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    const drawer = html.match(/<aside class="navigation-drawer"[\s\S]*?<\/aside>/)?.[0];
+    assert.ok(drawer, path + " must contain the primary navigation drawer");
     return drawer;
   }));
 
   for (const drawer of drawers) {
     for (const [href, label] of expected) {
-      assert.ok(drawer.includes(`href="${href}"`), `missing destination ${href}`);
-      assert.ok(drawer.includes(label), `missing consistent label ${label}`);
+      assert.ok(drawer.includes('href="' + href + '"'), "missing destination " + href);
+      assert.ok(drawer.includes(label), "missing consistent label " + label);
     }
     assert.doesNotMatch(drawer, /DOSH|Distribution|Gallery|Galerie|data-gallery-nav/);
-    assert.equal((drawer.match(/<a\\s/g) || []).length, 4);
+    assert.equal((drawer.match(/<a\s/g) || []).length, 4);
   }
   assert.equal(new Set(drawers).size, 1, "primary navigation markup must be identical on every page");
 });
 
 test("the sectors page keeps six anchor-linked sections under one page heading", async () => {
   const html = await readFile(new URL("../sectors.html", import.meta.url), "utf8");
-  assert.equal((html.match(/<h1\\b/g) || []).length, 1, "the page must have one h1");
+  assert.equal((html.match(/<h1\b/g) || []).length, 1, "the page must have one h1");
   assert.equal((html.match(/<h2 id="sector-[^"]+-title"/g) || []).length, 6, "each sector must use a second-level heading");
   for (const id of ["manufacturing", "agriculture", "food-processing", "engineering", "trading", "water"]) {
-    assert.match(html, new RegExp(`href="#sector-${id}"`));
-    assert.match(html, new RegExp(`id="sector-${id}"`));
+    assert.ok(html.includes('href="#sector-' + id + '"'));
+    assert.ok(html.includes('id="sector-' + id + '"'));
   }
 });
 
 test("primary navigation and sector links meet the 44px touch-target minimum", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\\.drawer-links a[\\s\\S]*?min-height:\\s*(?:44|4[5-9]|[5-9]\\d|\\d{3,})px/);
-  assert.match(css, /\\.all-sectors-nav a[\\s\\S]*?min-height:\\s*(?:44|4[5-9]|[5-9]\\d|\\d{3,})px/);
-  assert.match(css, /\\.sector-card[\\s\\S]*?min-height:\\s*(?:44|4[5-9]|[5-9]\\d|\\d{3,})px/);
+  assert.match(css, /\.drawer-links a[\s\S]*?min-height:\s*(?:44|4[5-9]|[5-9]\d|\d{3,})px/);
+  assert.match(css, /\.all-sectors-nav a[\s\S]*?min-height:\s*(?:44|4[5-9]|[5-9]\d|\d{3,})px/);
+  assert.match(css, /\.sector-card[\s\S]*?min-height:\s*(?:44|4[5-9]|[5-9]\d|\d{3,})px/);
 });
 
 test("the gallery never advances automatically and reduced-motion preferences suppress motion", async () => {
   const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.doesNotMatch(app, /setInterval\\s*\\(/);
-  assert.match(css, /@media\\s*\\(prefers-reduced-motion:\\s*reduce\\)[\\s\\S]*?transition-duration:\\s*0(?:s|\\.01ms)/);
+  assert.doesNotMatch(app, /setInterval\s*\(/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?transition-duration:\s*0(?:s|\.01ms)/);
 });
