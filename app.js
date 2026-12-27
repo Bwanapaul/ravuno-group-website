@@ -48,15 +48,20 @@ if (typeof document !== "undefined") {
   };
   const drawer = document.querySelector(".navigation-drawer");
   const drawerToggle = document.querySelector(".drawer-toggle");
+  const siteHeader = document.querySelector(".site-header");
   const setDrawerOpen = open => {
     if (!drawer || !drawerToggle) return;
     drawer.classList.toggle("is-open", open);
     drawer.setAttribute("aria-hidden", String(!open));
     drawerToggle.setAttribute("aria-expanded", String(open));
     drawerToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    if (open) siteHeader?.classList.remove("is-hidden");
   };
   drawerToggle?.addEventListener("click", () => setDrawerOpen(drawer?.getAttribute("aria-hidden") === "true"));
-  drawer?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setDrawerOpen(false)));
+  drawer?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    setDrawerOpen(false);
+    siteHeader?.classList.remove("is-hidden");
+  }));
   document.addEventListener("click", event => {
     if (!drawer?.contains(event.target) && !drawerToggle?.contains(event.target)) setDrawerOpen(false);
   });
@@ -193,14 +198,13 @@ if (typeof document !== "undefined") {
 
   document.querySelectorAll(".year").forEach(node => { node.textContent = new Date().getFullYear(); });
   // Direction-aware masthead: collapse on downward scroll and reveal on upward scroll.
-  const siteHeader = document.querySelector(".site-header");
   if (siteHeader) {
     let lastScrollY = Math.max(0, window.scrollY);
     let scrollFrame = 0;
     const updateHeader = () => {
       const currentY = Math.max(0, window.scrollY);
       const delta = currentY - lastScrollY;
-      if (currentY < 72) {
+      if (drawer?.classList.contains("is-open") || currentY < 72) {
         siteHeader.classList.remove("is-hidden");
       } else if (delta > 7 && currentY > 140) {
         siteHeader.classList.add("is-hidden");
