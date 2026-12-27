@@ -85,7 +85,7 @@ test("sector page uses the expressive blue editorial composition without replaci
   assert.match(sectors, /class="sector-feature"/);
   assert.match(sectors, /class="sector-media"/);
   assert.match(sectors, /class="sector-copy"/);
-  assert.equal([...sectors.matchAll(/class="all-sector-entry sector-tone-/g)].length, 6);
+  assert.equal([...sectors.matchAll(/data-sector-tone="[1-6]"/g)].length, 6);
   assert.match(css, /--sector-blue-electric:/);
   assert.match(css, /--sector-blue-cobalt:/);
   assert.match(css, /--sector-blue-ice:/);
