@@ -7,9 +7,12 @@ const pages = ["index.html", "about.html", "sectors.html", "src/pages/index.astr
 test("all public pages load one shared variable font family", async () => {
   for (const path of pages) {
     const html = await readFile(new URL(`../${path}`, import.meta.url), "utf8");
-    const fontLinks = [...html.matchAll(/fonts\.googleapis\.com\/css2\?[^"']+/g)].map(match => match[0]);
-    assert.equal(fontLinks.length, 1, `${path} should load one font stylesheet`);
-    assert.match(fontLinks[0], /family=DM\+Sans:wght@400\.\.800&display=swap/);
+    const fontTags = [...html.matchAll(/<link\\b[^>]*>/g)].map(match => match[0]);
+    const fontLinks = fontTags.filter(tag => /rel="stylesheet"/.test(tag) && /fonts\\.googleapis\\.com\\/css2\\?/.test(tag));
+    const fontPreloads = fontTags.filter(tag => /rel="preload" as="style"/.test(tag) && /fonts\\.googleapis\\.com\\/css2\\?/.test(tag));
+    assert.equal(fontLinks.length, 1, path + " should apply one font stylesheet");
+    assert.equal(fontPreloads.length, 1, path + " should preload the same font stylesheet once");
+    assert.match(fontLinks[0], /family=DM\\+Sans:wght@400\\.\\.800&display=swap/);
     assert.doesNotMatch(fontLinks[0], /Manrope|Playfair/);
   }
 });
