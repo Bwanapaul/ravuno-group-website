@@ -2340,3 +2340,92 @@ html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){
   .all-sectors-page .sector-detail-hero{scroll-behavior:auto}
 }
+
+
+/* Regression guard: keep card and sector photography constrained to its frame. */
+.corporate-sector-grid{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.corporate-sector-grid .sector-card{min-width:0;max-width:min(330px,78vw);overflow:hidden}
+.corporate-sector-grid .sector-card-media{position:relative;display:block;width:100%;height:clamp(150px,17vw,190px);max-height:190px;min-width:0;overflow:hidden;flex:none}
+.corporate-sector-grid .sector-card-picture{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;overflow:hidden}
+.corporate-sector-grid .sector-card-picture img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:var(--sector-image-position,50% 50%)}
+.all-sectors-page{max-width:100%;overflow-x:clip}
+.all-sectors-page .all-sector-entry,
+.all-sectors-page .sector-detail-hero,
+.all-sectors-page .sector-detail-content{min-width:0;max-width:100%}
+.all-sectors-page .all-sector-entry .sector-detail-hero{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto auto;
+  width:100%;
+  min-width:0;
+}
+.all-sectors-page .sector-detail-image{
+  grid-column:1;
+  grid-row:1 / span 4;
+  position:relative;
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:400px;
+  height:100%;
+  overflow:hidden;
+}
+.all-sectors-page .sector-detail-picture{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  overflow:hidden;
+}
+.all-sectors-page .sector-detail-picture img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  object-fit:cover;
+}
+.all-sectors-page .sector-detail-hero>.overline,
+.all-sectors-page .sector-detail-hero>.sector-detail-status,
+.all-sectors-page .sector-detail-hero>h2,
+.all-sectors-page .sector-detail-hero>.sector-detail-intro{
+  min-width:0;
+  max-width:calc(100% - 56px);
+  overflow-wrap:anywhere;
+}
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-image{grid-column:2}
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.overline,
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.sector-detail-status,
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>h2,
+.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.sector-detail-intro{grid-column:1}
+@media(max-width:767px){
+  .corporate-sector-grid .sector-card-media{height:158px;max-height:158px}
+  .all-sectors-page .all-sector-entry .sector-detail-hero{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:260px auto auto auto;
+    width:100%;
+    min-width:0;
+  }
+  .all-sectors-page .sector-detail-image,
+  .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-image{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    min-width:0;
+    min-height:260px;
+    height:260px;
+  }
+  .all-sectors-page .sector-detail-picture,
+  .all-sectors-page .sector-detail-picture img{max-width:100%}
+  .all-sectors-page .sector-detail-hero>.overline,
+  .all-sectors-page .sector-detail-hero>.sector-detail-status,
+  .all-sectors-page .sector-detail-hero>h2,
+  .all-sectors-page .sector-detail-hero>.sector-detail-intro{
+    grid-column:1;
+    width:auto;
+    max-width:calc(100% - 48px);
+    margin-inline:24px;
+  }
+}
