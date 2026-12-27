@@ -43,7 +43,7 @@ test("sector photography stays inside fixed image frames without causing page ov
   assert.match(css, /\.sector-card-media[\s\S]*?height:\s*clamp\(150px,17vw,190px\)/);
   assert.match(css, /\.sector-card-picture img[\s\S]*?width:\s*100%[\s\S]*?height:\s*100%[\s\S]*?object-fit:\s*cover/);
   assert.match(css, /\.all-sectors-page \.sector-detail-image[\s\S]*?width:\s*100%[\s\S]*?min-width:\s*0/);
-  assert.match(css, /\.all-sectors-page \.sector-detail-hero[\s\S]*?grid-template-rows:\s*auto auto auto auto/);
+  assert.match(css, /\.all-sectors-page \.sector-detail-hero[\s\S]*?display:flex/);
   assert.match(css, /\.all-sectors-page\s*\{[^}]*overflow-x:\s*clip/s);
 });
 
@@ -57,4 +57,14 @@ test("mobile sector page uses one full-width column for header, introduction, im
   assert.match(mobileFix, /\.all-sector-entry\s+\.sector-detail-content[\s\S]*?grid-template-columns:\s*minmax\(0,1fr\)\s*!important/);
   assert.match(mobileFix, /\.sector-detail-image[\s\S]*?position:\s*relative\s*!important/);
   assert.match(mobileFix, /\.sector-detail-picture img[\s\S]*?object-fit:\s*cover/);
+});
+
+
+test("mobile sector layout is cache-busted, single-column and uses compact image frames", () => {
+  assert.match(sectors, /href="styles\.css\?v=[a-f0-9]{7,}"/);
+  const mobileFix = css.slice(css.lastIndexOf("/* Mobile-first sector layout regression fix */"));
+  assert.match(mobileFix, /@media\s*\(max-width:\s*767px\)/);
+  assert.match(mobileFix, /grid-template-columns:\s*minmax\(0,1fr\)\s*!important/);
+  assert.match(mobileFix, /height:\s*clamp\(160px,52vw,200px\)!important/);
+  assert.match(mobileFix, /overflow-x:\s*clip/);
 });
