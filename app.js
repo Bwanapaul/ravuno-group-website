@@ -39,6 +39,9 @@ if (typeof document !== "undefined") {
     document.querySelectorAll("[data-fr][data-en]").forEach(node => {
       node.innerHTML = node.dataset[language];
     });
+    document.querySelectorAll("img[data-alt-fr][data-alt-en]").forEach(image => {
+      image.alt = image.dataset[language];
+    });
     syncReadMore();
     document.querySelectorAll(".language-switch").forEach(button => {
       const label = button.querySelector("span");
