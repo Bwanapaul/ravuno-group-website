@@ -78,3 +78,35 @@ test("homepage loads a cache-busted stylesheet with bounded sector-card image fr
   assert.match(css, /\.corporate-sector-grid \.sector-card-picture img[\s\S]*?width:100%[\s\S]*?height:100%[\s\S]*?object-fit:cover/);
   assert.match(css, /@media\(max-width:767px\)[\s\S]*?\.corporate-sector-grid \.sector-card-media\{height:158px;max-height:158px\}/);
 });
+
+
+test("sector page uses the expressive blue editorial composition without replacing existing photography", () => {
+  assert.match(sectors, /class="all-sectors-heading sectors-hero"/);
+  assert.match(sectors, /class="sector-feature"/);
+  assert.match(sectors, /class="sector-media"/);
+  assert.match(sectors, /class="sector-copy"/);
+  assert.equal([...sectors.matchAll(/class="all-sector-entry sector-tone-/g)].length, 6);
+  assert.match(css, /--sector-blue-electric:/);
+  assert.match(css, /--sector-blue-cobalt:/);
+  assert.match(css, /--sector-blue-ice:/);
+  assert.match(css, /\.all-sectors-page \.sector-feature[\s\S]*?grid-template-columns/);
+  assert.match(css, /\.all-sectors-page \.sector-media img[\s\S]*?object-fit:\s*cover/);
+  assert.match(css, /\.all-sectors-page \.sector-tone-2[\s\S]*?linear-gradient/);
+  assert.match(css, /\.all-sectors-page \.sector-tone-5[\s\S]*?linear-gradient/);
+  assert.doesNotMatch(css, /\.all-sectors-page \.sector-tone-[1-6][^{]*\{[^}]*background(?:-color)?:\s*#(?:20252b|252b33|303841)/i);
+});
+
+test("sector redesign preserves all six existing photographs and prevents horizontal overflow on mobile", () => {
+  const existingPhotoIds = [
+    "photo-1764115424769-ebdd2683d5a8",
+    "photo-1746014929708-fcb859fd3185",
+    "photo-1708793559923-b1d38cdfacf0",
+    "photo-1780034766267-cf76b8484212",
+    "photo-1740914994657-f1cdffdc418e",
+    "photo-1533163238111-4a7ced54f2e4"
+  ];
+  for (const photo of existingPhotoIds) assert.ok(sectors.includes(photo), photo + " must be retained");
+  assert.match(css, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.all-sectors-page \.sector-feature[\s\S]*?grid-template-columns:\s*minmax\(0,1fr\)/);
+  assert.match(css, /\.all-sectors-page[\s\S]*?overflow-x:\s*clip/);
+  assert.match(css, /\.all-sectors-page \.sector-media[\s\S]*?min-width:\s*0/);
+});
