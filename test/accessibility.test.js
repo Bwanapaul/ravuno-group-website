@@ -95,3 +95,10 @@ test("the homepage has one unique top anchor and all skip links resolve to one m
     assert.match(html[page], /href="#main-content"/);
   }
 });
+
+test("each page has one main heading and sector sections use second-level headings", () => {
+  for (const page of pages) {
+    assert.equal((html[page].match(/<h1\\b/g) || []).length, 1, page);
+  }
+  assert.match(html["sectors.html"], /<section class="all-sector-entry"[\\s\\S]*?<h2/);
+});
