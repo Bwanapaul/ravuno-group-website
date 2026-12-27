@@ -56,6 +56,6 @@ test("the gallery never advances automatically and reduced-motion preferences su
 test("every public page exposes exactly one semantic page-level h1", async () => {
   for (const path of pages) {
     const html = await readFile(new URL("../" + path, import.meta.url), "utf8");
-    assert.equal((html.match(/<h1\\b/g) || []).length, 1, path + " must expose one h1");
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, path + " must expose one h1");
   }
 });
