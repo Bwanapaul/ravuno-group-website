@@ -1303,3 +1303,76 @@ body:not(.ravuno-profile-page) .hero-bottomline{grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){
   body:not(.ravuno-profile-page) .hero-product-slideshow img{transition:none!important}
 }
+
+
+/* Homepage hero: static image, complete motto, compact first-screen composition. */
+body:not(.ravuno-profile-page) .hero{
+  grid-template-columns:minmax(0,1fr);
+  align-content:center;
+  justify-items:start;
+  min-height:clamp(620px,74vw,790px);
+  padding:clamp(76px,9vw,112px) var(--gutter) 48px;
+  background-color:#142d70;
+}
+body:not(.ravuno-profile-page) .hero-copy{
+  width:min(100%,900px);
+  max-width:900px;
+  margin-top:-8px;
+}
+body:not(.ravuno-profile-page) .hero h1{
+  max-width:900px;
+  margin-top:0;
+  margin-bottom:22px;
+  font-size:clamp(48px,6.2vw,82px);
+  line-height:1.08;
+}
+body:not(.ravuno-profile-page) .hero h1 .hero-brand{
+  margin-bottom:.16em;
+}
+body:not(.ravuno-profile-page) .hero-intro{
+  max-width:650px;
+  margin-top:0;
+  margin-bottom:26px;
+}
+body:not(.ravuno-profile-page) .hero-actions{margin-top:0}
+body:not(.ravuno-profile-page) .hero-bottomline{
+  width:100%;
+  margin-top:clamp(30px,4vw,48px);
+  padding-top:18px;
+  grid-column:1/-1;
+}
+body:not(.ravuno-profile-page) .hero-art,
+body:not(.ravuno-profile-page) .hero-product-slideshow{display:none!important}
+@media(max-width:760px){
+  body:not(.ravuno-profile-page) .hero{
+    min-height:clamp(620px,88svh,760px);
+    padding:clamp(86px,13vw,108px) var(--gutter) 34px;
+    align-content:center;
+    background-position:56% center;
+  }
+  body:not(.ravuno-profile-page) .hero-copy{
+    margin-top:-10px;
+    max-width:640px;
+  }
+  body:not(.ravuno-profile-page) .hero h1{
+    font-size:clamp(40px,9.1vw,58px);
+    line-height:1.1;
+    margin-bottom:18px;
+  }
+  body:not(.ravuno-profile-page) .hero h1 .hero-brand{
+    font-size:.4em;
+    letter-spacing:.08em;
+  }
+  body:not(.ravuno-profile-page) .hero-intro{
+    font-size:13px;
+    line-height:1.65;
+    margin-bottom:22px;
+  }
+  body:not(.ravuno-profile-page) .hero-actions{gap:18px;flex-wrap:wrap}
+  body:not(.ravuno-profile-page) .hero-bottomline{
+    margin-top:28px;
+    padding-top:14px;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+}
