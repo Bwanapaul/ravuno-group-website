@@ -47,7 +47,7 @@ test("the main stylesheet is a single render-blocking file without CSS imports",
 });
 
 test("application JavaScript is loaded as a native module and does not block HTML parsing", () => {
-  assert.match(html["index.html"], /<script type="module" src="app\\.js">/);
-  assert.match(html["about.html"], /<script type="module" src="app\\.js">/);
-  assert.match(html["sectors.html"], /<script type="module" src="app\\.js">/);
+  assert.match(html["index.html"], /<script type="module" src="app\.js">/);
+  assert.match(html["about.html"], /<script type="module" src="app\.js">/);
+  assert.match(html["sectors.html"], /<script type="module" src="app\.js">/);
 });
