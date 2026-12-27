@@ -46,3 +46,11 @@ test("all homepage images retain descriptive alternative text", () => {
   const images = [...index.matchAll(/<img\b[^>]*>/g)].map(match => match[0]);
   for (const img of images) assert.match(img, /\balt="[^"]+"/);
 });
+
+test("sector image alternative text follows the selected French or English language", async () => {
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  assert.match(index, /data-alt-fr="[^"]+" data-alt-en="[^"]+"/);
+  assert.match(sectors, /data-alt-fr="[^"]+" data-alt-en="[^"]+"/);
+  assert.match(app, /querySelectorAll\("img\[data-alt-fr\]\[data-alt-en\]"\)/);
+  assert.match(app, /image\.alt\s*=\s*image\.dataset\[language\]/);
+});
