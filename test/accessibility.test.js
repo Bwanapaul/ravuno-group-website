@@ -11,7 +11,7 @@ test("all public pages declare French by default and expose a skip link to main"
   for (const page of pages) {
     assert.match(html[page], /<html lang="fr">/i, page);
     assert.match(html[page], /<a class="skip-link" href="#main-content"[^>]*>/);
-    assert.match(html[page], /<main\b[^>]*id="main-content"/);
+    assert.match(html[page], /<main\b[^>]*id="main-content"[^>]*tabindex="-1"/);
   }
 });
 
@@ -99,5 +99,5 @@ test("each page has one main heading and sector sections use second-level headin
   for (const page of pages) {
     assert.equal((html[page].match(/<h1\b/g) || []).length, 1, page);
   }
-  assert.match(html["sectors.html"], /<section class="all-sector-entry"[\\s\\S]*?<h2/);
+  assert.match(html["sectors.html"], /<section class="all-sector-entry"[\s\S]*?<h2/);
 });
