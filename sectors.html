@@ -13,14 +13,27 @@
 <script type="module" src="app.js"></script>
 </head>
 <body class="sector-detail-page all-sectors-page">
-<header class="site-header profile-header">
-<a class="brand" href="index.html#top" aria-label="RAVUNO GROUP — accueil"><img class="brand-logo" src="/IMG-20261223-WA0037.jpg" alt="Logo officiel RAVUNO GROUP"><span class="brand-name">RAVUNO <b>GROUP</b></span></a>
-<div class="header-actions"><button class="language-switch" type="button" aria-label="Passer en anglais"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3c2.3 2.4 3.4 5.4 3.4 9s-1.1 6.6-3.4 9c-2.3-2.4-3.4-5.4-3.4-9S9.7 5.4 12 3Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>EN</span></button><a class="profile-back" href="index.html#portfolio" data-fr="Retour au portefeuille" data-en="Back to portfolio">Retour au portefeuille</a></div>
+<header class="site-header">
+  <div class="header-start">
+    <a class="brand" href="index.html#top" aria-label="RAVUNO GROUP — accueil"><img class="brand-logo" src="/IMG-20261223-WA0037.jpg" alt="RAVUNO GROUP logo" /><span class="brand-name">RAVUNO <b>GROUP</b></span></a>
+  </div>
+  <div class="header-actions">
+    <button class="language-switch" type="button" aria-label="Passer en anglais"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3c2.3 2.4 3.4 5.4 3.4 9s-1.1 6.6-3.4 9c-2.3-2.4-3.4-5.4-3.4-9S9.7 5.4 12 3Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>EN</span></button>
+    <button class="drawer-toggle" type="button" aria-expanded="false" aria-controls="site-drawer" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
 </header>
+<aside class="navigation-drawer" id="site-drawer" aria-label="Navigation principale" aria-hidden="true">
+  <nav class="drawer-links" aria-label="Navigation principale">
+    <a href="index.html#top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-fr="Accueil" data-en="Home">Accueil</span></a>
+    <a href="about.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16M2 21h20M8 8h2m4 0h2M8 12h2m4 0h2M10 21v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-fr="À propos de nous" data-en="About Us">À propos de nous</span></a>
+    <a href="sectors.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-fr="Secteurs" data-en="Sectors">Secteurs</span></a>
+    <a href="index.html#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-fr="Contact" data-en="Contact">Contact</span></a>
+  </nav>
+</aside>
 <main class="all-sectors-main">
 <section class="all-sectors-heading">
 <p class="overline" data-fr="RAVUNO GROUP · PORTEFEUILLE D’ACTIVITÉS" data-en="RAVUNO GROUP · BUSINESS PORTFOLIO">RAVUNO GROUP · PORTEFEUILLE D’ACTIVITÉS</p>
-<h1 data-fr="Nos secteurs d’activité" data-en="Our business sectors">Nos secteurs d’activité</h1>
+<h1 data-fr="Nos secteurs d’activité" data-en="Our business sectors">Nos secteurs d’activité</h2>
 <p data-fr="Découvrez les six domaines qui structurent la vision de développement de RAVUNO GROUP. Sélectionnez un secteur pour accéder directement à sa présentation, tout en conservant l’ensemble du portefeuille sur cette même page." data-en="Explore the six areas shaping RAVUNO GROUP’s development vision. Select a sector to jump directly to its overview while keeping the entire portfolio together on this page.">Découvrez les six domaines qui structurent la vision de développement de RAVUNO GROUP. Sélectionnez un secteur pour accéder directement à sa présentation, tout en conservant l’ensemble du portefeuille sur cette même page.</p>
 <nav class="all-sectors-nav" aria-label="Navigation entre les secteurs">
 <a href="#sector-manufacturing">01 · <span data-fr="Fabrication" data-en="Manufacturing">Fabrication</span></a>
@@ -31,11 +44,11 @@
 <a href="#sector-water">06 · <span data-fr="Eau et services" data-en="Water services">Eau et services</span></a>
 </nav>
 </section>
-<section class="all-sector-entry" id="sector-manufacturing" aria-label="Sector 1">
+<section class="all-sector-entry" id="sector-manufacturing" aria-labelledby="sector-manufacturing-title">
 <section class="sector-detail-hero">
 <p class="overline" data-fr="RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT" data-en="RAVUNO GROUP · DEVELOPMENT AREAS">RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT</p>
 <p class="sector-detail-status" data-fr="ACTIVITÉ INITIALE EN DÉVELOPPEMENT" data-en="INITIAL ACTIVITY IN DEVELOPMENT">ACTIVITÉ INITIALE EN DÉVELOPPEMENT</p>
-<h1 id="sector-manufacturing-title" data-fr="Fabrication & produits de consommation" data-en="Manufacturing & consumer products">Fabrication & produits de consommation</h1>
+<h2 id="sector-manufacturing-title" data-fr="Fabrication & produits de consommation" data-en="Manufacturing & consumer products">Fabrication & produits de consommation</h2>
 <p class="sector-detail-intro" data-fr="Le développement de produits utiles au quotidien constitue le point de départ des premières activités de RAVUNO GROUP." data-en="Developing useful everyday products forms the starting point for RAVUNO GROUP’s initial business activities.">Le développement de produits utiles au quotidien constitue le point de départ des premières activités de RAVUNO GROUP.</p>
 </section>
 <section class="sector-detail-content">
@@ -47,11 +60,11 @@
 </section>
 <section class="sector-detail-note"><p data-fr="Statut de développement" data-en="Development status">Statut de développement</p><h2 data-fr="Une ambition construite progressivement." data-en="An ambition developed step by step.">Une ambition construite progressivement.</h2><span data-fr="Cette page présente une orientation stratégique. Elle ne signifie pas que cette activité est déjà lancée ou opérationnelle." data-en="This page describes a strategic direction. It does not mean that this activity has already launched or is operational.">Cette page présente une orientation stratégique. Elle ne signifie pas que cette activité est déjà lancée ou opérationnelle.</span></section>
 </section>
-<section class="all-sector-entry" id="sector-agriculture" aria-label="Sector 2">
+<section class="all-sector-entry" id="sector-agriculture" aria-labelledby="sector-agriculture-title">
 <section class="sector-detail-hero">
 <p class="overline" data-fr="RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT" data-en="RAVUNO GROUP · DEVELOPMENT AREAS">RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT</p>
 <p class="sector-detail-status" data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</p>
-<h1 id="sector-agriculture-title" data-fr="Agriculture & agro-industrie" data-en="Agriculture & agro-industry">Agriculture & agro-industrie</h1>
+<h2 id="sector-agriculture-title" data-fr="Agriculture & agro-industrie" data-en="Agriculture & agro-industry">Agriculture & agro-industrie</h2>
 <p class="sector-detail-intro" data-fr="RAVUNO GROUP souhaite étudier des opportunités agricoles capables de renforcer la production et les chaînes de valeur locales." data-en="RAVUNO GROUP intends to explore agricultural opportunities that can strengthen local production and value chains.">RAVUNO GROUP souhaite étudier des opportunités agricoles capables de renforcer la production et les chaînes de valeur locales.</p>
 </section>
 <section class="sector-detail-content">
@@ -63,11 +76,11 @@
 </section>
 <section class="sector-detail-note"><p data-fr="Statut de développement" data-en="Development status">Statut de développement</p><h2 data-fr="Une ambition construite progressivement." data-en="An ambition developed step by step.">Une ambition construite progressivement.</h2><span data-fr="Cette page présente une orientation stratégique. Elle ne signifie pas que cette activité est déjà lancée ou opérationnelle." data-en="This page describes a strategic direction. It does not mean that this activity has already launched or is operational.">Cette page présente une orientation stratégique. Elle ne signifie pas que cette activité est déjà lancée ou opérationnelle.</span></section>
 </section>
-<section class="all-sector-entry" id="sector-food-processing" aria-label="Sector 3">
+<section class="all-sector-entry" id="sector-food-processing" aria-labelledby="sector-food-processing-title">
 <section class="sector-detail-hero">
 <p class="overline" data-fr="RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT" data-en="RAVUNO GROUP · DEVELOPMENT AREAS">RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT</p>
 <p class="sector-detail-status" data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</p>
-<h1 id="sector-food-processing-title" data-fr="Transformation alimentaire" data-en="Food processing">Transformation alimentaire</h1>
+<h2 id="sector-food-processing-title" data-fr="Transformation alimentaire" data-en="Food processing">Transformation alimentaire</h2>
 <p class="sector-detail-intro" data-fr="La transformation alimentaire représente une piste pour mieux valoriser les ressources agricoles et répondre aux besoins des marchés." data-en="Food processing is an opportunity to add value to agricultural resources and respond to market needs.">La transformation alimentaire représente une piste pour mieux valoriser les ressources agricoles et répondre aux besoins des marchés.</p>
 </section>
 <section class="sector-detail-content">
@@ -79,11 +92,11 @@
 </section>
 <section class="sector-detail-note"><p data-fr="Statut de développement" data-en="Development status">Statut de développement</p><h2 data-fr="Une ambition construite progressivement." data-en="An ambition developed step by step.">Une ambition construite progressivement.</h2><span data-fr="Cette page présente une orientation stratégique. Elle ne signifie pas que cette activité est déjà lancée ou opérationnelle." data-en="This page describes a strategic direction. It does not mean that this activity has already launched or is operational.">Cette page présente une orientation stratégique. Elle ne signifie pas que cette activité est déjà lancée ou opérationnelle.</span></section>
 </section>
-<section class="all-sector-entry" id="sector-engineering" aria-label="Sector 4">
+<section class="all-sector-entry" id="sector-engineering" aria-labelledby="sector-engineering-title">
 <section class="sector-detail-hero">
 <p class="overline" data-fr="RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT" data-en="RAVUNO GROUP · DEVELOPMENT AREAS">RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT</p>
 <p class="sector-detail-status" data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</p>
-<h1 id="sector-engineering-title" data-fr="Ingénierie & industrie" data-en="Engineering & industry">Ingénierie & industrie</h1>
+<h2 id="sector-engineering-title" data-fr="Ingénierie & industrie" data-en="Engineering & industry">Ingénierie & industrie</h2>
 <p class="sector-detail-intro" data-fr="RAVUNO GROUP ambitionne d’explorer à terme des capacités techniques et industrielles qui soutiennent la production." data-en="RAVUNO GROUP aims to explore technical and industrial capabilities that support production over the longer term.">RAVUNO GROUP ambitionne d’explorer à terme des capacités techniques et industrielles qui soutiennent la production.</p>
 </section>
 <section class="sector-detail-content">
@@ -95,11 +108,11 @@
 </section>
 <section class="sector-detail-note"><p data-fr="Statut de développement" data-en="Development status">Statut de développement</p><h2 data-fr="Une ambition construite progressivement." data-en="An ambition developed step by step.">Une ambition construite progressivement.</h2><span data-fr="Cette page présente une orientation stratégique. Elle ne signifie pas que cette activité est déjà lancée ou opérationnelle." data-en="This page describes a strategic direction. It does not mean that this activity has already launched or is operational.">Cette page présente une orientation stratégique. Elle ne signifie pas que cette activité est déjà lancée ou opérationnelle.</span></section>
 </section>
-<section class="all-sector-entry" id="sector-trading" aria-label="Sector 5">
+<section class="all-sector-entry" id="sector-trading" aria-labelledby="sector-trading-title">
 <section class="sector-detail-hero">
 <p class="overline" data-fr="RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT" data-en="RAVUNO GROUP · DEVELOPMENT AREAS">RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT</p>
 <p class="sector-detail-status" data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</p>
-<h1 id="sector-trading-title" data-fr="Négoce & fournitures" data-en="Trading & supplies">Négoce & fournitures</h1>
+<h2 id="sector-trading-title" data-fr="Négoce & fournitures" data-en="Trading & supplies">Négoce & fournitures</h2>
 <p class="sector-detail-intro" data-fr="Le commerce et l’approvisionnement pourraient compléter les activités du groupe en reliant fournisseurs, professionnels et marchés." data-en="Trading and supply activities could complement the group’s businesses by connecting suppliers, professionals and markets.">Le commerce et l’approvisionnement pourraient compléter les activités du groupe en reliant fournisseurs, professionnels et marchés.</p>
 </section>
 <section class="sector-detail-content">
@@ -111,11 +124,11 @@
 </section>
 <section class="sector-detail-note"><p data-fr="Statut de développement" data-en="Development status">Statut de développement</p><h2 data-fr="Une ambition construite progressivement." data-en="An ambition developed step by step.">Une ambition construite progressivement.</h2><span data-fr="Cette page présente une orientation stratégique. Elle ne signifie pas que cette activité est déjà lancée ou opérationnelle." data-en="This page describes a strategic direction. It does not mean that this activity has already launched or is operational.">Cette page présente une orientation stratégique. Elle ne signifie pas que cette activité est déjà lancée ou opérationnelle.</span></section>
 </section>
-<section class="all-sector-entry" id="sector-water" aria-label="Sector 6">
+<section class="all-sector-entry" id="sector-water" aria-labelledby="sector-water-title">
 <section class="sector-detail-hero">
 <p class="overline" data-fr="RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT" data-en="RAVUNO GROUP · DEVELOPMENT AREAS">RAVUNO GROUP · DOMAINES DE DÉVELOPPEMENT</p>
 <p class="sector-detail-status" data-fr="AXE DE DÉVELOPPEMENT ENVISAGÉ" data-en="PLANNED DEVELOPMENT AREA">AXE DE DÉVELOPPEMENT ENVISAGÉ</p>
-<h1 id="sector-water-title" data-fr="Eau & services associés" data-en="Water & related services">Eau & services associés</h1>
+<h2 id="sector-water-title" data-fr="Eau & services associés" data-en="Water & related services">Eau & services associés</h2>
 <p class="sector-detail-intro" data-fr="Les services liés à l’eau constituent un domaine potentiel où les solutions fiables et responsables peuvent répondre à des besoins essentiels." data-en="Water-related services are a potential area where reliable and responsible solutions can address essential needs.">Les services liés à l’eau constituent un domaine potentiel où les solutions fiables et responsables peuvent répondre à des besoins essentiels.</p>
 </section>
 <section class="sector-detail-content">
