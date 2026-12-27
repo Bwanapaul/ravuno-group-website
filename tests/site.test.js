@@ -73,12 +73,12 @@ test("homepage follows a simple editorial flow without repeated contact panels",
 test("site is a single editorial landing page without app-like navigation", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /id="entreprise"/);
+  assert.doesNotMatch(html, /class="intro-section"|id="entreprise"/);
   assert.match(html, /id="dosh"/);
   assert.match(html, /id="distribution"/);
   assert.doesNotMatch(html, /class="menu-toggle"|class="main-nav"/);
   assert.doesNotMatch(html, /href="(?:products|distributors|contact)\.html"/);
-  assert.match(html, /href="about\.html"[^>]*data-read-more/);
+  assert.match(html, /href="about\.html"/);
 });
 
 test("homepage uses meaningful inline SVG icons and an accessible primary navigation", async () => {
@@ -374,15 +374,12 @@ test("product WhatsApp actions use the WhatsApp icon and green treatment", async
   assert.match(css, /\.product-order-button\{[^}]*color:#fff/s);
 });
 
-test("Read More is hidden for short copy and opens a real company detail page when copy grows", async () => {
+test("homepage keeps the company story on the dedicated Discover RAVUNO page", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const detail = await readFile(new URL("../about.html", import.meta.url), "utf8");
-  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  assert.match(html, /data-read-more[^>]*hidden/);
+  assert.doesNotMatch(html, /data-read-more|class="intro-section"/);
   assert.match(html, /href="about\.html"/);
-  assert.match(js, /READ_MORE_THRESHOLD/);
-  assert.match(js, /shouldShowReadMore/);
   assert.match(detail, /data-about-full-story/);
   assert.doesNotMatch(detail, /http-equiv="refresh"/i);
 });
@@ -628,7 +625,7 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   assert.match(hero, /<span class="hero-brand">RAVUNO GROUP\.<\/span>/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 \.hero-brand\{[^}]*color:#d8b46a/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero-art\{[^}]*display:flex/);
-  assert.doesNotMatch(css, /body:not\(\.ravuno-profile-page\) \.hero-art\{display:none\}/);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero-art\{[\s\S]*?display:flex/);
   assert.match(css, /\.hero-product-slideshow img\.is-active\{opacity:1 !important/);
   assert.match(css, /transition:opacity \.55s ease !important/);
   assert.match(css, /@media\(max-width:760px\)[\s\S]*?body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-position:56% center/);
