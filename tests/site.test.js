@@ -627,7 +627,7 @@ test("homepage displays the complete corporate motto and removes redundant secti
   for (const page of [html, astro]) {
     const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="intro-section"'));
     assert.match(hero, /data-en="Building Industries\. Creating Opportunities\. Transforming Africa\."/);
-    assert.match(hero, /data-fr="BÂTIR L’INDUSTRIE\. CRÉER DES OPPORTUNITÉS\. TRANSFORMER L’AFRIQUE\."/);
+    assert.match(hero, /data-fr="Bâtir l’industrie\. Créer des opportunités\. Transformer l’Afrique\."/);
     assert.doesNotMatch(page, /OUR BUSINESS AREAS|NOS DOMAINES D’ACTIVITÉ/);
     assert.doesNotMatch(page, /DOSH PARTNERS|PARTENAIRES DOSH/);
     const distribution = page.slice(page.indexOf('<section class="distribution-section"'), page.indexOf('<section class="contact-section"'));
