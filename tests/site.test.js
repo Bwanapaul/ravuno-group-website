@@ -641,7 +641,7 @@ test("homepage section navigation keeps smooth anchor movement and a responsive 
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   assert.match(css, /html\s*\{[^}]*scroll-behavior:\s*smooth/s);
-  assert.match(css, /\.site-header\s*\{[^}]*transition:\s*transform\s+\.24s/s);
+  assert.match(css, /\.site-header\s*\{[^}]*transition:\s*transform\s+\.32s/s);
   assert.match(css, /\.corporate-portfolio-heading h2\s*\{[^}]*margin:\s*0\s+0\s+12px/s);
   assert.match(css, /\.distribution-points\s*\{[^}]*margin-top:\s*22px/s);
   assert.match(js, /requestAnimationFrame\(updateHeader\)/);
