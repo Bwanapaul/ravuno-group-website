@@ -1828,3 +1828,32 @@ p:last-child{margin-bottom:0}
   .all-sectors-page .all-sector-entry,
   .about-page .about-reading-page{height:auto;min-height:0}
 }
+
+
+/* Navigation and touch targets — shared minimum interaction size. */
+.drawer-links a,
+.all-sectors-nav a,
+.sector-card,
+.site-header .language-switch,
+.site-header .drawer-toggle,
+.button,
+button{
+  min-height:44px;
+}
+.drawer-links a,
+.all-sectors-nav a{
+  display:flex;
+  align-items:center;
+}
+.drawer-links a{min-height:48px}
+.all-sectors-nav a{min-height:48px}
+.sector-card{min-height:410px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
