@@ -1143,3 +1143,75 @@ html{
   }
   .ravuno-profile-page .profile-hero h1{font-size:clamp(40px,10vw,60px);margin:18px 0 20px}
 }
+
+
+/* Homepage opening: use the RAVUNO headquarters photograph as the hero backdrop. */
+body:not(.ravuno-profile-page) .hero{
+  position:relative;
+  isolation:isolate;
+  min-height:clamp(680px,76vw,900px);
+  padding:clamp(112px,13vw,170px) var(--gutter) 92px;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  gap:0;
+  color:#fff;
+  background-color:#142d70;
+  background-image:
+    linear-gradient(90deg,rgba(8,23,52,.82) 0%,rgba(8,23,52,.66) 48%,rgba(8,23,52,.26) 100%),
+    linear-gradient(0deg,rgba(8,22,49,.34),transparent 44%),
+    url("/file_00000000db54921183a967b781807ccb.png");
+  background-size:cover;
+  background-position:center 52%;
+}
+body:not(.ravuno-profile-page) .hero:after{
+  content:none;
+}
+body:not(.ravuno-profile-page) .hero-copy{
+  width:min(100%,790px);
+  max-width:790px;
+  padding:0;
+}
+body:not(.ravuno-profile-page) .hero h1{
+  max-width:790px;
+  color:#fff;
+  text-shadow:0 2px 22px rgba(0,0,0,.24);
+}
+body:not(.ravuno-profile-page) .hero h1 em{color:#dceaff}
+body:not(.ravuno-profile-page) .hero-intro{
+  max-width:590px;
+  color:rgba(255,255,255,.94);
+  text-shadow:0 1px 12px rgba(0,0,0,.2);
+}
+body:not(.ravuno-profile-page) .hero-actions{gap:27px}
+body:not(.ravuno-profile-page) .hero-actions .button-light{
+  background:#fff;
+  color:#142d70;
+  box-shadow:0 5px 18px rgba(0,0,0,.12);
+}
+body:not(.ravuno-profile-page) .hero-actions .inline-link{
+  color:#fff;
+  text-shadow:0 1px 12px rgba(0,0,0,.28);
+}
+body:not(.ravuno-profile-page) .hero-art{display:none}
+body:not(.ravuno-profile-page) .hero-bottomline{
+  color:rgba(255,255,255,.88);
+  border-top-color:rgba(255,255,255,.35);
+}
+body:not(.ravuno-profile-page) .hero-bottomline span:last-child{color:#fff}
+@media(max-width:760px){
+  body:not(.ravuno-profile-page) .hero{
+    min-height:clamp(650px,90svh,820px);
+    padding:clamp(104px,17vw,138px) var(--gutter) 88px;
+    background-image:
+      linear-gradient(90deg,rgba(8,23,52,.78),rgba(8,23,52,.48)),
+      linear-gradient(0deg,rgba(8,22,49,.38),transparent 48%),
+      url("/file_00000000db54921183a967b781807ccb.png");
+    background-position:56% center;
+  }
+  body:not(.ravuno-profile-page) .hero h1{font-size:clamp(43px,10vw,66px)}
+  body:not(.ravuno-profile-page) .hero-intro{font-size:14px;line-height:1.75}
+  body:not(.ravuno-profile-page) .hero-bottomline{gap:12px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.ravuno-profile-page) .hero{scroll-behavior:auto}
+}
