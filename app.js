@@ -90,10 +90,8 @@ if (typeof document !== "undefined") {
   const gallery = document.querySelector(".gallery-section");
   const galleryTrack = document.querySelector("[data-gallery-track]");
   const gallerySlides = galleryTrack ? [...galleryTrack.querySelectorAll("[data-gallery-slide]")] : [];
-  const galleryNav = document.querySelector("[data-gallery-nav]");
   if (gallery && gallerySlides.length) {
     gallery.hidden = false;
-    if (galleryNav) galleryNav.hidden = false;
     const previous = gallery.querySelector("[data-gallery-prev]");
     const next = gallery.querySelector("[data-gallery-next]");
     const status = gallery.querySelector("[data-gallery-status]");
