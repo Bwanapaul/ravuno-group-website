@@ -106,20 +106,6 @@ if (typeof document !== "undefined") {
       const caption = gallerySlides[activeIndex].querySelector("img")?.alt || "";
       if (status) status.textContent = caption ? `${activeIndex + 1} / ${gallerySlides.length} — ${caption}` : `${activeIndex + 1} / ${gallerySlides.length}`;
     };
-    gallerySlides.forEach((slide, slideIndex) => {
-        const active = slideIndex === activeIndex;
-        slide.classList.toggle("is-active", active);
-        slide.setAttribute("aria-hidden", String(!active));
-      });
-      const caption = gallerySlides[activeIndex].querySelector("img")?.alt || "";
-      if (status) status.textContent = caption ? `${activeIndex + 1} / ${gallerySlides.length} — ${caption}` : `${activeIndex + 1} / ${gallerySlides.length}`;
-    };
-    const stopTimer = () => { if (timer) window.clearInterval(timer); timer = null; };
-    const startTimer = () => {
-      stopTimer();
-      if (gallerySlides.length < 2 || reducedMotion || paused || manuallyPaused || document.hidden) return;
-      timer = window.setInterval(() => showSlide(activeIndex + 1), 5500);
-    };
     gallerySlides.forEach((slide, index) => {
       slide.hidden = false;
       slide.classList.toggle("is-active", index === 0);
