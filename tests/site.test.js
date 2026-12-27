@@ -482,6 +482,7 @@ test("the hero slideshow is separate from catalogue images and all product order
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
   assert.match(hero, /data-hero-product-slideshow/);
   assert.match(css, /\.hero-product-slideshow/);
@@ -624,8 +625,8 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   assert.match(hero, /<em>Building industries\.<\/em> Creating opportunities\. Transforming Africa\./);
   assert.match(hero, /<em>Bâtir l’industrie\.<\/em> Créer des opportunités\. Transformer l’Afrique\./);
   assert.doesNotMatch(hero, /data-hero-product-slide|hero-product-slideshow|hero-art/);
-  assert.match(html, /rel="preload" as="image" href="file_00000000db54921183a967b781807ccb\.png" fetchpriority="high"/);
-  assert.doesNotMatch(r.result.content, /const heroProductSlides/);
+  assert.doesNotMatch(js, /heroProductSlides|data-hero-product-slide/);
+  assert.match(html, /rel="preload" as="image" href="\/file_00000000db54921183a967b781807ccb\.png" fetchpriority="high"/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-image:[\s\S]*?url\(["']\/file_00000000db54921183a967b781807ccb\.png["']\)/);
   assert.match(hero, /<span class="hero-brand">RAVUNO GROUP\.<\/span>/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 \.hero-brand\{[^}]*color:#d8b46a/);
