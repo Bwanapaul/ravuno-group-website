@@ -214,7 +214,7 @@ test("high-contrast design tokens protect small text and key controls", async ()
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /--gold-text:\s*#80611f/i);
   assert.match(css, /--blue-strong:\s*#23458f/i);
-  assert.match(css, /background:#128c7e/i);
+  assert.match(css, /background:#0b6b5f/i);
   assert.match(css, /scroll-padding-top:96px/i);
   assert.match(css, /env\(safe-area-inset-bottom\)/i);
 });
@@ -301,7 +301,7 @@ test("product enquiry message identifies one selected DOSH format without requir
 test("product actions use a high-contrast green WhatsApp style", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
+  assert.match(css, /\.product-order-button\{[^}]*background:#0b6b5f/s);
   assert.match(css, /\.product-order-button\{[^}]*color:#fff/s);
   assert.match(css, /\.header-actions\{[^}]*gap:12px/s);
   assert.match(css, /\.header-actions \.drawer-toggle\{order:2/);
@@ -370,7 +370,7 @@ test("product WhatsApp actions use the WhatsApp icon and green treatment", async
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
   assert.equal((products.match(/data-order-product=/g) || []).length, 9);
   assert.equal((products.match(/<use href="#icon-whatsapp"\/>/g) || []).length, 9);
-  assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
+  assert.match(css, /\.product-order-button\{[^}]*background:#0b6b5f/s);
   assert.match(css, /\.product-order-button\{[^}]*color:#fff/s);
 });
 
@@ -463,7 +463,7 @@ test("all product enquiry actions share one WhatsApp button implementation", asy
   assert.equal((products.match(/data-order-product=/g) || []).length, 9);
   assert.equal((products.match(/class="product-order-button"/g) || []).length, 9);
   assert.doesNotMatch(products, /<a class="product-order-button"/);
-  assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
+  assert.match(css, /\.product-order-button\{[^}]*background:#0b6b5f/s);
   assert.match(css, /\.product-order-button\{[^}]*width:100%/s);
 });
 
@@ -482,7 +482,7 @@ test("catalogue product order buttons retain their shared WhatsApp styling", asy
   assert.equal((products.match(/data-order-product=/g) || []).length, 9);
   assert.match(css, /\.product-order-button\{[^}]*width:100%/s);
   assert.match(css, /\.product-order-button\{[^}]*height:48px/);
-  assert.match(css, /\.product-order-button\{[^}]*background:#128c7e/s);
+  assert.match(css, /\.product-order-button\{[^}]*background:#0b6b5f/s);
 });
 
 test("homepage hero contains no animated product slideshow styling", async () => {
@@ -517,8 +517,8 @@ test("corporate profile presents the group as a parent company and labels future
   assert.match(about, /id="direction"/);
   assert.match(about, /société mère/i);
   assert.match(about, /class="about-lead"/);
-  assert.match(about, /DÉVELOPPEMENT INITIAL/);
-  assert.match(about, /ENVISAGÉ/);
+  assert.match(about, /Développement initial/);
+  assert.match(about, /Envisagé/i);
 });
 
 
