@@ -41,3 +41,20 @@ test("paragraph rhythm and user text-spacing overrides remain readable", async (
   assert.match(css, /\.all-sectors-page[\s\S]*?max-width:\s*var\(--reading-measure\)/);
   assert.match(css, /\.all-sectors-page[\s\S]*?grid-template-columns:\s*repeat\(12,/);
 });
+
+
+test("the shared layout tokens define responsive page containers and flexible grid primitives", async () => {
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /--page-max:\s*1200px/);
+  assert.match(css, /\.layout-container\s*\{[^}]*max-width:\s*var\(--page-max\)/);
+  assert.match(css, /\.layout-grid\s*\{[^}]*grid-template-columns:\s*repeat\(12,/);
+  assert.match(css, /\.layout-grid\s*\{[^}]*min-width:\s*0/);
+  assert.match(css, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.layout-grid\s*\{[^}]*grid-template-columns:\s*1fr/);
+});
+
+test("long text can reflow without clipping when users increase text spacing", async () => {
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.layout-container,\s*\.layout-grid,\s*\.layout-grid\s*>\s*\*\s*\{[^}]*min-width:\s*0/);
+  assert.match(css, /\.layout-container,\s*\.layout-grid,\s*\.layout-grid\s*>\s*\*\s*\{[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css, /\.all-sectors-page\s+\.all-sector-entry\s*\{[^}]*height:\s*auto/);
+});
