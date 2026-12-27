@@ -1092,3 +1092,52 @@ html{
   html{scroll-behavior:auto}
   .site-header{transition:none!important}
 }
+
+
+/* Discover RAVUNO: the corporate profile hero uses the supplied headquarters photograph. */
+.ravuno-profile-page .profile-hero{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:clamp(520px,64vw,760px);
+  padding:clamp(76px,10vw,142px) var(--gutter);
+  overflow:hidden;
+  color:#fff;
+  background-color:#142d70;
+  background-image:linear-gradient(90deg,rgba(9,24,55,.78) 0%,rgba(9,24,55,.56) 48%,rgba(9,24,55,.2) 100%),url("/images/ravuno-discover.webp");
+  background-size:cover;
+  background-position:center 52%;
+}
+.ravuno-profile-page .profile-hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(0deg,rgba(8,22,49,.28),transparent 42%);
+  pointer-events:none;
+}
+.ravuno-profile-page .profile-hero .overline,
+.ravuno-profile-page .profile-hero h1,
+.ravuno-profile-page .profile-hero>p:last-child{
+  position:relative;
+  z-index:1;
+  text-shadow:0 1px 16px rgba(0,0,0,.18);
+}
+.ravuno-profile-page .profile-hero .overline{color:#dcecff}
+.ravuno-profile-page .profile-hero h1{max-width:900px;margin:20px 0 24px}
+.ravuno-profile-page .profile-hero h1 em{color:#d7e8ff}
+.ravuno-profile-page .profile-hero>p:last-child{max-width:700px;color:rgba(255,255,255,.94)}
+@media(max-width:760px){
+  .ravuno-profile-page .profile-hero{
+    min-height:clamp(560px,88svh,720px);
+    padding:88px var(--gutter) 76px;
+    background-image:linear-gradient(90deg,rgba(9,24,55,.76),rgba(9,24,55,.44)),url("/images/ravuno-discover.webp");
+    background-position:54% center;
+  }
+  .ravuno-profile-page .profile-hero h1{font-size:clamp(40px,10vw,58px);margin:18px 0 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ravuno-profile-page .profile-hero{scroll-behavior:auto}
+}
