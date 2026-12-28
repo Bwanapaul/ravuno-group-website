@@ -4804,3 +4804,31 @@ button[data-order-product],.hero-actions .whatsapp-button{
   .all-sectors-heading>p:not(.overline),
   .distribution-copy>p:not(.overline){font-size:16px!important}
 }
+
+
+/* Preserve contrast on the two formerly blue sector variants after flattening their surfaces. */
+.all-sectors-page [data-sector-tone="2"] .sector-copy,
+.all-sectors-page [data-sector-tone="5"] .sector-copy,
+.all-sectors-page [data-sector-tone="2"] .sector-detail-content,
+.all-sectors-page [data-sector-tone="5"] .sector-detail-content,
+.all-sectors-page [data-sector-tone="2"] .sector-detail-content p,
+.all-sectors-page [data-sector-tone="5"] .sector-detail-content p,
+.all-sectors-page [data-sector-tone="2"] .sector-detail-content ul,
+.all-sectors-page [data-sector-tone="5"] .sector-detail-content ul{
+  color:var(--body-text)!important;
+}
+.all-sectors-page [data-sector-tone="2"] .sector-copy h2,
+.all-sectors-page [data-sector-tone="5"] .sector-copy h2,
+.all-sectors-page [data-sector-tone="2"] .sector-detail-content h2,
+.all-sectors-page [data-sector-tone="5"] .sector-detail-content h2,
+.all-sectors-page [data-sector-tone="2"] .sector-detail-content h3,
+.all-sectors-page [data-sector-tone="5"] .sector-detail-content h3{
+  color:var(--navy)!important;
+}
+.all-sectors-page [data-sector-tone="2"] .sector-detail-status,
+.all-sectors-page [data-sector-tone="5"] .sector-detail-status,
+.all-sectors-page [data-sector-tone="2"] .sector-detail-note,
+.all-sectors-page [data-sector-tone="5"] .sector-detail-note{
+  background:var(--surface)!important;
+  color:var(--body-text)!important;
+}
