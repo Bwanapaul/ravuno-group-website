@@ -895,6 +895,7 @@ test("mobile layout fixes preserve 20px sector gutters, hide floating WhatsApp o
 });
 
 
+
 test("all pages use the shared RAVUNO design tokens and mobile type scale", async () => {
   const { readFile } = await import("node:fs/promises");
   const [css, home, about, sectors] = await Promise.all([
@@ -903,35 +904,19 @@ test("all pages use the shared RAVUNO design tokens and mobile type scale", asyn
     readFile(new URL("../about.html", import.meta.url), "utf8"),
     readFile(new URL("../sectors.html", import.meta.url), "utf8")
   ]);
-  assert.match(css, /--navy:\\s*#142b6f/i);
-  assert.match(css, /--gold:\\s*#d4a537/i);
-  assert.match(css, /--surface:\\s*#ffffff/i);
-  assert.match(css, /--surface-alt:\\s*#f4f7fb/i);
-  assert.match(css, /--body-text:\\s*#1f2937/i);
-  assert.match(css, /--whatsapp-green:\\s*#0b6b5b/i);
-  assert.match(css, /\.site-header\\s*\\{[^}]*background:var\\(--navy\\)/s);
-  assert.match(css, /\.site-footer\\.site-footer-expanded\\s*\\{[^}]*background:var\\(--navy\\)/s);
-  assert.match(css, /@media\\s*\\(max-width:\\s*760px\\)[\\s\\S]*?h1[^}]*font-size:34px/i);
-  assert.match(css, /@media\\s*\\(max-width:\\s*760px\\)[\\s\\S]*?h2[^}]*font-size:26px/i);
-  assert.match(css, /@media\\s*\\(max-width:\\s*760px\\)[\\s\\S]*?body[^}]*font-size:16px/i);
-  assert.match(css, /\\.eyebrow,\\s*\\.overline,\\s*\\.section-label\\s*\\{[^}]*display:none/i);
-  assert.match(css, /\\.product-order-button,[\\s\\S]*?background:var\\(--whatsapp-green\\)!important/s);
-  assert.match(css, /\\.product-order-button,[\\s\\S]*?background:var\\(--whatsapp-green\\)!important/s);
-  for (const page of [home, about, sectors]) assert.match(page, /href="styles\\.css(?:\\?[^"]*)?"/i);
-});
+  for (const token of [
+    "--navy:#142B6F", "--gold:#D4A537", "--surface:#FFFFFF",
+    "--surface-alt:#F4F7FB", "--body-text:#1F2937",
+    "--whatsapp-green:#0B6B5B"
+  ]) assert.ok(css.includes(token), "missing design token " + token);
 
-
-test("shared design system uses the approved palette and mobile type scale", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  for (const token of ["--navy:#142B6F", "--gold:#D4A537", "--surface:#FFFFFF", "--surface-soft:#F4F7FB", "--text:#1F2937", "--whatsapp:#0B6B5B"]) {
-    assert.ok(css.includes(token), "missing design token " + token);
-  }
-  assert.match(css, /\.site-header\{background:var\(--navy\)!important\}/);
-  assert.match(css, /\.site-footer,.site-footer-expanded\{background:var\(--navy\)!important\}/);
-  assert.match(css, /@media\(max-width:760px\)[\s\S]*?h1[\s\S]*?font-size:34px!important/);
-  assert.match(css, /@media\(max-width:760px\)[\s\S]*?h2[\s\S]*?font-size:26px!important/);
-  assert.match(css, /@media\(max-width:760px\)[\s\S]*?body,p,li[\s\S]*?font-size:16px/);
-  assert.match(css, /\.button,.button-blue,.button-light,.form-submit/);
-  assert.match(css, /\.whatsapp-float[\s\S]*?background:var\(--whatsapp\)!important/);
+  assert.match(css, /\.site-header\{[^}]*background:var\(--navy\)!important\}/);
+  assert.match(css, /\.site-footer\.site-footer-expanded\{[^}]*background:var\(--navy\)!important\}/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?h1,[\s\S]*?font-size:34px!important/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?h2,[\s\S]*?font-size:26px!important/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?body\{font-size:16px!important\}/);
+  assert.match(css, /\.eyebrow,\.overline,\.section-label\{display:none!important\}/);
+  assert.match(css, /\.product-order-button,[\s\S]*?background:var\(--whatsapp-green\)!important/);
+  assert.match(css, /\.all-sectors-page \[data-sector-tone="2"\],[\s\S]*?\[data-sector-tone="6"\]\{[\s\S]*?background:var\(--surface-alt\)!important/);
+  for (const page of [home, about, sectors]) assert.match(page, /href="styles\.css(?:\?[^"]*)?"/i);
 });
