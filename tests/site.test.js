@@ -955,3 +955,43 @@ test("homepage follows the requested conversion-first section order and removes 
   assert.match(translations, /"t182": "Become a distributor"/);
   assert.match(translations, /"t184": "Read more about us"/);
 });
+
+
+test("About and Sectors use one sector taxonomy, a single status note, and concise sector profiles", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [about, sectors, home, translations] = await Promise.all([
+    readFile(new URL("../about.html", import.meta.url), "utf8"),
+    readFile(new URL("../sectors.html", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../translations.js", import.meta.url), "utf8")
+  ]);
+  const names = ["Manufacturing", "Agriculture", "Food processing", "Engineering", "Trade & supplies", "Water services"];
+  for (const page of [about, sectors]) {
+    assert.equal((page.match(/data-i18n="t185"/g) || []).length, 1, "one future-plans clarification at the top");
+    assert.match(page, /data-i18n="t185"/);
+  }
+  for (const page of [home, about, sectors]) {
+    const footer = page.slice(page.lastIndexOf("<footer"), page.lastIndexOf("</footer>"));
+    for (const name of names) assert.ok(footer.includes(name), "footer must use sector name: " + name);
+  }
+  const entries = [...sectors.matchAll(/<section class="all-sector-entry"[^>]*>([\\s\\S]*?)(?=<section class="all-sector-entry"|<\\/main>)/g)].map(match => match[1]);
+  assert.equal(entries.length, 6);
+  for (const entry of entries) {
+    assert.equal((entry.match(/<img\\b/g) || []).length, 1, "one image per sector");
+    assert.equal((entry.match(/<li>/g) || []).length, 3, "three bullets per sector");
+    assert.doesNotMatch(entry, /Development status|Statut de développement|Develop with method|Développer avec méthode|OUR APPROACH|NOTRE APPROCHE/i);
+    assert.doesNotMatch(entry, /sector-detail-note|sector-detail-status/);
+    const description = entry.match(/class="sector-detail-intro"[^>]*>([\\s\\S]*?)<\\/p>/)?.[1] || "";
+    assert.equal((description.match(/[.!?](?:\\s|$)/g) || []).length, 2, "two sentences per sector");
+  }
+  assert.match(about, /<h1[^>]*data-i18n="t186"/);
+  assert.match(about, /<p[^>]*class="about-lead"[^>]*data-i18n="t187"/);
+  assert.match(about, /<span class="brand-name">RAVUNO <b>GROUP<\\/b><\\/span>/);
+  assert.doesNotMatch(about, /<h1 class="brand-name">About Us<\\/h1>/);
+  for (const lang of ["fr", "en"]) {
+    const start = translations.indexOf('"' + lang + '": {');
+    const end = lang === "fr" ? translations.indexOf('"en": {', start) : translations.lastIndexOf("\\n  }\\n};");
+    const block = translations.slice(start, end);
+    for (const key of ["t185", "t186", "t187"]) assert.match(block, new RegExp('"' + key + '"'));
+  }
+});
