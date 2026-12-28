@@ -147,11 +147,9 @@ if (typeof document !== "undefined") {
   if (revealTargets.length && !reduceMotion && "IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
     revealTargets.forEach(target => revealObserver.observe(target));
     document.body.classList.add("motion-ready");
   }
