@@ -13,10 +13,10 @@ export const WHATSAPP_NUMBER = "25764220115";
 export function buildWhatsAppUrl(message, number = WHATSAPP_NUMBER) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
-export function buildProductEnquiryMessage(name, language = "fr") {
-  const heading = language === "en" ? "Hello RAVUNO GROUP, I would like to enquire about:" : "Bonjour RAVUNO GROUP, je souhaite avoir des informations sur :";
-  const ending = language === "en" ? "Please share availability and details. Thank you." : "Merci de me communiquer la disponibilité et les détails. Merci.";
-  return [heading, `- ${name}`, ending].join("\n");
+export function buildProductEnquiryMessage(name, size, language = "fr") {
+  const heading = language === "en" ? "Hello RAVUNO GROUP, I would like to order:" : "Bonjour RAVUNO GROUP, je souhaite commander :";
+  const ending = language === "en" ? "Please confirm availability. Thank you." : "Merci de confirmer la disponibilité.";
+  return [heading, `- ${name} — ${size}`, ending].join("\n");
 }
 export function buildOrderMessage(items, language = "fr") {
   const chosen = items.filter(item => Number.isInteger(item.quantity) && item.quantity > 0);
@@ -96,10 +96,38 @@ if (typeof document !== "undefined") {
     language = language === "fr" ? "en" : "fr";
     translate();
   }));
-  document.querySelectorAll("[data-order-product]").forEach(button => button.addEventListener("click", () => {
-    const name = language === "en" ? (button.dataset.productEn || button.dataset.orderProduct) : (button.dataset.productFr || button.dataset.orderProduct);
-    window.open(buildWhatsAppUrl(buildProductEnquiryMessage(name, language)), "_blank", "noopener,noreferrer");
+  document.querySelectorAll("[data-product-card]").forEach(card => {
+    const sizeButtons = [...card.querySelectorAll("[data-product-size]")];
+    sizeButtons.forEach(button => button.addEventListener("click", () => {
+      sizeButtons.forEach(option => {
+        const selected = option === button;
+        option.classList.toggle("is-selected", selected);
+        option.setAttribute("aria-pressed", String(selected));
+      });
+    }));
+    card.querySelector("[data-order-product]")?.addEventListener("click", buttonEvent => {
+      const button = buttonEvent.currentTarget;
+      const selectedSize = sizeButtons.find(option => option.getAttribute("aria-pressed") === "true") || sizeButtons[0];
+      if (!selectedSize) return;
+      const suffix = language === "en" ? "En" : "Fr";
+      const name = language === "en" ? card.dataset.productNameEn : card.dataset.productNameFr;
+      const size = selectedSize.dataset["size" + suffix];
+      window.open(buildWhatsAppUrl(buildProductEnquiryMessage(name, size, language)), "_blank", "noopener,noreferrer");
+    });
+  });
+  const promoDialog = document.querySelector("[data-promo-dialog]");
+  const promoDialogImage = promoDialog?.querySelector("[data-promo-image]");
+  document.querySelectorAll("[data-promo-open]").forEach(button => button.addEventListener("click", () => {
+    if (!promoDialog || !promoDialogImage) return;
+    const suffix = language === "en" ? "En" : "Fr";
+    promoDialogImage.src = button.dataset.promoSrc;
+    promoDialogImage.alt = button.dataset["promoAlt" + suffix] || "";
+    if (!promoDialog.open) promoDialog.showModal();
   }));
+  promoDialog?.querySelector("[data-promo-close]")?.addEventListener("click", () => promoDialog.close());
+  promoDialog?.addEventListener("click", event => {
+    if (event.target === promoDialog) promoDialog.close();
+  });
   document.querySelector("#distributor-form")?.addEventListener("submit", event => {
     event.preventDefault();
     const form = event.currentTarget;
