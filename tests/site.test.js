@@ -673,3 +673,15 @@ test("contact hero uses one high-contrast navy for its heading, links and icons"
   assert.match(css, /\.contact-hero h2::first-letter\{color:inherit\}/);
   assert.doesNotMatch(css, /\.contact-method svg\{[^}]*color:#247fb4/s);
 });
+
+
+test("homepage cards and sector-page photography have no visible illustrative labels or photo credits", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  const sectors = await readFile(new URL("../sectors.html", import.meta.url), "utf8");
+  for (const page of [homepage, astro]) {
+    assert.doesNotMatch(page, /sector-card-image-label|IMAGE ILLUSTRATIVE|ILLUSTRATIVE IMAGE/);
+  }
+  assert.doesNotMatch(sectors, /sector-visual-credit|Photographie illustrative|Illustrative photograph/);
+});
