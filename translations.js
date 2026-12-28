@@ -167,7 +167,19 @@ const translations = {
     "s165": "225 g",
     "s166": "250 g",
     "p167": "Affiche promotionnelle DOSH",
-    "p168": "Affiche de présentation DOSH"
+    "p168": "Affiche de présentation DOSH",
+    "t169": "<span class=&quot;hero-brand&quot;>RAVUNO GROUP.</span> <em>Bâtir l’industrie.</em> Créer des opportunités. Transformer l’Afrique.",
+    "t170": "Des secteurs. <em>Une même ambition.</em>",
+    "t171": "La vie de <em>RAVUNO.</em>",
+    "t172": "Nos produits.<br><em>Au quotidien.</em>",
+    "t173": "Faisons avancer DOSH, <em>ensemble.</em>",
+    "t174": "<li>Développement et amélioration de produits de consommation.</li><li>Qualité des matières premières, formulation et conditionnement.</li><li>Construction de marques fiables et accessibles.</li>",
+    "t175": "<li>Étude des cultures et des chaînes de valeur prioritaires.</li><li>Partenariats responsables avec les producteurs.</li><li>Valorisation des récoltes et réduction des pertes.</li>",
+    "t176": "<li>Transformation et conservation des produits agricoles.</li><li>Conditionnement, emballage et présentation des produits.</li><li>Qualité, hygiène et sécurité alimentaire.</li>",
+    "t177": "<li>Équipements et solutions pour les activités productives.</li><li>Services techniques et maintenance.</li><li>Étude de projets industriels réalisables.</li>",
+    "t178": "<li>Matériaux de construction et quincaillerie.</li><li>Fournitures industrielles et professionnelles.</li><li>Approvisionnement fiable et distribution.</li>",
+    "t179": "<li>Solutions de traitement et de stockage de l’eau.</li><li>Distribution et services techniques associés.</li><li>Qualité, conformité et gestion responsable des ressources.</li>",
+    "t180": "Parlons de <em>DOSH.</em>"
   },
   "en": {
     "t001": "Skip to main content",
@@ -189,7 +201,7 @@ const translations = {
     "t017": "Agricultural production",
     "t018": "Grower partnerships",
     "t019": "Value chains",
-    "t020": "Food Processing",
+    "t020": "Food processing",
     "t021": "Exploring food processing and preservation, from packaging to value addition, with attention to hygiene and safety.",
     "t022": "Processing and preservation",
     "t023": "Packaging",
@@ -337,7 +349,19 @@ const translations = {
     "s165": "225 g",
     "s166": "250 g",
     "p167": "DOSH promotional poster",
-    "p168": "DOSH product poster"
+    "p168": "DOSH product poster",
+    "t169": "<span class=&quot;hero-brand&quot;>RAVUNO GROUP.</span> <em>Building industries.</em> Creating opportunities. Transforming Africa.",
+    "t170": "Different sectors. <em>One shared ambition.</em>",
+    "t171": "Life at <em>RAVUNO.</em>",
+    "t172": "Our products.<br><em>For everyday use.</em>",
+    "t173": "Let's move DOSH forward, <em>together.</em>",
+    "t174": "<li>Development and improvement of consumer products.</li><li>Quality of raw materials, formulation and packaging.</li><li>Building reliable and accessible brands.</li>",
+    "t175": "<li>Assessment of priority crops and value chains.</li><li>Responsible partnerships with producers.</li><li>Crop value addition and loss reduction.</li>",
+    "t176": "<li>Processing and preservation of agricultural products.</li><li>Product packaging and presentation.</li><li>Quality, hygiene and food safety.</li>",
+    "t177": "<li>Equipment and solutions for productive activities.</li><li>Technical services and maintenance.</li><li>Assessment of feasible industrial projects.</li>",
+    "t178": "<li>Building materials and hardware.</li><li>Industrial and professional supplies.</li><li>Reliable sourcing and distribution.</li>",
+    "t179": "<li>Water treatment and storage solutions.</li><li>Distribution and related technical services.</li><li>Quality, compliance and responsible resource management.</li>",
+    "t180": "Let's talk <em>DOSH.</em>"
   }
 };
 export default translations;
