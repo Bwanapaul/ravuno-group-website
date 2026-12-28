@@ -194,7 +194,14 @@ const translations = {
     "switchToEnglish": "Passer en anglais",
     "switchToFrench": "Passer en français",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "aboutButton": "About Us",
+    "homeTitle": "RAVUNO GROUP — Bâtir l’industrie. Créer des opportunités. Transformer l’Afrique.",
+    "homeDescription": "RAVUNO GROUP est un groupe privé burundais en développement, avec une ambition industrielle et commerciale à l’échelle africaine.",
+    "aboutTitle": "À propos de nous — RAVUNO GROUP",
+    "aboutDescription": "Découvrez RAVUNO GROUP, un groupe privé d’origine burundaise.",
+    "sectorsTitle": "Nos secteurs d’activité — RAVUNO GROUP",
+    "sectorsDescription": "Découvrez les six secteurs d’activité et les orientations de développement de RAVUNO GROUP."
   },
   "en": {
     "t001": "Skip to main content",
@@ -391,7 +398,14 @@ const translations = {
     "switchToEnglish": "Switch to English",
     "switchToFrench": "Switch to French",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "aboutButton": "About Us",
+    "homeTitle": "RAVUNO GROUP — Building Industries. Creating Opportunities. Transforming Africa.",
+    "homeDescription": "RAVUNO GROUP is a developing privately owned Burundian group with industrial and commercial ambitions across Africa.",
+    "aboutTitle": "About Us — RAVUNO GROUP",
+    "aboutDescription": "Discover RAVUNO GROUP, a privately owned business group originating in Burundi.",
+    "sectorsTitle": "Business sectors — RAVUNO GROUP",
+    "sectorsDescription": "Explore RAVUNO GROUP’s six business sectors and development directions."
   }
 };
 export default translations;
