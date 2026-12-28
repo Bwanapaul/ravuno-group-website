@@ -1,3 +1,4 @@
+import translations from "./translations.js";
 export const READ_MORE_THRESHOLD = 320;
 export function getInitialScrollPolicy({ hash = "", navigationType = "navigate" } = {}) {
   const isHistoryTraversal = navigationType === "back_forward";
@@ -36,7 +37,7 @@ if (typeof document !== "undefined") {
   const initialScroll = getInitialScrollPolicy({ hash: window.location.hash, navigationType });
   if ("scrollRestoration" in history) history.scrollRestoration = initialScroll.scrollRestoration;
   if (initialScroll.scrollToTop) window.scrollTo(0, 0);
-  let language = "fr";
+  let language = localStorage.getItem("ravuno-language") === "en" ? "en" : "fr";
   const syncReadMore = () => {
     const preview = document.querySelector("[data-about-preview]");
     const link = document.querySelector("[data-read-more]");
@@ -47,17 +48,25 @@ if (typeof document !== "undefined") {
   };
   const translate = () => {
     document.documentElement.lang = language;
-    document.querySelectorAll("[data-fr][data-en]").forEach(node => {
-      node.innerHTML = node.dataset[language];
+    const dictionary = translations[language];
+    document.querySelectorAll("[data-i18n]").forEach(node => {
+      const value = dictionary[node.dataset.i18n];
+      if (value !== undefined) node.innerHTML = value;
     });
-    document.querySelectorAll("img[data-alt-fr][data-alt-en]").forEach(image => {
-      image.alt = image.dataset[language];
+    document.querySelectorAll("[data-i18n-alt]").forEach(node => {
+      const value = dictionary[node.dataset.i18nAlt];
+      if (value !== undefined) node.alt = value;
+    });
+    document.querySelectorAll("[data-size-key]").forEach(node => {
+      const value = dictionary[node.dataset.sizeKey];
+      if (value !== undefined) node.textContent = value;
     });
     syncReadMore();
     document.querySelectorAll(".language-switch").forEach(button => {
       const label = button.querySelector("span");
       if (label) label.textContent = language === "fr" ? "EN" : "FR";
       button.setAttribute("aria-label", language === "fr" ? "Passer en anglais" : "Switch to French");
+      button.setAttribute("translate", "no");
     });
   };
   const drawer = document.querySelector(".navigation-drawer");
@@ -94,6 +103,7 @@ if (typeof document !== "undefined") {
   });
   document.querySelectorAll(".language-switch").forEach(button => button.addEventListener("click", () => {
     language = language === "fr" ? "en" : "fr";
+    localStorage.setItem("ravuno-language", language);
     translate();
   }));
   document.querySelectorAll("[data-product-card]").forEach(card => {
@@ -110,8 +120,8 @@ if (typeof document !== "undefined") {
       const selectedSize = sizeButtons.find(option => option.getAttribute("aria-pressed") === "true") || sizeButtons[0];
       if (!selectedSize) return;
       const suffix = language === "en" ? "En" : "Fr";
-      const name = language === "en" ? card.dataset.productNameEn : card.dataset.productNameFr;
-      const size = selectedSize.dataset["size" + suffix];
+      const name = card.dataset.productName;
+      const size = translations[language][selectedSize.dataset.sizeKey];
       window.open(buildWhatsAppUrl(buildProductEnquiryMessage(name, size, language)), "_blank", "noopener,noreferrer");
     });
   });
@@ -119,9 +129,8 @@ if (typeof document !== "undefined") {
   const promoDialogImage = promoDialog?.querySelector("[data-promo-image]");
   document.querySelectorAll("[data-promo-open]").forEach(button => button.addEventListener("click", () => {
     if (!promoDialog || !promoDialogImage) return;
-    const suffix = language === "en" ? "En" : "Fr";
     promoDialogImage.src = button.dataset.promoSrc;
-    promoDialogImage.alt = button.dataset["promoAlt" + suffix] || "";
+    promoDialogImage.alt = translations[language][button.dataset.promoAltKey] || "";
     if (!promoDialog.open) promoDialog.showModal();
   }));
   promoDialog?.querySelector("[data-promo-close]")?.addEventListener("click", () => promoDialog.close());
