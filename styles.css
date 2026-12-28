@@ -3889,29 +3889,13 @@ body.all-sectors-page{
   align-items:start;
 }
 .site-footer-expanded .footer-identity{grid-column:1/-1}
-.site-footer-expanded .footer-about-column,
 .site-footer-expanded .footer-explore-column,
 .site-footer-expanded .footer-contact-column,
 .site-footer-expanded .footer-location-column{
   grid-column:auto;
   min-width:0;
 }
-.site-footer-expanded .footer-about-column>p{
-  max-width:540px;
-  margin:0;
-  color:#e0eaf8;
-  font-size:13px;
-  line-height:1.75;
-}
-.site-footer-expanded .footer-about-column>a{
-  margin-top:3px;
-  color:#fff;
-  font-weight:700;
-  text-decoration:underline;
-  text-decoration-color:#a9d8f1;
-  text-underline-offset:4px;
-}
-.site-footer-expanded .footer-explore-column .footer-subheading{
+.site-footer-expanded .footer-business-column .footer-subheading{
   margin-top:10px;
   color:#d9c18a;
   font-size:10px;
@@ -3927,12 +3911,52 @@ body.all-sectors-page{
     row-gap:26px;
   }
   .site-footer-expanded .footer-identity{grid-column:1/-1}
-  .site-footer-expanded .footer-about-column,
-  .site-footer-expanded .footer-explore-column,
+    .site-footer-expanded .footer-explore-column,
   .site-footer-expanded .footer-contact-column,
   .site-footer-expanded .footer-location-column{grid-column:auto}
-  .site-footer-expanded .footer-about-column>p{font-size:12px}
-  .site-footer-expanded .footer-explore-column .footer-subheading{margin-top:7px}
+    .site-footer-expanded .footer-business-column .footer-subheading{margin-top:7px}
+}
+@media(max-width:360px){
+  .site-footer-expanded .footer-main{column-gap:14px}
+  .site-footer-expanded .footer-column a,
+  .site-footer-expanded .footer-column span{overflow-wrap:anywhere}
+}
+
+
+/* Footer content after removing the About Us promotional block:
+   Explore and Business Areas form the first row; Contact and Find Us the second. */
+.site-footer-expanded .footer-main{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-flow:row;
+  column-gap:clamp(28px,6vw,88px);
+  row-gap:clamp(28px,3.2vw,40px);
+  align-items:start;
+}
+.site-footer-expanded .footer-identity{grid-column:1/-1}
+.site-footer-expanded .footer-explore-column{grid-column:1;grid-row:2}
+.site-footer-expanded .footer-business-column{grid-column:2;grid-row:2}
+.site-footer-expanded .footer-contact-column{grid-column:1;grid-row:3;scroll-margin-top:24px}
+.site-footer-expanded .footer-location-column{grid-column:2;grid-row:3}
+.site-footer-expanded .footer-business-column .footer-subheading{
+  display:block;
+  margin:0 0 12px;
+  color:#d9c18a;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+.site-footer-expanded .footer-location{max-width:260px}
+@media(max-width:700px){
+  .site-footer-expanded .footer-main{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:clamp(18px,5vw,30px);
+    row-gap:26px;
+  }
+  .site-footer-expanded .footer-identity{grid-column:1/-1;grid-row:1}
+  .site-footer-expanded .footer-explore-column{grid-column:1;grid-row:2}
+  .site-footer-expanded .footer-business-column{grid-column:2;grid-row:2}
+  .site-footer-expanded .footer-contact-column{grid-column:1;grid-row:3}
+  .site-footer-expanded .footer-location-column{grid-column:2;grid-row:3}
 }
 @media(max-width:360px){
   .site-footer-expanded .footer-main{column-gap:14px}
