@@ -3524,3 +3524,212 @@ body.all-sectors-page{
   .all-sectors-page .sector-detail-content{padding:22px 20px!important;gap:14px!important}
   .all-sectors-page .sector-detail-note{padding:12px 20px!important}
 }
+
+
+/* Image-led About Us page: full-bleed photography, clear editorial copy, no image labels. */
+.about-page .about-reading-page{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0 0 clamp(44px,6vw,76px);
+}
+.about-page .about-intro.about-intro-visual{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  width:100%;
+  min-height:clamp(420px,58vw,690px);
+  margin:0 0 clamp(34px,5vw,64px);
+  padding:clamp(34px,8vw,112px);
+  overflow:hidden;
+  background:#142d70;
+}
+.about-page .about-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.about-page .about-intro>.about-photo{
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  object-position:center 46%;
+}
+.about-page .about-intro-visual::after{
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  content:"";
+  background:linear-gradient(90deg,rgba(12,37,91,.88) 0%,rgba(17,53,117,.72) 48%,rgba(20,45,112,.12) 100%);
+}
+.about-page .about-intro-content{
+  width:min(100%,900px);
+  margin:0;
+}
+.about-page .about-lead{
+  max-width:850px;
+  margin:0;
+  color:#fff;
+  font-size:clamp(25px,3.4vw,48px);
+  font-weight:600;
+  line-height:1.22;
+  letter-spacing:-.035em;
+  text-wrap:pretty;
+}
+.about-page .about-section{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:stretch;
+  gap:clamp(28px,5vw,76px);
+  width:100%;
+  margin:0;
+  padding:clamp(34px,5vw,70px) clamp(24px,6vw,88px);
+  border:0;
+}
+.about-page .about-image-section>.about-photo{
+  min-height:360px;
+  max-height:540px;
+  border-radius:0 100px 0 0;
+  object-position:center;
+}
+.about-page .about-section-body{
+  align-self:center;
+  min-width:0;
+  max-width:760px;
+}
+.about-page .about-section>h2,
+.about-page .about-section-body>h2{
+  max-width:760px;
+  margin:0 0 22px;
+  color:#142d70;
+  font-size:clamp(30px,3.4vw,46px);
+  font-weight:700;
+  line-height:1.12;
+  letter-spacing:-.04em;
+}
+.about-page .about-history{background:#f3f7fb}
+.about-page .about-history>.about-photo{object-position:center 54%}
+.about-page .about-direction-section{background:#fff}
+.about-page .about-direction-section>.about-photo{border-radius:100px 0 0 0}
+.about-page .about-direction-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(20px,3vw,42px);
+  max-width:none;
+}
+.about-page .about-direction-grid article{
+  padding-top:18px;
+  border-top:2px solid #d9e4f1;
+}
+.about-page .about-direction-grid h3,
+.about-page .about-values-grid h3{
+  color:#142d70;
+  font-size:19px;
+}
+.about-page .about-values-section{
+  background:#eaf1f8;
+}
+.about-page .about-values-section>.about-photo{
+  border-radius:0 0 0 100px;
+}
+.about-page .about-values-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  max-width:none;
+  gap:20px 30px;
+}
+.about-page .about-values-grid article{
+  padding:14px 0 0;
+  border-top:1px solid #c5d5e8;
+}
+.about-page .about-portfolio{
+  display:block;
+  background:#fff;
+}
+.about-page .about-portfolio>.about-section-body{max-width:900px}
+.about-page .about-portfolio>.about-copy{max-width:900px}
+.about-page .about-sector-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(22px,4vw,56px);
+  max-width:none;
+  margin-top:30px;
+  border-top:1px solid #e1e7ef;
+}
+.about-page .about-sector-list article{
+  display:grid;
+  grid-template-columns:clamp(112px,15vw,190px) minmax(0,1fr);
+  align-items:center;
+  justify-content:initial;
+  gap:18px;
+  min-width:0;
+  padding:18px 0;
+  border-bottom:1px solid #e1e7ef;
+}
+.about-page .about-sector-photo{
+  width:100%;
+  height:118px;
+  min-height:0;
+  border-radius:0 28px 0 0;
+  object-fit:cover;
+}
+.about-page .about-sector-list article>div{min-width:0}
+.about-page .about-sector-list h3{font-size:16px;line-height:1.3}
+.about-page .about-sector-list p{font-size:14px;line-height:1.5}
+.about-page .about-growth{
+  background:#f3f7fb;
+}
+.about-page .about-growth>.about-photo{border-radius:100px 0 0 0}
+.about-page .about-growth .about-section-body{padding:8px 0}
+.about-page .about-growth .about-copy{max-width:760px}
+.about-page .about-footer{
+  max-width:none;
+  padding:24px clamp(24px,6vw,88px);
+}
+@media(max-width:760px){
+  .about-page .about-intro.about-intro-visual{
+    min-height:490px;
+    margin-bottom:24px;
+    padding:34px 24px;
+  }
+  .about-page .about-intro>.about-photo{object-position:58% center}
+  .about-page .about-intro-visual::after{
+    background:linear-gradient(90deg,rgba(12,37,91,.82),rgba(17,53,117,.48));
+  }
+  .about-page .about-lead{
+    font-size:clamp(25px,7vw,34px);
+    line-height:1.25;
+  }
+  .about-page .about-section{
+    grid-template-columns:minmax(0,1fr);
+    gap:22px;
+    padding:30px 24px 36px;
+  }
+  .about-page .about-image-section>.about-photo{
+    height:clamp(220px,62vw,330px);
+    min-height:0;
+    max-height:none;
+    border-radius:0 54px 0 0;
+  }
+  .about-page .about-section-body{max-width:none}
+  .about-page .about-section>h2,
+  .about-page .about-section-body>h2{
+    margin-bottom:16px;
+    font-size:clamp(27px,7vw,34px);
+  }
+  .about-page .about-direction-section>.about-photo{border-radius:54px 0 0 0}
+  .about-page .about-direction-grid{grid-template-columns:1fr;gap:18px}
+  .about-page .about-values-section>.about-photo{border-radius:0 0 0 54px}
+  .about-page .about-values-grid{grid-template-columns:1fr;gap:14px}
+  .about-page .about-sector-list{grid-template-columns:1fr;gap:0;margin-top:22px}
+  .about-page .about-sector-list article{
+    grid-template-columns:112px minmax(0,1fr);
+    gap:14px;
+    padding:14px 0;
+  }
+  .about-page .about-sector-photo{height:92px;border-radius:0 22px 0 0}
+  .about-page .about-sector-list h3{font-size:15px}
+  .about-page .about-sector-list p{font-size:13px}
+  .about-page .about-growth>.about-photo{border-radius:54px 0 0 0}
+  .about-page .about-footer{padding:18px 24px}
+}
