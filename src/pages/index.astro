@@ -105,9 +105,16 @@
             <button type="button" class="product-size-button" data-product-size data-size-key="s162" data-i18n="t047" aria-pressed="false">1 kg — Bleu ciel</button>
             <button type="button" class="product-size-button" data-product-size data-size-key="s163" data-i18n="t048" aria-pressed="false">1 kg — Blanc</button>
           </div>
-          <button type="button" class="product-order-button" data-order-product="DOSH" data-product-name="DOSH"><span data-i18n="t049">Commander sur WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a>
+          <a class="product-order-button" data-order-product="DOSH" data-product-name="DOSH" href="https://wa.me/25764220115?text=Bonjour%20RAVUNO%20GROUP%2C%20je%20souhaite%20commander%20%3A%0A-%20DOSH%20%E2%80%94%20600%20g%0AMerci%20de%20confirmer%20la%20disponibilit%C3%A9." target="_blank" rel="noopener noreferrer"><span data-i18n="t049">Commander sur WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a>
         </div>
       </article>
+    <div class="promo-gallery">
+      <div class="promo-gallery-heading"><h3 data-i18n="t054">Affiches DOSH</h3><p data-i18n="t055">Touchez une affiche pour l’agrandir.</p></div>
+      <div class="promo-gallery-grid">
+        <button type="button" class="promo-gallery-item" data-promo-open data-promo-src="/IMG-20261223-WA0061.jpg" data-promo-alt-key="p167"><img width="1254" height="1254" src="/IMG-20261223-WA0061.jpg" alt="Affiche promotionnelle DOSH" data-i18n-alt="a164" loading="lazy" decoding="async" /><span data-i18n="t056">Voir l’affiche</span></button>
+        <button type="button" class="promo-gallery-item" data-promo-open data-promo-src="/IMG-20261223-WA0062.jpg" data-promo-alt-key="p168"><img width="1086" height="1448" src="/IMG-20261223-WA0062.jpg" alt="Affiche de présentation du savon DOSH" data-i18n-alt="a165" loading="lazy" decoding="async" /><span data-i18n="t056">Voir l’affiche</span></button>
+      </div>
+    </div>
       <article class="product-card zuri-product-card" data-product-card data-product-name="Zuri Beauty Soap" data-reveal>
         <div class="product-visual zuri-product-visual"><img width="1600" height="800" src="/IMG-20261223-WA0057.jpg" alt="Savon de beauté Zuri Beauty Soap" data-i18n-alt="a163" loading="lazy" decoding="async" /></div>
         <div class="product-meta">
@@ -117,7 +124,7 @@
             <button type="button" class="product-size-button" data-product-size data-size-key="s165" data-i18n="t052" aria-pressed="false">225 g</button>
             <button type="button" class="product-size-button" data-product-size data-size-key="s166" data-i18n="t053" aria-pressed="false">250 g</button>
           </div>
-          <button type="button" class="product-order-button" data-order-product="Zuri Beauty Soap" data-product-name="Zuri Beauty Soap"><span data-i18n="t049">Commander sur WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></button>
+          <a class="product-order-button" data-order-product="Zuri Beauty Soap" data-product-name="Zuri Beauty Soap" href="https://wa.me/25764220115?text=Bonjour%20RAVUNO%20GROUP%2C%20je%20souhaite%20commander%20%3A%0A-%20Zuri%20Beauty%20Soap%20%E2%80%94%20125%20g%0AMerci%20de%20confirmer%20la%20disponibilit%C3%A9." target="_blank" rel="noopener noreferrer"><span data-i18n="t049">Commander sur WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a>
         </div>
       </article>
     </div>
@@ -126,27 +133,28 @@
 <section class="distribution-section" id="distribution">
     <div class="section-label section-label-light"><span data-i18n="t057">DÉVELOPPEMENT & DISTRIBUTION</span></div>
     <div class="distribution-content" data-reveal>
-      <div class="distribution-copy"><img class="distribution-photo" width="1200" height="800" src="/IMG-20261223-WA0058.jpg" alt="Photo de la distribution des savons RAVUNO GROUP" data-i18n-alt="a167" loading="lazy" decoding="async"><h2 data-i18n="t173">Faisons avancer DOSH, <em>ensemble.</em></h2><p data-i18n="t058">Vous êtes commerçant ou distributeur et souhaitez proposer nos savons dans votre région ? Parlons de votre projet.</p><div class="distribution-points"><span><svg viewBox="0 0 24 24" data-i18n-aria="aria13"><use href="#icon-store"/></svg><span data-i18n="t059">Commerçants</span></span><span><svg viewBox="0 0 24 24" data-i18n-aria="aria14"><use href="#icon-box"/></svg><span data-i18n="t060">Distributeurs</span></span></div></div>
+      <div class="distribution-copy"><img class="distribution-photo" width="1200" height="800" src="/IMG-20261223-WA0058.jpg" alt="Photo de la distribution des savons RAVUNO GROUP" data-i18n-alt="a167" loading="lazy" decoding="async"><h2 data-i18n="t173">Faisons avancer DOSH, <em>ensemble.</em></h2><p data-i18n="t058">Vous êtes commerçant ou distributeur et souhaitez proposer nos savons dans votre région ? Parlons de votre projet.</p></div>
       <form id="distributor-form" class="distribution-form">
         <p class="form-heading" data-i18n="t061">Parlez-nous de votre activité.</p>
         <fieldset class="form-choice-group">
-          <legend data-i18n="formRoleLegend">Vous êtes</legend>
+          <legend data-i18n="formRoleLegend">Vous êtes <span class="required-mark" aria-hidden="true">*</span></legend>
           <div class="form-choice-pills">
             <label class="form-choice-pill"><input type="radio" name="contactType" value="merchant" required><span data-i18n="formMerchant">Commerçant</span></label>
             <label class="form-choice-pill"><input type="radio" name="contactType" value="distributor" required><span data-i18n="formDistributor">Distributeur</span></label>
           </div>
         </fieldset>
-        <label for="dist-product" data-i18n="formProductLabel">Produit souhaité</label>
+        <label for="dist-product" data-i18n="formProductLabel">Produit souhaité <span class="required-mark" aria-hidden="true">*</span></label>
         <select id="dist-product" name="product" required>
           <option value="" selected disabled data-i18n="formProductPlaceholder">Choisissez un produit</option>
           <option value="DOSH">DOSH</option>
           <option value="Zuri Beauty Soap">Zuri Beauty Soap</option>
           <option value="both" data-i18n="productBoth">Les deux produits</option>
         </select>
-        <label for="dist-name" data-i18n="t062">Nom complet</label><input id="dist-name" name="name" type="text" autocomplete="name" required>
-        <label for="dist-town" data-i18n="t063">Ville / localité</label><input id="dist-town" name="town" type="text" autocomplete="address-level2" required>
-        <label for="dist-phone" data-i18n="t064">Téléphone</label><input id="dist-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+        <label for="dist-name" data-i18n="t062">Nom complet <span class="required-mark" aria-hidden="true">*</span></label><input id="dist-name" name="name" type="text" autocomplete="name" required>
+        <label for="dist-town" data-i18n="t063">Ville / localité <span class="required-mark" aria-hidden="true">*</span></label><input id="dist-town" name="town" type="text" autocomplete="address-level2" required>
+        <label for="dist-phone" data-i18n="t064">Téléphone <span class="required-mark" aria-hidden="true">*</span></label><input id="dist-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
         <label for="dist-volume" data-i18n="formVolumeOptional">Cartons souhaités par semaine (facultatif)</label><input id="dist-volume" name="volume" type="number" inputmode="numeric" min="1">
+        <p class="form-error" data-i18n="requiredFieldsMessage" role="alert" hidden>Veuillez remplir tous les champs obligatoires marqués *.</p>
         <button class="button button-light form-submit" type="submit"><span data-i18n="t066">Envoyer sur WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></button>
         <p class="form-note" data-i18n="t067">Vos coordonnées servent uniquement à répondre à votre demande.</p>
       </form>
@@ -231,6 +239,11 @@
         </div></a>
       </div>
     </div>
+
+    <dialog class="promo-lightbox" data-promo-dialog data-i18n-aria="aria11">
+      <button type="button" class="promo-lightbox-close" data-promo-close data-i18n-aria="aria12">×</button>
+      <img width="1254" height="1448" data-promo-image alt="Affiche DOSH agrandie" data-i18n-alt="a166" decoding="async" />
+    </dialog>
   </section>
 
 
@@ -259,6 +272,6 @@
   <div class="footer-bottom"><span>© <span class="year"></span> RAVUNO GROUP</span><span data-i18n="t081">Tous droits réservés.</span><a href="#top" data-i18n="t082">Retour en haut ↑</a></div>
 </footer>
 <script type="module" src="/app.js"></script>
-<a class="whatsapp-float" href="https://wa.me/25764220115" target="_blank" rel="noopener noreferrer" data-i18n-aria="aria17"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a>
+<a class="whatsapp-float" data-whatsapp-float href="https://wa.me/25764220115?text=Bonjour%20RAVUNO%20GROUP%2C%20j%E2%80%99aimerais%20en%20savoir%20plus%20sur%20vos%20savons." target="_blank" rel="noopener noreferrer" data-i18n-aria="aria17"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></a>
 </body>
 </html>
