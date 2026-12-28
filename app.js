@@ -88,6 +88,10 @@ if (typeof document !== "undefined") {
     drawer.inert = !open;
     drawerToggle.setAttribute("aria-expanded", String(open));
     drawerToggle.setAttribute("aria-label", translations[language][open ? "closeMenu" : "openMenu"]);
+    const menuIcon = drawerToggle.querySelector("svg");
+    if (menuIcon) menuIcon.innerHTML = open
+      ? '<path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+      : '<path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
     if (open) {
       siteHeader?.classList.remove("is-hidden");
       drawer.querySelector("a")?.focus();
@@ -144,6 +148,14 @@ if (typeof document !== "undefined") {
   promoDialog?.addEventListener("click", event => {
     if (event.target === promoDialog) promoDialog.close();
   });
+  const distributorForm = document.querySelector("#distributor-form");
+  const floatingWhatsApp = document.querySelector(".whatsapp-float");
+  if (distributorForm && floatingWhatsApp && "IntersectionObserver" in window) {
+    const formVisibilityObserver = new IntersectionObserver(([entry]) => {
+      floatingWhatsApp.classList.toggle("is-hidden", Boolean(entry?.isIntersecting));
+    }, { threshold: 0.01 });
+    formVisibilityObserver.observe(distributorForm);
+  }
   document.querySelector("#distributor-form")?.addEventListener("submit", event => {
     event.preventDefault();
     const form = event.currentTarget;
