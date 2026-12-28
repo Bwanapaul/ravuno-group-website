@@ -3879,3 +3879,63 @@ body.all-sectors-page{
   .site-footer-expanded .footer-main{column-gap:18px}
   .site-footer-expanded .footer-contact-link{gap:8px}
 }
+
+
+/* Footer layout: brand and motto first, followed by two deliberate two-column rows. */
+.site-footer-expanded .footer-main{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(32px,7vw,104px);
+  row-gap:clamp(28px,3.6vw,46px);
+  align-items:start;
+}
+.site-footer-expanded .footer-identity{grid-column:1/-1}
+.site-footer-expanded .footer-about-column,
+.site-footer-expanded .footer-explore-column,
+.site-footer-expanded .footer-contact-column,
+.site-footer-expanded .footer-location-column{
+  grid-column:auto;
+  min-width:0;
+}
+.site-footer-expanded .footer-about-column>p{
+  max-width:540px;
+  margin:0;
+  color:#e0eaf8;
+  font-size:13px;
+  line-height:1.75;
+}
+.site-footer-expanded .footer-about-column>a{
+  margin-top:3px;
+  color:#fff;
+  font-weight:700;
+  text-decoration:underline;
+  text-decoration-color:#a9d8f1;
+  text-underline-offset:4px;
+}
+.site-footer-expanded .footer-explore-column .footer-subheading{
+  margin-top:10px;
+  color:#d9c18a;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+.site-footer-expanded .footer-contact-column{scroll-margin-top:24px}
+.site-footer-expanded .footer-location{max-width:260px}
+@media(max-width:700px){
+  .site-footer-expanded .footer-main{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:clamp(18px,5vw,32px);
+    row-gap:26px;
+  }
+  .site-footer-expanded .footer-identity{grid-column:1/-1}
+  .site-footer-expanded .footer-about-column,
+  .site-footer-expanded .footer-explore-column,
+  .site-footer-expanded .footer-contact-column,
+  .site-footer-expanded .footer-location-column{grid-column:auto}
+  .site-footer-expanded .footer-about-column>p{font-size:12px}
+  .site-footer-expanded .footer-explore-column .footer-subheading{margin-top:7px}
+}
+@media(max-width:360px){
+  .site-footer-expanded .footer-main{column-gap:14px}
+  .site-footer-expanded .footer-column a,
+  .site-footer-expanded .footer-column span{overflow-wrap:anywhere}
+}
