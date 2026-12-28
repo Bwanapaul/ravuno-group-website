@@ -655,3 +655,17 @@ test("homepage contact hero is compact and exposes WhatsApp, phone and email act
   assert.match(css, /\.contact-methods[\s\S]*?font-size:\s*clamp\(16px,1\.5vw,20px\)/);
   assert.match(css, /\.contact-section\.contact-hero[\s\S]*?padding:\s*clamp\(30px,4vw,54px\)/);
 });
+
+
+test("contact hero uses one high-contrast navy for its heading, links and icons", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const contact = html.slice(html.indexOf('<section class="contact-section contact-hero"'), html.indexOf('</main>'));
+  assert.match(contact, /id="contact-title"/);
+  assert.match(css, /\.contact-hero h2\{[^}]*color:#142d70/s);
+  assert.match(css, /\.contact-method\{[^}]*color:#142d70/s);
+  assert.match(css, /\.contact-method svg\{[^}]*color:currentColor/s);
+  assert.match(css, /\.contact-hero h2::first-letter\{color:inherit\}/);
+  assert.doesNotMatch(css, /\.contact-method svg\{[^}]*color:#247fb4/s);
+});
