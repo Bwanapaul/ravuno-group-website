@@ -15,21 +15,21 @@ export function buildWhatsAppUrl(message, number = WHATSAPP_NUMBER) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 export function buildProductEnquiryMessage(name, size, language = "fr") {
-  const heading = language === "en" ? "Hello RAVUNO GROUP, I would like to order:" : "Bonjour RAVUNO GROUP, je souhaite commander :";
-  const ending = language === "en" ? "Please confirm availability. Thank you." : "Merci de confirmer la disponibilité.";
+  const heading = translations[language].whatsappProductHeading;
+  const ending = translations[language].whatsappProductEnding;
   return [heading, `- ${name} — ${size}`, ending].join("\n");
 }
 export function buildOrderMessage(items, language = "fr") {
   const chosen = items.filter(item => Number.isInteger(item.quantity) && item.quantity > 0);
   if (!chosen.length) return "";
-  const heading = language === "en" ? "Hello RAVUNO GROUP, I would like to enquire about:" : "Bonjour RAVUNO GROUP, je souhaite me renseigner sur :";
+  const heading = translations[language].whatsappOrderHeading;
   const lines = chosen.map(item => `- ${item.name}: ${item.quantity}`);
-  const ending = language === "en" ? "Please share availability and details. Thank you." : "Merci de me communiquer la disponibilité et les détails. Merci.";
+  const ending = translations[language].whatsappOrderEnding;
   return [heading, ...lines, ending].join("\n");
 }
 export function buildDistributorMessage(fields, language = "fr") {
-  const heading = language === "en" ? "DOSH distribution enquiry" : "Demande de distribution DOSH";
-  const labels = language === "en" ? ["Name", "Town", "Phone", "Cartons per week"] : ["Nom", "Ville / localité", "Téléphone", "Cartons par semaine"];
+  const heading = translations[language].whatsappDistributorHeading;
+  const labels = translations[language].distributorFieldLabels;
   return [heading, `${labels[0]}: ${fields.name}`, `${labels[1]}: ${fields.town}`, `${labels[2]}: ${fields.phone}`, `${labels[3]}: ${fields.volume}`].join("\n");
 }
 if (typeof document !== "undefined") {
@@ -65,7 +65,7 @@ if (typeof document !== "undefined") {
     document.querySelectorAll(".language-switch").forEach(button => {
       const label = button.querySelector("span");
       if (label) label.textContent = language === "fr" ? "EN" : "FR";
-      button.setAttribute("aria-label", language === "fr" ? "Passer en anglais" : "Switch to French");
+      button.setAttribute("aria-label", translations[language][language === "fr" ? "switchToEnglish" : "switchToFrench"]);
       button.setAttribute("translate", "no");
     });
   };
@@ -79,7 +79,7 @@ if (typeof document !== "undefined") {
     drawer.setAttribute("aria-hidden", String(!open));
     drawer.inert = !open;
     drawerToggle.setAttribute("aria-expanded", String(open));
-    drawerToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    drawerToggle.setAttribute("aria-label", translations[language][open ? "closeMenu" : "openMenu"]);
     if (open) {
       siteHeader?.classList.remove("is-hidden");
       drawer.querySelector("a")?.focus();
@@ -119,7 +119,6 @@ if (typeof document !== "undefined") {
       const button = buttonEvent.currentTarget;
       const selectedSize = sizeButtons.find(option => option.getAttribute("aria-pressed") === "true") || sizeButtons[0];
       if (!selectedSize) return;
-      const suffix = language === "en" ? "En" : "Fr";
       const name = card.dataset.productName;
       const size = translations[language][selectedSize.dataset.sizeKey];
       window.open(buildWhatsAppUrl(buildProductEnquiryMessage(name, size, language)), "_blank", "noopener,noreferrer");
