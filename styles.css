@@ -4378,3 +4378,262 @@ body.all-sectors-page{
   color:#fff!important;
 }
 .site-header .drawer-toggle{color:#fff}
+
+
+/* RAVUNO GROUP shared design system — one palette and type scale across every page. */
+:root{
+  --navy:#142B6F;
+  --gold:#D4A537;
+  --surface:#FFFFFF;
+  --surface-alt:#F4F7FB;
+  --body-text:#1F2937;
+  --whatsapp-green:#0B6B5B;
+  --line:#DCE3EC;
+  --gutter:clamp(20px,5.2vw,76px);
+
+  /* Legacy aliases retained for existing component rules, now mapped to the same system. */
+  --charcoal:var(--navy);
+  --charcoal-soft:var(--body-text);
+  --white:var(--surface);
+  --ivory:var(--surface-alt);
+  --blue:var(--navy);
+  --blue-cobalt:var(--navy);
+  --blue-mid:var(--navy);
+  --blue-sky:var(--surface-alt);
+  --blue-ice:var(--surface-alt);
+  --blue-mist:var(--surface-alt);
+  --blue-bright:var(--navy);
+  --blue-strong:var(--navy);
+  --gold-text:var(--gold);
+  --ink:var(--body-text);
+  --muted:#4B5563;
+}
+html,body{background:var(--surface);color:var(--body-text)}
+body{font-size:16px}
+.site-header{
+  background:var(--navy)!important;
+  color:#fff!important;
+}
+.site-header .brand-name,
+.site-header .brand-name b,
+.site-header .language-switch,
+.site-header .primary-navigation a,
+.site-header .drawer-toggle{color:#fff!important}
+.site-header .brand-mark{border-color:rgba(255,255,255,.75);color:#fff}
+.site-header .primary-navigation a:hover,
+.site-header .primary-navigation a:focus-visible{color:var(--gold)!important}
+.site-header .drawer-toggle{border-color:rgba(255,255,255,.35);background:transparent}
+.site-header .header-whatsapp{background:var(--whatsapp-green)!important}
+.navigation-drawer{background:var(--navy)!important}
+.site-footer.site-footer-expanded{
+  background:var(--navy)!important;
+  color:#fff!important;
+}
+.site-footer-expanded .footer-brand .brand-name,
+.site-footer-expanded .footer-brand .brand-name b,
+.site-footer-expanded .footer-column h3,
+.site-footer-expanded .footer-column a,
+.site-footer-expanded .footer-column span,
+.site-footer-expanded .footer-identity>p,
+.site-footer-expanded .footer-bottom,
+.site-footer-expanded .footer-bottom a{color:#fff!important}
+.site-footer-expanded .footer-bottom{border-top-color:rgba(255,255,255,.24)}
+.site-footer-expanded .footer-bottom a{border-bottom:1px solid var(--gold)}
+.site-footer-expanded .footer-column h3{border-bottom:1px solid rgba(212,165,55,.75)}
+.site-footer-expanded .footer-whatsapp-icon{background:var(--whatsapp-green)!important}
+.site-footer-expanded .footer-line-icon,
+.site-footer-expanded .footer-location-icon{color:#fff!important}
+.site-footer-expanded .footer-brand .brand-logo{background:#fff}
+
+h1,h2,h3{color:var(--navy)}
+.hero h1,
+.hero h1 em,
+.hero h1 .hero-brand,
+.about-page .about-intro h1,
+.about-page .about-intro h1 em,
+.all-sectors-page .sectors-hero h1,
+.all-sectors-page .sectors-hero h1 em{color:#fff!important}
+h1 em,h2 em,h3 em,
+.hero h1 em,.hero h1 .hero-brand,
+.intro-content h2 em,.range-heading h2 em,
+.distribution-copy h2 em,.contact-heading h2 em,
+body:not(.ravuno-profile-page) .hero h1 em,
+body:not(.ravuno-profile-page) .hero h1 .hero-brand{
+  color:inherit!important;
+  font-style:normal;
+}
+p,li,label,input,textarea,small{color:var(--body-text)}
+a{color:var(--navy)}
+.button,.button-blue,.button-light,.form-submit{
+  background:var(--navy)!important;
+  border-color:var(--navy)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+.button:hover:not(:disabled),
+.button-blue:hover:not(:disabled),
+.button-light:hover:not(:disabled){background:#10245D!important}
+.button svg{color:inherit}
+.product-order-button,
+.distribution-form .form-submit,
+.whatsapp-float{
+  background:var(--whatsapp-green)!important;
+  border-color:var(--whatsapp-green)!important;
+  color:#fff!important;
+}
+.product-order-button:hover,
+.distribution-form .form-submit:hover,
+.whatsapp-float:hover{background:#075548!important;border-color:#075548!important}
+.whatsapp-float svg,
+.product-order-button svg,
+.distribution-form .form-submit svg{color:#fff!important}
+
+.eyebrow,.overline,.section-label{display:none!important}
+.intro-section,.range-section,.contact-section,
+.about-page .about-direction-section,
+.about-page .about-portfolio,
+.about-page .about-history,
+.about-page .about-values-section,
+.about-page .about-growth,
+.all-sectors-page .all-sectors-main{
+  background:var(--surface)!important;
+}
+.intro-aside,.order-strip,.distribution-form,
+.about-page .about-direction-grid article,
+.about-page .about-values-grid article,
+.about-page .about-sector-list article,
+.all-sectors-page .sector-detail-content,
+.all-sectors-page .sector-detail-note,
+.all-sectors-page .sector-detail-status{
+  background:var(--surface-alt)!important;
+  color:var(--body-text)!important;
+  border-color:var(--line)!important;
+  box-shadow:none!important;
+}
+.about-page .about-intro.about-intro-visual{background:var(--navy)!important}
+.about-page .about-intro-visual::after{background:linear-gradient(90deg,rgba(20,43,111,.88),rgba(20,43,111,.52))!important}
+.about-page .about-section>h2,
+.about-page .about-section-body>h2,
+.about-page .about-direction-grid h3,
+.about-page .about-values-grid h3,
+.about-page .about-sector-list h3{color:var(--navy)!important}
+.about-page .about-history,
+.about-page .about-values-section,
+.about-page .about-growth{background:var(--surface-alt)!important}
+
+.all-sectors-page .sectors-hero{
+  background:var(--navy)!important;
+  color:#fff!important;
+}
+.all-sectors-page .sectors-hero h1,
+.all-sectors-page .sectors-hero>p:not(.overline){color:#fff!important}
+.all-sectors-page [data-sector-tone="1"],
+.all-sectors-page [data-sector-tone="2"],
+.all-sectors-page [data-sector-tone="3"],
+.all-sectors-page [data-sector-tone="4"],
+.all-sectors-page [data-sector-tone="5"],
+.all-sectors-page [data-sector-tone="6"]{
+  background:var(--surface-alt)!important;
+  color:var(--body-text)!important;
+}
+.all-sectors-page .sector-copy,
+.all-sectors-page .sector-copy h2,
+.all-sectors-page .sector-copy p,
+.all-sectors-page .sector-detail-content,
+.all-sectors-page .sector-detail-content h2,
+.all-sectors-page .sector-detail-content h3,
+.all-sectors-page .sector-detail-content p,
+.all-sectors-page .sector-detail-content ul,
+.all-sectors-page .sector-detail-content li{color:var(--body-text)!important}
+.all-sectors-page .sector-copy h2,
+.all-sectors-page .sector-detail-content h2,
+.all-sectors-page .sector-detail-content h3{color:var(--navy)!important}
+.all-sectors-page .sector-detail-note{border-left:2px solid var(--gold)!important}
+.all-sectors-page .sector-detail-status{background:var(--surface)!important;color:var(--navy)!important}
+
+.distribution-section{
+  background:var(--surface-alt)!important;
+  color:var(--body-text)!important;
+}
+.distribution-section::after{display:none!important}
+.distribution-copy{
+  min-height:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.distribution-copy .distribution-photo{
+  position:relative!important;
+  z-index:0!important;
+  inset:auto!important;
+  display:block;
+  width:100%!important;
+  height:clamp(190px,24vw,300px)!important;
+  margin:0 0 24px!important;
+  object-fit:cover!important;
+  border-radius:0!important;
+}
+.distribution-copy::before{display:none!important}
+.distribution-copy h2{color:var(--navy)!important}
+.distribution-copy h2 em{color:inherit!important}
+.distribution-copy>p:not(.overline){color:var(--body-text)!important}
+.distribution-points>span{
+  border:1px solid var(--line)!important;
+  border-radius:0!important;
+  background:var(--surface)!important;
+  color:var(--body-text)!important;
+  backdrop-filter:none!important;
+}
+.distribution-points svg{color:var(--navy)!important}
+.distribution-form{
+  border:1px solid var(--line)!important;
+  border-radius:0!important;
+  background:var(--surface)!important;
+  color:var(--body-text)!important;
+}
+.distribution-form .form-heading,
+.distribution-form label{color:var(--navy)!important}
+.distribution-form input{
+  border:1px solid var(--line)!important;
+  border-radius:0!important;
+  background:var(--surface-alt)!important;
+  color:var(--body-text)!important;
+}
+.distribution-form input:focus{
+  border-color:var(--navy)!important;
+  outline:2px solid rgba(20,43,111,.14)!important;
+}
+.distribution-form .form-note{color:#4B5563!important}
+
+.sector-card,.product-card{background:var(--surface)!important}
+.sector-card{border-color:var(--line)!important}
+.sector-card-copy{background:var(--surface)!important}
+.product-visual,.product-photo-slot,.zuri-product-visual{background:var(--surface-alt)!important}
+.product-card-heading h3,
+.product-meta h3,
+.promo-gallery-heading h3{color:var(--navy)!important}
+.product-size-button{border-color:var(--line)!important;color:var(--navy)!important;background:var(--surface)!important}
+.product-size-button.is-selected{border-color:var(--navy)!important;background:var(--navy)!important;color:#fff!important}
+.product-size-button:focus-visible{outline-color:var(--gold)!important}
+.promo-gallery{border-top-color:var(--line)!important}
+.promo-gallery-item{color:var(--navy)!important}
+.contact-links small,.contact-location small{color:var(--navy)!important}
+.contact-links>a>svg:first-child,.contact-location>svg{color:var(--navy)!important}
+.inline-link{border-bottom:1px solid var(--gold)!important;color:var(--navy)!important}
+
+@media(max-width:760px){
+  body{font-size:16px!important}
+  h1,.hero h1,.about-page h1,.all-sectors-page .sectors-hero h1{font-size:34px!important;line-height:1.16!important}
+  h2,.intro-content h2,.range-heading h2,.distribution-copy h2,
+  .contact-heading h2,.about-page .about-section>h2,
+  .about-page .about-section-body>h2,
+  .all-sectors-page .sector-copy h2,
+  .all-sectors-page .sector-detail-content h2{font-size:26px!important;line-height:1.25!important}
+  p,li,.body-copy,.hero-intro{font-size:16px!important;line-height:1.6}
+  .site-header{background:var(--navy)!important}
+  .site-footer.site-footer-expanded{background:var(--navy)!important}
+  .distribution-copy .distribution-photo{height:210px!important}
+}
