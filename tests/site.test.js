@@ -941,7 +941,7 @@ test("homepage follows the requested conversion-first section order and removes 
     const hero = page.slice(order[0], order[1]);
     assert.match(hero, /data-i18n="t007"[^>]*>See our soaps|data-i18n="t007">Voir nos savons/);
     assert.match(hero, /href="#dosh"/);
-    assert.match(hero, /data-i18n="t175"/);
+    assert.match(hero, /data-i18n="t182"/);
     assert.match(hero, /href="#distribution"/);
     assert.doesNotMatch(hero, /hero-bottomline/);
     assert.match(page, /data-i18n="t183"/);
