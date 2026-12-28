@@ -658,7 +658,7 @@ test("homepage has no standalone Contact Us hero and routes contact navigation t
   assert.match(html, /href="mailto:info@ravunogroup\.com"/);
 });
 
-test("shared footer places About Us and Explore above Contact and Find Us in a two-column layout", async () => {
+test("shared footer omits the About Us promo and balances Explore, Business Areas, Contact and Find Us", async () => {
   const { readFile } = await import("node:fs/promises");
   const [home, about, sectors, css] = await Promise.all([
     readFile(new URL("../index.html", import.meta.url), "utf8"),
@@ -667,21 +667,19 @@ test("shared footer places About Us and Explore above Contact and Find Us in a t
     readFile(new URL("../styles.css", import.meta.url), "utf8")
   ]);
   for (const page of [home, about, sectors]) {
-    assert.match(page, /footer-about-column/);
+    assert.doesNotMatch(page, /footer-about-column|footer-about-heading|Learn more|En savoir plus/);
     assert.match(page, /footer-explore-column/);
+    assert.match(page, /footer-business-column/);
     assert.match(page, /footer-contact-column/);
     assert.match(page, /footer-location-column/);
-    assert.match(page, /href="sectors\.html#sector-water"/);
+    assert.match(page, /href="sectors\\.html#sector-water"/);
     assert.match(page, /id="footer-contact"/);
     assert.match(page, /Maramvya, Bujumbura/);
   }
-  assert.match(css, /\.site-footer-expanded \.footer-main[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(css, /\.site-footer-expanded \.footer-identity\s*\{[^}]*grid-column:1\/-1/);
-  assert.match(css, /\.site-footer-expanded \.footer-whatsapp-icon[\s\S]*?background:#25d366/);
-});
-
-
-test("footer contact icons retain high-contrast white SVG styling", async () => {
+  assert.match(css, /\.site-footer-expanded \.footer-main[\\s\\S]*?grid-template-columns:repeat\\(2,minmax\\(0,1fr\\)\\)/);
+  assert.match(css, /\.site-footer-expanded \.footer-identity\\s*\\{[^}]*grid-column:1\\/-1/);
+  assert.match(css, /\.site-footer-expanded \.footer-whatsapp-icon[\\s\\S]*?background:#25d366/);
+});test("footer contact icons retain high-contrast white SVG styling", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
