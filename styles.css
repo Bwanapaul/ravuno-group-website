@@ -3963,3 +3963,38 @@ body.all-sectors-page{
   .site-footer-expanded .footer-column a,
   .site-footer-expanded .footer-column span{overflow-wrap:anywhere}
 }
+
+
+/* Keep footer contact values intact on a single line, including compact phones. */
+.site-footer-expanded .footer-contact-link{
+  flex-wrap:nowrap;
+  min-width:0;
+  white-space:nowrap;
+  overflow-wrap:normal;
+  word-break:keep-all;
+  gap:8px;
+}
+.site-footer-expanded .footer-contact-link>span:not(.footer-whatsapp-icon){
+  flex:0 1 auto;
+  min-width:0;
+  white-space:nowrap;
+  overflow-wrap:normal;
+  word-break:keep-all;
+  font-size:11px;
+  letter-spacing:-.015em;
+}
+.site-footer-expanded .footer-contact-link .footer-whatsapp-icon,
+.site-footer-expanded .footer-contact-link>.footer-line-icon{
+  width:18px;
+  height:18px;
+}
+@media(max-width:360px){
+  .site-footer.site-footer-expanded{padding-right:16px;padding-left:16px}
+  .site-footer-expanded .footer-main{column-gap:12px}
+  .site-footer-expanded .footer-contact-column{min-width:0}
+  .site-footer-expanded .footer-contact-link{gap:5px}
+  .site-footer-expanded .footer-contact-link>span:not(.footer-whatsapp-icon){font-size:10px}
+  .site-footer-expanded .footer-contact-link .footer-whatsapp-icon,
+  .site-footer-expanded .footer-contact-link>.footer-line-icon{width:16px;height:16px}
+  .site-footer-expanded .footer-whatsapp-mark{width:14px;height:14px}
+}
