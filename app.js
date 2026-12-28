@@ -81,6 +81,13 @@ if (typeof document !== "undefined") {
       if (value !== undefined) node.textContent = value;
     });
     syncReadMore();
+    document.querySelectorAll("[data-product-card]").forEach(card => {
+      const link = card.querySelector("[data-order-product]");
+      const selected = [...card.querySelectorAll("[data-product-size]")].find(option => option.getAttribute("aria-pressed") === "true");
+      if (link && selected) link.href = buildWhatsAppUrl(buildProductEnquiryMessage(card.dataset.productName, dictionary[selected.dataset.sizeKey], language));
+    });
+    const floatingLink = document.querySelector("[data-whatsapp-float]");
+    if (floatingLink) floatingLink.href = buildWhatsAppUrl(dictionary.whatsappGreeting);
     document.querySelectorAll(".language-switch").forEach(button => {
       const label = button.querySelector("span");
       if (label) label.textContent = language === "fr" ? "EN" : "FR";
@@ -138,13 +145,9 @@ if (typeof document !== "undefined") {
         option.setAttribute("aria-pressed", String(selected));
       });
     }));
-    card.querySelector("[data-order-product]")?.addEventListener("click", buttonEvent => {
-      const button = buttonEvent.currentTarget;
+    card.querySelector("[data-order-product]")?.addEventListener("click", event => {
       const selectedSize = sizeButtons.find(option => option.getAttribute("aria-pressed") === "true") || sizeButtons[0];
-      if (!selectedSize) return;
-      const name = card.dataset.productName;
-      const size = translations[language][selectedSize.dataset.sizeKey];
-      window.open(buildWhatsAppUrl(buildProductEnquiryMessage(name, size, language)), "_blank", "noopener,noreferrer");
+      if (!selectedSize) event.preventDefault();
     });
   });
   const promoDialog = document.querySelector("[data-promo-dialog]");
@@ -170,7 +173,13 @@ if (typeof document !== "undefined") {
   document.querySelector("#distributor-form")?.addEventListener("submit", event => {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!form.reportValidity()) return;
+    const errorMessage = form.querySelector(".form-error");
+    if (!form.checkValidity()) {
+      if (errorMessage) errorMessage.hidden = false;
+      form.reportValidity();
+      return;
+    }
+    if (errorMessage) errorMessage.hidden = true;
     const fields = Object.fromEntries(new FormData(form).entries());
     window.open(buildWhatsAppUrl(buildDistributorMessage(fields, language)), "_blank", "noopener,noreferrer");
   });
