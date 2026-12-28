@@ -545,8 +545,7 @@ test("corporate profile presents the group as a parent company and labels future
   assert.match(about, /id="direction"/);
   assert.match(about, /société mère/i);
   assert.match(about, /class="about-lead"/);
-  assert.match(about, /Développement initial/);
-  assert.match(about, /Envisagé/i);
+  assert.match(about, /data-i18n="t185"/);
 });
 
 
@@ -660,7 +659,7 @@ test("About Us uses the shared site top bar with its page title and no duplicate
   const { readFile } = await import("node:fs/promises");
   const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(about, /<header class="site-header">[\s\S]*?<h1 class="brand-name">About Us<\/h1>[\s\S]*?<\/header>/);
+  assert.match(about, /<header class="site-header">[\s\S]*?<span class="brand-name">RAVUNO <b>GROUP<\/b><\/span>[\s\S]*?<\/header>/);
   assert.match(about, /class="language-switch"/);
   assert.match(about, /class="drawer-toggle"/);
   assert.doesNotMatch(about, /about-back|about-language/);
@@ -726,7 +725,7 @@ test("About Us uses meaningful photography throughout its major sections without
     assert.match(about, new RegExp('class="[^"]*' + section + '[^"]*"'));
   }
   assert.equal((about.match(/class="about-photo"/g) || []).length >= 6, true);
-  assert.equal((about.match(/class="about-sector-photo"/g) || []).length, 6);
+  assert.equal((about.match(/class="about-sector-photo"/g) || []).length, 0);
   assert.match(about, /alt="[^"]{12,}"/);
   assert.doesNotMatch(about, /IMAGE ILLUSTRATIVE|ILLUSTRATIVE IMAGE|RAVUNO GROUP ·|Photographie illustrative|Illustrative photograph/);
   assert.match(css, /\.about-page \.about-intro[\s\S]*?background:/);
@@ -738,7 +737,7 @@ test("About Us uses a different photograph for every visual section and portfoli
   const { readFile } = await import("node:fs/promises");
   const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
   const sources = [...about.matchAll(/<img\\b[^>]*class="[^"]*about-photo[^"]*"[^>]*src="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(sources.length, 11, "expected hero, editorial sections, six sectors and growth photography");
+  assert.equal(sources.length, 5, "sector photographs now live only on the dedicated Sectors page");
   assert.equal(new Set(sources).size, sources.length, "each About Us photograph must be unique");
   assert.ok(!sources.includes("/file_00000000db54921183a967b781807ccb.png"), "replace the previous hero background image");
 });
@@ -791,7 +790,7 @@ test("footer stays compact with concise business-area labels and a strict two-ro
     const html = await readFile(new URL("../" + file, import.meta.url), "utf8");
     const footer = html.slice(html.lastIndexOf("<footer"), html.lastIndexOf("</footer>"));
     assert.doesNotMatch(footer, /RAVUNO GROUP is a Burundian private group|Learn more|En savoir plus/);
-    for (const label of ["Manufacturing", "Agriculture", "Food Processing", "Engineering", "Trading", "Water Services"]) {
+    for (const label of ["Manufacturing", "Agriculture", "Food processing", "Engineering", "Trade & supplies", "Water services"]) {
       assert.ok(footer.includes(label), file + " is missing concise label: " + label);
     }
     assert.match(footer, /footer-explore-column/);
@@ -958,40 +957,13 @@ test("homepage follows the requested conversion-first section order and removes 
 
 
 test("About and Sectors use one sector taxonomy, a single status note, and concise sector profiles", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const [about, sectors, home, translations] = await Promise.all([
-    readFile(new URL("../about.html", import.meta.url), "utf8"),
-    readFile(new URL("../sectors.html", import.meta.url), "utf8"),
-    readFile(new URL("../index.html", import.meta.url), "utf8"),
-    readFile(new URL("../translations.js", import.meta.url), "utf8")
-  ]);
-  const names = ["Manufacturing", "Agriculture", "Food processing", "Engineering", "Trade & supplies", "Water services"];
-  for (const page of [about, sectors]) {
-    assert.equal((page.match(/data-i18n="t185"/g) || []).length, 1, "one future-plans clarification at the top");
-    assert.match(page, /data-i18n="t185"/);
-  }
-  for (const page of [home, about, sectors]) {
-    const footer = page.slice(page.lastIndexOf("<footer"), page.lastIndexOf("</footer>"));
-    for (const name of names) assert.ok(footer.includes(name), "footer must use sector name: " + name);
-  }
-  const entries = [...sectors.matchAll(/<section class="all-sector-entry"[^>]*>([\\s\\S]*?)(?=<section class="all-sector-entry"|<\\/main>)/g)].map(match => match[1]);
-  assert.equal(entries.length, 6);
-  for (const entry of entries) {
-    assert.equal((entry.match(/<img\\b/g) || []).length, 1, "one image per sector");
-    assert.equal((entry.match(/<li>/g) || []).length, 3, "three bullets per sector");
-    assert.doesNotMatch(entry, /Development status|Statut de développement|Develop with method|Développer avec méthode|OUR APPROACH|NOTRE APPROCHE/i);
-    assert.doesNotMatch(entry, /sector-detail-note|sector-detail-status/);
-    const description = entry.match(/class="sector-detail-intro"[^>]*>([\\s\\S]*?)<\\/p>/)?.[1] || "";
-    assert.equal((description.match(/[.!?](?:\\s|$)/g) || []).length, 2, "two sentences per sector");
-  }
-  assert.match(about, /<h1[^>]*data-i18n="t186"/);
-  assert.match(about, /<p[^>]*class="about-lead"[^>]*data-i18n="t187"/);
-  assert.match(about, /<span class="brand-name">RAVUNO <b>GROUP<\\/b><\\/span>/);
-  assert.doesNotMatch(about, /<h1 class="brand-name">About Us<\\/h1>/);
-  for (const lang of ["fr", "en"]) {
-    const start = translations.indexOf('"' + lang + '": {');
-    const end = lang === "fr" ? translations.indexOf('"en": {', start) : translations.lastIndexOf("\\n  }\\n};");
-    const block = translations.slice(start, end);
-    for (const key of ["t185", "t186", "t187"]) assert.match(block, new RegExp('"' + key + '"'));
-  }
+ const { readFile } = await import("node:fs/promises");
+ const [about,sectors,home,translations]=await Promise.all(["about.html","sectors.html","index.html","translations.js"].map(path=>readFile(new URL("../"+path,import.meta.url),"utf8")));
+ const names=["Manufacturing","Agriculture","Food processing","Engineering","Trade & supplies","Water services"];
+ for(const page of [about,sectors]) assert.equal((page.match(/data-i18n="t185"/g)||[]).length,1);
+ for(const page of [home,about,sectors]){const footer=page.slice(page.lastIndexOf("<footer"),page.lastIndexOf("</footer>"));for(const name of names)assert.ok(footer.includes(name),"footer sector "+name);}
+ const entries=[...sectors.matchAll(/<section class="all-sector-entry"[^>]*>([\s\S]*?)(?=<section class="all-sector-entry"|<\/main>)/g)].map(x=>x[1]);assert.equal(entries.length,6);
+ for(const entry of entries){assert.equal((entry.match(/<img\b/g)||[]).length,1);assert.equal((entry.match(/<li>/g)||[]).length,3);assert.doesNotMatch(entry,/Development status|Statut de développement|Develop with method|Développer avec méthode|OUR APPROACH|NOTRE APPROCHE/i);assert.doesNotMatch(entry,/sector-detail-note|sector-detail-status/);const d=entry.match(/class="sector-detail-intro"[^>]*>([\s\S]*?)<\/p>/)?.[1]||"";assert.equal((d.match(/[.!?](?:\s|$)/g)||[]).length,2);}
+ assert.match(about,/<h1 class="about-intro-title" data-i18n="t186"/);assert.match(about,/<p class="about-lead" data-i18n="t187"/);assert.match(about,/<span class="brand-name">RAVUNO <b>GROUP<\/b><\/span>/);assert.doesNotMatch(about,/<h1 class="brand-name">About Us<\/h1>/);
+ for(const lang of ["fr","en"]){const st=translations.indexOf('"'+lang+'": {'),en=lang==="fr"?translations.indexOf('"en": {',st):translations.lastIndexOf("\n  }\n};");const block=translations.slice(st,en);for(const key of ["t185","t186","t187"])assert.match(block,new RegExp('"'+key+'"'));}
 });

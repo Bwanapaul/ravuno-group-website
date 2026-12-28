@@ -4708,3 +4708,18 @@ body:not(.ravuno-profile-page) .hero-bottomline{display:none!important}
   body:not(.ravuno-profile-page) .hero-actions{gap:16px;align-items:flex-start}
   .home-about-section{padding:48px var(--gutter)}
 }
+
+
+/* Concise About introduction and sector profiles. */
+.about-page .about-intro-content{width:min(100%,900px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.about-page .about-intro-title{margin:0;color:#fff;font-size:clamp(30px,3.4vw,42px);font-weight:700;line-height:1.16;letter-spacing:-.03em}
+.about-page .about-lead{max-width:68ch;margin:0;color:#fff;font-size:16px;font-weight:400;line-height:1.65;letter-spacing:0}
+.about-page .about-status-note,.all-sectors-page .sector-status-note{max-width:78ch;margin:4px 0 0;padding:12px 16px;border-left:2px solid var(--gold);background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:400;line-height:1.55}
+.all-sectors-page .sectors-hero .sector-status-note{margin-top:16px}
+.all-sectors-page .sector-copy h2{max-width:18ch;margin:0 0 14px;color:var(--navy)!important;font-size:clamp(30px,3.7vw,46px);line-height:1.1}
+.all-sectors-page .sector-detail-intro{max-width:58ch;color:var(--body-text)!important;font-size:16px;line-height:1.65}
+.all-sectors-page .sector-detail-content{display:block;width:min(100%,1160px);padding:24px 0 58px}
+.all-sectors-page .sector-detail-content ul{margin:0;padding-left:22px;color:var(--body-text)!important;font-size:16px;line-height:1.6}
+.all-sectors-page .sector-detail-content li+li{margin-top:8px}
+.all-sectors-page .sector-detail-status,.all-sectors-page .sector-detail-note{display:none!important}
+@media(max-width:760px){.about-page .about-intro-content{gap:12px}.about-page .about-intro-title{font-size:34px}.about-page .about-lead{font-size:16px;line-height:1.6}.about-page .about-status-note,.all-sectors-page .sector-status-note{font-size:13px;padding:10px 12px}.all-sectors-page .sector-detail-content{padding:20px 20px 40px}.all-sectors-page .sector-detail-content ul{padding-left:20px}}
