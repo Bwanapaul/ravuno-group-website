@@ -4790,3 +4790,9 @@ body:not(.ravuno-profile-page) .hero-bottomline{display:none!important}
   .distribution-form .form-choice-pills{gap:8px}
   .distribution-form .form-choice-pill{min-height:48px}
 }
+
+/* Required-field clarity and DOSH poster placement. */
+.required-mark{color:#b42318;font-weight:800;margin-left:3px}
+.form-error{margin:0 0 12px;padding:10px 12px;border-left:3px solid #b42318;background:#fff1f0;color:#8f1d16;font-size:13px;line-height:1.5}
+.range-section .product-grid>.promo-gallery{grid-column:1;grid-row:2;margin-top:0;padding-top:18px}
+@media(max-width:760px){.range-section .product-grid>.promo-gallery{grid-column:auto;grid-row:auto;margin-top:0}}
