@@ -4665,3 +4665,7 @@ a{color:var(--navy)}
   background:var(--surface)!important;
   color:var(--body-text)!important;
 }
+
+
+/* Keep component-level headings on the same navy heading token. */
+.sector-card h3,.product-meta h3,.form-heading{color:var(--navy)!important}
