@@ -1078,3 +1078,31 @@ test("sector taxonomy, section headings, status labels, product and distribution
     for (const key of ["a155","a156","a157","a158","a159","a160","a161","a162","a163","a164","a165","a166","a167","a168","a169","a170","a171","a172"]) assert.match(dict, new RegExp('"' + key + '"'));
   }
 });
+
+
+test("homepage product posters sit below DOSH, product orders are direct WhatsApp links, and enquiry fields show required markers", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [home, astro, js] = await Promise.all(["index.html","src/pages/index.astro","app.js"].map(path => readFile(new URL("../"+path, import.meta.url),"utf8")));
+  for (const page of [home, astro]) {
+    const products = page.slice(page.indexOf('<div class="product-grid">'), page.indexOf('<section class="distribution-section"'));
+    assert.ok(products.indexOf('data-product-name="DOSH"') < products.indexOf('class="promo-gallery"'));
+    assert.ok(products.indexOf('class="promo-gallery"') < products.indexOf('data-product-name="Zuri Beauty Soap"'));
+    assert.equal((products.match(/data-order-product=/g)||[]).length,2);
+    assert.match(products,/data-order-product="DOSH"[^>]*href="https:\/\/wa\.me\/25764220115\?text=/);
+    assert.match(products,/data-order-product="Zuri Beauty Soap"[^>]*href="https:\/\/wa\.me\/25764220115\?text=/);
+    assert.doesNotMatch(page,/class="distribution-points"/);
+    const form=page.slice(page.indexOf('<form id="distributor-form"'),page.indexOf('</form>'));
+    for(const id of ["dist-product","dist-name","dist-town","dist-phone"]) assert.match(form,new RegExp('for="'+id+'"[^>]*>[\\s\\S]*?\\*'));
+    assert.match(form,/legend[^>]*>[^<]*\\*/);
+    assert.match(form,/role="alert"/);
+    assert.match(form,/required-fields-message/);
+    assert.doesNotMatch(form,/Commerçants|Distributeurs/);
+    assert.match(page,/class="hero-intro"[^>]*data-i18n="t181"/);
+    assert.match(page,/href="#footer-contact"[^>]*>[\\s\\S]*?data-i18n="t005"/);
+    assert.match(page,/class="whatsapp-float"[^>]*href="https:\/\/wa\.me\/25764220115\?text=/);
+  }
+  assert.match(js,/buildProductEnquiryMessage\(name, size, language\)/);
+  assert.match(js,/setCustomValidity|reportValidity/);
+  assert.match(js,/requiredFieldsMessage/);
+  assert.match(js,/whatsappGreeting/);
+});
