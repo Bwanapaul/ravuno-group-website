@@ -28,9 +28,20 @@ export function buildOrderMessage(items, language = "fr") {
   return [heading, ...lines, ending].join("\n");
 }
 export function buildDistributorMessage(fields, language = "fr") {
-  const heading = translations[language].whatsappDistributorHeading;
-  const labels = translations[language].distributorFieldLabels;
-  return [heading, `${labels[0]}: ${fields.name}`, `${labels[1]}: ${fields.town}`, `${labels[2]}: ${fields.phone}`, `${labels[3]}: ${fields.volume}`].join("\n");
+  const dictionary = translations[language];
+  const labels = dictionary.distributorFieldLabels;
+  const role = fields.contactType === "distributor" ? dictionary.distributorRoleLabels[1] : dictionary.distributorRoleLabels[0];
+  const product = fields.product === "both" ? dictionary.productBoth : fields.product;
+  const lines = [
+    dictionary.whatsappDistributorHeading,
+    `${labels[0]}: ${role}`,
+    `${labels[1]}: ${product}`,
+    `${labels[2]}: ${fields.name}`,
+    `${labels[3]}: ${fields.town}`,
+    `${labels[4]}: ${fields.phone}`
+  ];
+  if (String(fields.volume ?? "").trim()) lines.push(`${labels[5]}: ${fields.volume}`);
+  return lines.join("\n");
 }
 if (typeof document !== "undefined") {
   const navigationType = performance.getEntriesByType?.("navigation")?.[0]?.type || "navigate";
