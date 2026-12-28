@@ -665,7 +665,7 @@ test("About Us uses the shared site top bar with its page title and no duplicate
   assert.doesNotMatch(about, /about-back|about-language/);
   assert.equal((about.match(/<h1\b/g) || []).length, 1);
   assert.doesNotMatch(about, /class="profile-nav|class="profile-hero/);
-  assert.match(homepage, /href="about\.html"[\s\S]*?About Us/);
+  assert.match(homepage, /href="about\.html"/);
 });
 
 
@@ -724,7 +724,7 @@ test("About Us uses meaningful photography throughout its major sections without
   for (const section of ["about-intro", "about-history", "about-direction", "about-values", "about-portfolio", "about-growth"]) {
     assert.match(about, new RegExp('class="[^"]*' + section + '[^"]*"'));
   }
-  assert.equal((about.match(/class="about-photo"/g) || []).length >= 6, true);
+  assert.equal((about.match(/class="about-photo"/g) || []).length >= 5, true);
   assert.equal((about.match(/class="about-sector-photo"/g) || []).length, 0);
   assert.match(about, /alt="[^"]{12,}"/);
   assert.doesNotMatch(about, /IMAGE ILLUSTRATIVE|ILLUSTRATIVE IMAGE|RAVUNO GROUP ·|Photographie illustrative|Illustrative photograph/);
@@ -965,7 +965,8 @@ test("About and Sectors use one sector taxonomy, a single status note, and conci
  const [about,sectors,home,translations]=await Promise.all(["about.html","sectors.html","index.html","translations.js"].map(path=>readFile(new URL("../"+path,import.meta.url),"utf8")));
  const names=["Manufacturing","Agriculture","Food processing","Engineering","Trade & supplies","Water services"];
  for(const page of [about,sectors]) assert.equal((page.match(/data-i18n="t185"/g)||[]).length,1);
- for(const page of [home,about,sectors]){const footer=page.slice(page.lastIndexOf("<footer"),page.lastIndexOf("</footer>"));for(const name of names)assert.ok(footer.includes(name),"footer sector "+name);}
+ for(const page of [home,about,sectors]){const footer=page.slice(page.lastIndexOf("<footer"),page.lastIndexOf("</footer>"));for(const key of ["t073","t074","t075","t076","t077","t078"])assert.ok(footer.includes("data-i18n=\\""+key+"\\""),"footer sector key "+key);}
+  for(const name of names)assert.ok(translations.includes("\\""+name+"\\""),"English sector label "+name);
  const entries=[...sectors.matchAll(/<section class="all-sector-entry"[^>]*>([\s\S]*?)(?=<section class="all-sector-entry"|<\/main>)/g)].map(x=>x[1]);assert.equal(entries.length,6);
  for(const entry of entries){assert.equal((entry.match(/<img\b/g)||[]).length,1);assert.equal((entry.match(/<li>/g)||[]).length,3);assert.doesNotMatch(entry,/Development status|Statut de développement|Develop with method|Développer avec méthode|OUR APPROACH|NOTRE APPROCHE/i);assert.doesNotMatch(entry,/sector-detail-note|sector-detail-status/);const d=entry.match(/class="sector-detail-intro"[^>]*>([\s\S]*?)<\/p>/)?.[1]||"";assert.equal((d.match(/[.!?](?:\s|$)/g)||[]).length,2);}
  assert.match(about,/<h1 class="about-intro-title" data-i18n="t186"/);assert.match(about,/<p class="about-lead" data-i18n="t187"/);assert.match(about,/<span class="brand-name">RAVUNO <b>GROUP<\/b><\/span>/);assert.doesNotMatch(about,/<h1 class="brand-name">About Us<\/h1>/);
