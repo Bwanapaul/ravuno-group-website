@@ -86,11 +86,13 @@ test("homepage uses meaningful inline SVG icons and an accessible primary naviga
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /<nav[\s\S]*aria-label=/i);
   assert.match(html, /<svg[\s\S]*viewBox=/i);
-  assert.match(html, /aria-label="WhatsApp"/i);
-  assert.match(html, /aria-label="Location"/i);
-  assert.match(html, /aria-label="Email"/i);
-  assert.match(html, /aria-label="Phone"/i);
-  assert.match(html, /class="contact-links"/i);
+  assert.match(html, /<symbol id="icon-whatsapp"/i);
+  assert.match(html, /<symbol id="icon-phone"/i);
+  assert.match(html, /<symbol id="icon-mail"/i);
+  assert.match(html, /<nav class="drawer-links" aria-label="Navigation principale">/i);
+  assert.match(html, /<a class="contact-method" href="https:\/\/wa\.me\/25764220115"/i);
+  assert.match(html, /<a class="contact-method" href="tel:\+25764220115"/i);
+  assert.match(html, /<a class="contact-method" href="mailto:info@ravunogroup\.com"/i);
 });
 
 test("visual system defines restrained charcoal, pure white, blue and limited gold surfaces", async () => {
@@ -325,8 +327,10 @@ test("contact section is a sapphire-blue inset panel with four rounded corners",
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(html, /<section class="contact-section" id="contact">/);
-  assert.match(css, /\.contact-section\{[^}]*background:#2856a5[^}]*border-radius:48px[^}]*margin:0 clamp\(16px,3vw,44px\)/s);
+  assert.match(html, /<section class="contact-section contact-hero" id="contact" aria-labelledby="contact-title">/);
+  assert.match(css, /\.contact-hero h2\{[^}]*color:#142d70/s);
+  assert.match(css, /\.contact-method\{[^}]*color:#142d70/s);
+  assert.match(css, /\.contact-method svg\{[^}]*color:currentColor/s);
 });
 
 test("navigation drawer uses a soft translucent muted-blue surface with white text and an SVG icon for every destination", async () => {
