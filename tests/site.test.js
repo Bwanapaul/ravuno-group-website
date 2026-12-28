@@ -804,7 +804,7 @@ test("DOSH distribution section keeps its enquiry form and uses a readable, imag
     assert.match(section, /Send via WhatsApp/);
   }
   assert.match(css, /\.distribution-copy::before/);
-  assert.match(css, /\.distribution-copy::after/);
+  assert.match(css, /\.distribution-section::after/);
   assert.match(css, /\.distribution-form input\{[^}]*background:#f1f6fc!important/s);
   assert.match(css, /\.distribution-form input:focus\{[^}]*outline/s);
   assert.match(css, /\.distribution-form \.form-submit\{[^}]*background:#064fa8/s);
