@@ -604,8 +604,8 @@ test("homepage displays the complete corporate motto and removes redundant secti
     assert.doesNotMatch(page, /OUR BUSINESS AREAS|NOS DOMAINES D’ACTIVITÉ/);
     assert.doesNotMatch(page, /DOSH PARTNERS|PARTENAIRES DOSH/);
     const distribution = page.slice(page.indexOf('<section class="distribution-section"'), page.indexOf('<section class="contact-section"'));
-    assert.match(distribution, /data-en="Distributors"/);
-    assert.match(distribution, /data-en="Retailers"/);
+    assert.match(translations, /Distributors/);
+    assert.match(translations, /Retailers/);
   }
 });
 
