@@ -973,3 +973,41 @@ test("About and Sectors use one sector taxonomy, a single status note, and conci
  assert.match(about,/<h1 class="about-intro-title" data-i18n="t186"/);assert.match(about,/<p class="about-lead" data-i18n="t187"/);assert.match(about,/<span class="brand-name">RAVUNO <b>GROUP<\/b><\/span>/);assert.doesNotMatch(about,/<h1 class="brand-name">About Us<\/h1>/);
  for(const lang of ["fr","en"]){const st=translations.indexOf('"'+lang+'": {'),en=lang==="fr"?translations.indexOf('"en": {',st):translations.lastIndexOf("\n  }\n};");const block=translations.slice(st,en);for(const key of ["t185","t186","t187"])assert.match(block,new RegExp('"'+key+'"'));}
 });
+
+
+test("distributor enquiry requires role, product, name, town and phone; volume is optional", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [home, astro, js] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8"),
+    readFile(new URL("../app.js", import.meta.url), "utf8")
+  ]);
+  for (const page of [home, astro]) {
+    const form = page.slice(page.indexOf('<form id="distributor-form"'), page.indexOf('</form>'));
+    assert.match(form, /type="radio"[^>]*name="contactType"[^>]*required/);
+    assert.match(form, /name="product"[^>]*required/);
+    for (const field of ["dist-name", "dist-town", "dist-phone"]) assert.match(form, new RegExp('id="' + field + '"[^>]*required'));
+    assert.match(form, /id="dist-phone"[^>]*type="tel"[^>]*inputmode="tel"/);
+    assert.match(form, /id="dist-volume"[^>]*type="number"[^>]*inputmode="numeric"/);
+    assert.doesNotMatch(form, /id="dist-volume"[^>]*required/);
+  }
+  assert.match(js, /fields\.contactType/);
+  assert.match(js, /fields\.product/);
+  assert.match(js, /fields\.volume/);
+  assert.match(js, /buildDistributorMessage\(fields, language\)/);
+});
+
+test("home, About and Sectors publish page-specific Open Graph metadata and a favicon", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const path of ["index.html", "about.html", "sectors.html"]) {
+    const page = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    assert.match(page, /<title[^>]*>[^<]+<\/title>/);
+    assert.match(page, /name="description"[^>]*content="[^"]+"/);
+    assert.match(page, /property="og:title"/);
+    assert.match(page, /property="og:description"/);
+    assert.match(page, /property="og:image"/);
+    assert.match(page, /property="og:type"/);
+    assert.match(page, /name="twitter:card"/);
+    assert.match(page, /rel="icon"[^>]*href="\/favicon\.svg"/);
+  }
+});
