@@ -744,3 +744,17 @@ test("all main pages share a complete, accessible corporate footer with clear co
   assert.match(css, /\.site-footer-expanded \.footer-whatsapp-icon[\s\S]*?color:#fff/);
   assert.match(css, /\.site-footer-expanded \.footer-location-icon[\s\S]*?color:#fff/);
 });
+
+
+test("footer contact email and WhatsApp number stay on one line on narrow screens", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const footer = html.slice(html.lastIndexOf('<footer'), html.lastIndexOf('</footer>'));
+  assert.match(footer, /info@ravunogroup\.com/);
+  assert.match(footer, /\+257 64220115/);
+  assert.match(css, /\.site-footer-expanded \.footer-contact-link[^}]*flex-wrap:nowrap/s);
+  assert.match(css, /\.site-footer-expanded \.footer-contact-link span[^}]*white-space:nowrap/s);
+  assert.match(css, /\.site-footer-expanded \.footer-contact-link[^}]*min-width:0/s);
+  assert.match(css, /@media\s*\(max-width:\s*360px\)[\s\S]*footer-contact-link span[^}]*font-size:\s*10px/s);
+});
