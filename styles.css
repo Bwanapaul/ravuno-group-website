@@ -4723,3 +4723,70 @@ body:not(.ravuno-profile-page) .hero-bottomline{display:none!important}
 .all-sectors-page .sector-detail-content li+li{margin-top:8px}
 .all-sectors-page .sector-detail-status,.all-sectors-page .sector-detail-note{display:none!important}
 @media(max-width:760px){.about-page .about-intro-content{gap:12px}.about-page .about-intro-title{font-size:34px}.about-page .about-lead{font-size:16px;line-height:1.6}.about-page .about-status-note,.all-sectors-page .sector-status-note{font-size:13px;padding:10px 12px}.all-sectors-page .sector-detail-content{padding:20px 20px 40px}.all-sectors-page .sector-detail-content ul{padding-left:20px}}
+
+
+/* Launch enquiry form: accessible required choice pills and product selector. */
+.distribution-form .form-choice-group{
+  grid-column:1/-1;
+  min-width:0;
+  margin:4px 0 8px;
+  padding:0;
+  border:0;
+}
+.distribution-form .form-choice-group legend{
+  margin:0 0 10px;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:700;
+}
+.distribution-form .form-choice-pills{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.distribution-form .form-choice-pill{
+  position:relative;
+  display:flex;
+  min-height:46px;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  padding:0 12px;
+  border:1px solid var(--line);
+  background:var(--surface-alt);
+  color:var(--navy);
+  cursor:pointer;
+}
+.distribution-form .form-choice-pill input{
+  position:absolute;
+  width:1px;
+  height:1px;
+  opacity:0;
+}
+.distribution-form .form-choice-pill:has(input:checked){
+  border-color:var(--navy);
+  background:#e9eef8;
+  box-shadow:inset 0 0 0 1px var(--navy);
+}
+.distribution-form .form-choice-pill:has(input:focus-visible){
+  outline:3px solid rgba(20,43,111,.22);
+  outline-offset:2px;
+}
+.distribution-form select{
+  width:100%;
+  min-height:46px;
+  padding:0 12px;
+  border:1px solid var(--line);
+  border-radius:0;
+  background:var(--surface-alt);
+  color:var(--body-text);
+  font:inherit;
+}
+.distribution-form select:focus{
+  border-color:var(--navy);
+  outline:2px solid rgba(20,43,111,.14);
+}
+@media(max-width:760px){
+  .distribution-form .form-choice-pills{gap:8px}
+  .distribution-form .form-choice-pill{min-height:48px}
+}
