@@ -113,10 +113,10 @@ test("homepage uses meaningful inline SVG icons and an accessible primary naviga
 test("visual system defines restrained charcoal, pure white, blue and limited gold surfaces", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /--charcoal:\s*#20252b/i);
+  assert.match(css, /--body-text:\s*#1f2937/i);
   assert.match(css, /--white:\s*#ffffff/i);
-  assert.match(css, /--blue:\s*#(?:0c2078|142d70)/i);
-  assert.match(css, /--gold:\s*#c[0-9a-f]{5}/i);
+  assert.match(css, /--navy:\s*#142b6f/i);
+  assert.match(css, /--gold:\s*#d4a537/i);
   assert.match(css, /\.hero\{/);
   assert.match(css, /\.distribution/);
 });
@@ -124,9 +124,9 @@ test("visual system defines restrained charcoal, pure white, blue and limited go
 test("mobile navigation remains visible and blue accents are used beyond navy", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /--blue-sky:\s*#9ed4ef/i);
-  assert.match(css, /--blue-ice:\s*#e8f3fb/i);
-  assert.match(css, /--blue-cobalt:\s*#2856a5/i);
+  assert.match(css, /--surface-alt:\s*#f4f7fb/i);
+  assert.match(css, /--whatsapp-green:\s*#0b6b5b/i);
+  assert.match(css, /--body-text:\s*#1f2937/i);
   assert.match(css, /\.primary-navigation\{order:3;[^}]*overflow-x:auto/s);
   assert.match(css, /background:var\(--blue-mist\)/);
 });
@@ -229,8 +229,8 @@ test("header collapses on downward scroll and returns on upward scroll", async (
 test("high-contrast design tokens protect small text and key controls", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /--gold-text:\s*#80611f/i);
-  assert.match(css, /--blue-strong:\s*#23458f/i);
+  assert.match(css, /--gold-text:\s*var\(--gold\)/i);
+  assert.match(css, /--blue-strong:\s*var\(--navy\)/i);
   assert.match(css, /background:#0b6b5f/i);
   assert.match(css, /scroll-padding-top:96px/i);
   assert.match(css, /env\(safe-area-inset-bottom\)/i);
@@ -279,8 +279,8 @@ test("primary mobile controls meet the 44-pixel touch-target baseline", async ()
 test("gold display accents and secondary labels remain legible on their actual surfaces", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.hero h1 em,.distribution-copy h2 em\{color:var\(--gold-text\)\}/i);
-  assert.match(css, /\.intro-section \.intro-content h2 em\{color:#f0d9a5\}/i);
+  assert.match(css, /\.hero h1 em,\.distribution-copy h2 em\{color:inherit!important\}/i);
+  assert.match(css, /\.intro-section \.intro-content h2 em\{color:inherit!important\}/i);
   assert.match(css, /\.hero-art-caption\{color:#59636f\}/i);
   assert.match(css, /\.product-visual-label\{opacity:1\}/i);
   assert.match(css, /\.distribution-form input\{border-bottom-color:#7f8da0\}/i);
@@ -585,7 +585,7 @@ test("sector cards use warm ivory, stable interaction states, and user-controlle
     assert.doesNotMatch(page, /FAITES DÉFILER POUR EXPLORER|SCROLL TO EXPLORE|data-sector-prev|data-sector-next|sector-development-note/);
     assert.match(page, /class="sector-card-focus"/);
   }
-  assert.match(css, /\.sector-card\{[\s\S]*?background:#f3efe6/i);
+  assert.match(css, /\.sector-card\{[\s\S]*?background:var\(--surface-alt\)!important/i);
   assert.match(css, /\.sector-card\{[^}]*min-height:410px/i);
   assert.match(css, /\.sector-card:focus-visible/);
   assert.match(css, /-webkit-tap-highlight-color:transparent/);
@@ -639,9 +639,9 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   assert.match(html, /rel="preload" as="image" href="\/file_00000000db54921183a967b781807ccb\.png" fetchpriority="high"/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-image:[\s\S]*?url\(["']\/file_00000000db54921183a967b781807ccb\.png["']\)/);
   assert.match(hero, /<span class="hero-brand">RAVUNO GROUP\.<\/span>/);
-  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 \.hero-brand\{[^}]*color:#d8b46a/);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 \.hero-brand\{[^}]*color:inherit!important/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?padding:clamp\(76px,9vw,112px\)/);
-  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 em\{color:#e5edf8/);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 em\{color:inherit!important/);
   assert.match(css, /@media\(max-width:760px\)[\s\S]*?body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-position:56% center/);
 });
 
@@ -823,9 +823,9 @@ test("DOSH distribution section keeps its enquiry form and uses a readable, imag
   }
   assert.match(css, /\.distribution-copy::before/);
   assert.match(css, /\.distribution-section::after/);
-  assert.match(css, /\.distribution-form input\{[^}]*background:#f1f6fc!important/s);
+  assert.match(css, /\.distribution-form input\{[^}]*background:var\(--surface-alt\)!important/s);
   assert.match(css, /\.distribution-form input:focus\{[^}]*outline/s);
-  assert.match(css, /\.distribution-form \.form-submit\{[^}]*background:#064fa8/s);
+  assert.match(css, /\.distribution-form \.form-submit\{[^}]*background:var\(--whatsapp-green\)/s);
   assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.distribution-content\{[^}]*grid-template-columns:1fr/s);
 });
 
@@ -892,4 +892,30 @@ test("mobile layout fixes preserve 20px sector gutters, hide floating WhatsApp o
   assert.match(css, /\.all-sectors-page \.sector-detail-note\s*\{[^}]*margin:\s*0/s);
   assert.match(sectors, /class="all-sector-entry"/);
   assert.match(home, /id="distributor-form"/);
+});
+
+
+test("all pages use the shared RAVUNO design tokens and mobile type scale", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [css, home, about, sectors] = await Promise.all([
+    readFile(new URL("../styles.css", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../about.html", import.meta.url), "utf8"),
+    readFile(new URL("../sectors.html", import.meta.url), "utf8")
+  ]);
+  assert.match(css, /--navy:\\s*#142b6f/i);
+  assert.match(css, /--gold:\\s*#d4a537/i);
+  assert.match(css, /--surface:\\s*#ffffff/i);
+  assert.match(css, /--surface-alt:\\s*#f4f7fb/i);
+  assert.match(css, /--body-text:\\s*#1f2937/i);
+  assert.match(css, /--whatsapp-green:\\s*#0b6b5b/i);
+  assert.match(css, /\.site-header\\s*\\{[^}]*background:var\\(--navy\\)/s);
+  assert.match(css, /\.site-footer\\.site-footer-expanded\\s*\\{[^}]*background:var\\(--navy\\)/s);
+  assert.match(css, /@media\\s*\\(max-width:\\s*760px\\)[\\s\\S]*?h1[^}]*font-size:34px/i);
+  assert.match(css, /@media\\s*\\(max-width:\\s*760px\\)[\\s\\S]*?h2[^}]*font-size:26px/i);
+  assert.match(css, /@media\\s*\\(max-width:\\s*760px\\)[\\s\\S]*?body[^}]*font-size:16px/i);
+  assert.match(css, /\\.eyebrow,\\s*\\.overline,\\s*\\.section-label\\s*\\{[^}]*display:none/i);
+  assert.match(css, /\\.product-order-button\\s*\\{[^}]*background:var\\(--whatsapp-green\\)/s);
+  assert.match(css, /\\.distribution-form \\.form-submit\\s*\\{[^}]*background:var\\(--whatsapp-green\\)/s);
+  for (const page of [home, about, sectors]) assert.match(page, /href="styles\\.css(?:\\?[^"]*)?"/i);
 });
