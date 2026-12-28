@@ -4294,6 +4294,8 @@ body.all-sectors-page{
 @media(max-width:760px){
   .all-sectors-page .sector-detail-content{
     padding:24px 20px!important;
+    padding-left:20px!important;
+    padding-right:20px!important;
   }
   .all-sectors-page .sector-detail-content>div{
     min-width:0;
