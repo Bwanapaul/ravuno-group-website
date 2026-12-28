@@ -450,19 +450,21 @@ test("RAVUNO logo replaces the header and footer monograms and Zuri is an additi
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
   assert.match(products, /Zuri Beauty Soap/);
   assert.match(products, /data-size-fr="125 g"/);
-  assert.equal((products.match(/data-order-product=/g) || []).length, 9);
+  assert.equal((products.match(/data-order-product=/g) || []).length, 2);
 });
 
-test("uploaded DOSH and A-Posh product images appear in the product range without replacing existing products", async () => {
+test("promotional posters are moved to a compact tap-to-open gallery outside the product cards", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
-  for (const filename of ["IMG-20261223-WA0058.jpg","IMG-20261223-WA0059.jpg","IMG-20261223-WA0060.jpg","IMG-20261223-WA0061.jpg","IMG-20261223-WA0062.jpg"]) {
-    assert.ok(products.includes(filename), filename + " should be displayed in the product range");
-  }
-  for (const name of ["DOSH 600 g","Carton DOSH","A-Posh"]) assert.ok(products.includes(name), name + " product label should be present");
-  for (const existing of ["DOSH 1 kg","DOSH 800 g","Zuri Beauty Soap"]) assert.ok(products.includes(existing), existing + " must remain visible");
-  assert.equal((products.match(/data-order-product=/g) || []).length, 9);
+  assert.match(products, /IMG-20261223-WA0061\.jpg/);
+  assert.match(products, /IMG-20261223-WA0062\.jpg/);
+  assert.match(products, /data-promo-open/);
+  assert.match(products, /<dialog[^>]*data-promo-dialog/);
+  assert.match(products, /data-promo-close/);
+  const cards = products.slice(0, products.indexOf('class="promo-gallery"'));
+  assert.doesNotMatch(cards, /IMG-20261223-WA0061\.jpg|IMG-20261223-WA0062\.jpg/);
+  assert.doesNotMatch(products, /A-Posh|Promotional image|Visuel promotionnel/);
 });
 
 test("homepage hero no longer contains animated product photographs", async () => {
@@ -479,8 +481,8 @@ test("all product enquiry actions share one WhatsApp button implementation", asy
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
-  assert.equal((products.match(/data-order-product=/g) || []).length, 9);
-  assert.equal((products.match(/class="product-order-button"/g) || []).length, 9);
+  assert.equal((products.match(/data-order-product=/g) || []).length, 2);
+  assert.equal((products.match(/class="product-order-button"/g) || []).length, 2);
   assert.doesNotMatch(products, /<a class="product-order-button"/);
   assert.match(css, /\.product-order-button\{[^}]*background:#0b6b5f/s);
   assert.match(css, /\.product-order-button\{[^}]*width:100%/s);
@@ -498,7 +500,7 @@ test("catalogue product order buttons retain their shared WhatsApp styling", asy
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
-  assert.equal((products.match(/data-order-product=/g) || []).length, 9);
+  assert.equal((products.match(/data-order-product=/g) || []).length, 2);
   assert.match(css, /\.product-order-button\{[^}]*width:100%/s);
   assert.match(css, /\.product-order-button\{[^}]*height:48px/);
   assert.match(css, /\.product-order-button\{[^}]*background:#0b6b5f/s);
