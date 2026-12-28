@@ -870,3 +870,26 @@ test("French and English use one central translation dictionary with persistent,
   assert.match(translations, /Mission/);
   assert.match(home, /data-en-label|data-i18n/);
 });
+
+
+test("mobile layout fixes preserve 20px sector gutters, hide floating WhatsApp over the form, and keep the menu usable", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [css, js, sectors, home] = await Promise.all([
+    readFile(new URL("../styles.css", import.meta.url), "utf8"),
+    readFile(new URL("../app.js", import.meta.url), "utf8"),
+    readFile(new URL("../sectors.html", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8")
+  ]);
+  assert.match(css, /\.all-sectors-page \.sector-detail-content\s*\{[^}]*padding-left:\s*20px/s);
+  assert.match(css, /\.all-sectors-page \.sector-detail-content ul\s*\{[^}]*padding-left:\s*20px/s);
+  assert.match(css, /\.whatsapp-float\.is-hidden\s*\{/);
+  assert.match(js, /new IntersectionObserver[\s\S]*?distributorForm/);
+  assert.match(css, /\.hero-actions\s*\{[^}]*flex-direction:\s*column/s);
+  assert.match(css, /\.hero-actions\s*>\s*a\s*\{[^}]*width:\s*100%/s);
+  assert.match(css, /\.navigation-drawer\s*\{[^}]*background:\s*#142d70/s);
+  assert.match(js, /menuIcon\.innerHTML\s*=\s*open\s*\?/);
+  assert.match(js, /drawer\?\.querySelectorAll\("a"\)/);
+  assert.match(css, /\.all-sectors-page \.sector-detail-note\s*\{[^}]*margin:\s*0/s);
+  assert.match(sectors, /class="all-sector-entry"/);
+  assert.match(home, /id="distributor-form"/);
+});
