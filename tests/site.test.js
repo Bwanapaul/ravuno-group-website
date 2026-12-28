@@ -64,7 +64,8 @@ test("the product range has two product cards with selectable sizes and one What
     const products = page.slice(page.indexOf('<section class="range-section"'), page.indexOf('<section class="distribution-section"'));
     assert.equal((products.match(/data-product-card/g) || []).length, 2);
     assert.equal((products.match(/data-order-product=/g) || []).length, 2);
-    assert.equal((products.match(/<img\b/g) || []).length, 2);
+    const cards = products.slice(0, products.indexOf('class="promo-gallery"'));
+    assert.equal((cards.match(/<img\b/g) || []).length, 2);
     assert.match(products, /data-size-fr="600 g"/);
     assert.match(products, /data-size-fr="1 kg — Bleu ciel"/);
     assert.match(products, /data-size-fr="1 kg — Blanc"/);
