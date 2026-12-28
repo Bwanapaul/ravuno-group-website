@@ -1912,18 +1912,6 @@ button{
   background:linear-gradient(180deg,rgba(15,38,75,.10),rgba(15,38,75,.24));
   pointer-events:none;
 }
-.sector-card-image-label{
-  position:absolute;
-  z-index:1;
-  top:14px;
-  left:16px;
-  padding:7px 9px;
-  background:rgba(20,45,112,.82);
-  color:#fff;
-  font-size:8px;
-  font-weight:700;
-  letter-spacing:.12em;
-}
 .sector-card-copy{
   display:flex;
   flex:1;
@@ -1988,18 +1976,6 @@ button{
   background:rgba(239,245,252,.92);
   color:#173765;
 }
-.sector-visual-credit{
-  position:absolute;
-  z-index:1;
-  right:22px;
-  bottom:18px;
-  max-width:calc(100% - 44px);
-  padding:7px 10px;
-  background:rgba(12,29,63,.72);
-  color:#fff;
-  font-size:9px;
-  letter-spacing:.04em;
-}
 @media(max-width:760px){
   .sector-card-media{height:158px}
   .sector-card-copy{padding:18px 22px 23px}
@@ -2007,7 +1983,6 @@ button{
   .sector-detail-hero::before{
     background:linear-gradient(0deg,rgba(12,29,63,.92) 0%,rgba(12,29,63,.70) 58%,rgba(12,29,63,.25) 100%);
   }
-  .sector-visual-credit{right:12px;bottom:12px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){
   .sector-card{transition:none!important}
@@ -2240,26 +2215,11 @@ html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
   font-size:var(--sector-body);
   line-height:1.5;
 }
-.all-sectors-page .sector-visual-credit{
-  right:auto;
-  bottom:16px;
-  left:16px;
-  max-width:calc(52% - 32px);
-  padding:7px 10px;
-  background:rgba(12,29,63,.78);
-  color:#fff;
-  font-size:10px;
-  line-height:1.4;
-}
 .all-sectors-page .all-sector-entry:nth-of-type(even) .sector-detail-image{
   grid-column:1;
 }
 .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-image{
   grid-column:2;
-}
-.all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-visual-credit{
-  right:16px;
-  left:auto;
 }
 .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.overline,
 .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-hero>.sector-detail-status,
@@ -2325,16 +2285,6 @@ html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
     margin-top:12px;
     padding-bottom:0;
     font-size:1rem;
-  }
-  .all-sectors-page .sector-visual-credit,
-  .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-visual-credit{
-    right:12px;
-    bottom:auto;
-    left:12px;
-    top:220px;
-    width:max-content;
-    max-width:calc(100% - 24px);
-    font-size:9px;
   }
 }
 @media(prefers-reduced-motion:reduce){
@@ -2530,13 +2480,6 @@ html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
   color:#f1f4f8;
   font-size:clamp(16px,1.7vw,19px);
   line-height:1.65;
-}
-.all-sectors-page .sector-visual-credit{
-  z-index:2;
-  right:16px;
-  bottom:14px;
-  left:auto;
-  max-width:calc(100% - 32px);
 }
 .all-sectors-page .all-sector-entry:nth-of-type(odd) .sector-detail-image,
 .all-sectors-page .all-sector-entry:nth-of-type(even) .sector-detail-image{
@@ -2734,17 +2677,6 @@ body.all-sectors-page{
     display:none!important;
     content:none!important;
   }
-  .all-sectors-page .sector-visual-credit{
-    z-index:2;
-    top:auto!important;
-    right:12px!important;
-    bottom:12px!important;
-    left:12px!important;
-    width:max-content;
-    max-width:calc(100% - 24px);
-    background:rgba(12,29,63,.82);
-    color:#fff;
-  }
   .all-sectors-page .sector-detail-hero>.overline,
   .all-sectors-page .sector-detail-hero>.sector-detail-status,
   .all-sectors-page .sector-detail-hero>h2,
@@ -2933,19 +2865,6 @@ html,body{max-width:100%;overflow-x:clip}
   max-width:100%;
   object-fit:cover;
   object-position:var(--sector-image-position,center);
-}
-.all-sectors-page .sector-visual-credit{
-  position:absolute;
-  left:14px;
-  bottom:12px;
-  z-index:1;
-  max-width:calc(100% - 28px);
-  padding:5px 8px;
-  border-radius:4px;
-  background:rgba(7,28,55,.68);
-  color:#fff;
-  font-size:9px;
-  line-height:1.35;
 }
 .all-sectors-page .sector-copy{min-width:0;max-width:540px}
 .all-sectors-page .sector-copy .overline{margin:0 0 14px;color:var(--sector-blue-royal);font-size:10px}
