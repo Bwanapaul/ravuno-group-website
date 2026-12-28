@@ -696,3 +696,20 @@ test("sector page omits redundant group overlines and uses compact vertical spac
   assert.match(css, /\.all-sectors-page \.sector-detail-content\s*\{[^}]*padding:24px/);
   assert.match(css, /\.all-sectors-page \.sectors-hero\s*\{[^}]*padding:38px/);
 });
+
+
+test("About Us uses meaningful photography throughout its major sections without image-label clutter", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  for (const section of ["about-intro", "about-history", "about-direction", "about-values", "about-portfolio", "about-growth"]) {
+    assert.match(about, new RegExp('class="[^"]*' + section + '[^"]*"'));
+  }
+  assert.equal((about.match(/class="about-photo"/g) || []).length >= 6, true);
+  assert.equal((about.match(/class="about-sector-photo"/g) || []).length, 6);
+  assert.match(about, /alt="[^"]{12,}"/);
+  assert.doesNotMatch(about, /IMAGE ILLUSTRATIVE|ILLUSTRATIVE IMAGE|RAVUNO GROUP ·|Photographie illustrative|Illustrative photograph/);
+  assert.match(css, /\.about-page \.about-intro[\s\S]*?background:/);
+  assert.match(css, /\.about-page \.about-photo/);
+  assert.match(css, /\.about-page \.about-sector-photo/);
+});
