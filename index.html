@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" data-i18n-content="homeDescription" content="RAVUNO GROUP est un groupe privé burundais en développement, avec une ambition industrielle et commerciale à l’échelle africaine.">
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_BI">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" data-i18n-content="homeTitle" content="RAVUNO GROUP — Bâtir l’industrie. Créer des opportunités. Transformer l’Afrique.">
+<meta property="og:description" data-i18n-content="homeDescription" content="RAVUNO GROUP est un groupe privé burundais en développement, avec une ambition industrielle et commerciale à l’échelle africaine.">
+<meta property="og:url" content="https://ravuno-group-review.mutakarodney2.workers.dev/">
+<meta property="og:image" content="https://ravuno-group-review.mutakarodney2.workers.dev/IMG-20261223-WA0037.jpg">
+<meta property="og:image:alt" content="RAVUNO GROUP logo">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-i18n-content="homeTitle" content="RAVUNO GROUP — Bâtir l’industrie. Créer des opportunités. Transformer l’Afrique.">
+<meta name="twitter:description" data-i18n-content="homeDescription" content="RAVUNO GROUP est un groupe privé burundais en développement, avec une ambition industrielle et commerciale à l’échelle africaine.">
+<meta name="twitter:image" content="https://ravuno-group-review.mutakarodney2.workers.dev/IMG-20261223-WA0037.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title data-i18n="homeTitle">RAVUNO GROUP — Building Industries. Creating Opportunities. Transforming Africa.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,10 +138,24 @@
       <div class="distribution-copy"><img class="distribution-photo" width="1200" height="800" src="https://cloveropt.com/use-cases/Beverages_3.webp" alt="Beverage cartons being handled in a distribution warehouse" loading="lazy" decoding="async"><h2 data-i18n="t173">Faisons avancer DOSH, <em>ensemble.</em></h2><p data-i18n="t058">Vous êtes commerçant ou distributeur et souhaitez proposer DOSH dans votre région ? Parlons de votre projet.</p><div class="distribution-points"><span><svg viewBox="0 0 24 24" data-i18n-aria="aria13"><use href="#icon-store"/></svg><span data-i18n="t059">Commerçants</span></span><span><svg viewBox="0 0 24 24" data-i18n-aria="aria14"><use href="#icon-box"/></svg><span data-i18n="t060">Distributeurs</span></span></div></div>
       <form id="distributor-form" class="distribution-form">
         <p class="form-heading" data-i18n="t061">Parlez-nous de votre activité.</p>
-        <label for="dist-name" data-i18n="t062">Nom complet</label><input id="dist-name" name="name" autocomplete="name" required>
-        <label for="dist-town" data-i18n="t063">Ville / localité</label><input id="dist-town" name="town" required>
-        <label for="dist-phone" data-i18n="t064">Téléphone</label><input id="dist-phone" name="phone" type="tel" autocomplete="tel" required>
-        <label for="dist-volume" data-i18n="t065">Cartons par semaine</label><input id="dist-volume" name="volume" type="number" min="1" required>
+        <fieldset class="form-choice-group">
+          <legend data-i18n="formRoleLegend">Vous êtes</legend>
+          <div class="form-choice-pills">
+            <label class="form-choice-pill"><input type="radio" name="contactType" value="merchant" required><span data-i18n="formMerchant">Commerçant</span></label>
+            <label class="form-choice-pill"><input type="radio" name="contactType" value="distributor" required><span data-i18n="formDistributor">Distributeur</span></label>
+          </div>
+        </fieldset>
+        <label for="dist-product" data-i18n="formProductLabel">Produit souhaité</label>
+        <select id="dist-product" name="product" required>
+          <option value="" selected disabled data-i18n="formProductPlaceholder">Choisissez un produit</option>
+          <option value="DOSH">DOSH</option>
+          <option value="Zuri Beauty Soap">Zuri Beauty Soap</option>
+          <option value="both" data-i18n="productBoth">Les deux produits</option>
+        </select>
+        <label for="dist-name" data-i18n="t062">Nom complet</label><input id="dist-name" name="name" type="text" autocomplete="name" required>
+        <label for="dist-town" data-i18n="t063">Ville / localité</label><input id="dist-town" name="town" type="text" autocomplete="address-level2" required>
+        <label for="dist-phone" data-i18n="t064">Téléphone</label><input id="dist-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+        <label for="dist-volume" data-i18n="formVolumeOptional">Cartons souhaités par semaine (facultatif)</label><input id="dist-volume" name="volume" type="number" inputmode="numeric" min="1">
         <button class="button button-light form-submit" type="submit"><span data-i18n="t066">Envoyer sur WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg></button>
         <p class="form-note" data-i18n="t067">Vos coordonnées servent uniquement à répondre à votre demande.</p>
       </form>
