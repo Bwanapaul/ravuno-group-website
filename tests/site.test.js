@@ -839,3 +839,31 @@ test("promotional posters are moved to a compact tap-to-open gallery outside the
   assert.doesNotMatch(cards, /IMG-20261223-WA0061\.jpg|IMG-20261223-WA0062\.jpg/);
   assert.doesNotMatch(products, /Promotional image|Visuel promotionnel/);
 });
+
+
+test("French and English use one central translation dictionary with persistent, correctly labelled switching", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [translations, js, home, about, sectors, astro] = await Promise.all([
+    readFile(new URL("../translations.js", import.meta.url), "utf8"),
+    readFile(new URL("../app.js", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../about.html", import.meta.url), "utf8"),
+    readFile(new URL("../sectors.html", import.meta.url), "utf8"),
+    readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8")
+  ]);
+  assert.match(translations, /fr:/);
+  assert.match(translations, /en:/);
+  for (const page of [home, about, sectors, astro]) {
+    assert.doesNotMatch(page, /data-fr=|data-en=|data-alt-fr=|data-alt-en=|data-size-fr=|data-size-en=/);
+    assert.match(page, /data-i18n=/);
+  }
+  assert.match(home, /class="language-switch"[^>]*translate="no"/);
+  assert.match(js, /localStorage\.getItem\(["']ravuno-language["']\)/);
+  assert.match(js, /localStorage\.setItem\(["']ravuno-language["']/);
+  assert.match(js, /document\.documentElement\.lang = language/);
+  assert.match(js, /translations\[language\]/);
+  assert.match(translations, /Food processing/);
+  assert.match(translations, /Packaging/);
+  assert.match(translations, /Mission/);
+  assert.match(home, /data-en-label|data-i18n/);
+});
