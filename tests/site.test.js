@@ -66,7 +66,7 @@ test("the product range has two product cards with selectable sizes and one What
     assert.equal((products.match(/data-product-card/g) || []).length, 2);
     assert.equal((products.match(/data-order-product=/g) || []).length, 2);
     const cards = products.slice(0, products.indexOf('class="promo-gallery"'));
-    assert.equal((cards.match(/<img\b/g) || []).length, 2);
+    assert.equal((cards.match(/<img\b/g) || []).length, 1);
     assert.match(products, /data-size-fr="600 g"/);
     assert.match(products, /data-size-fr="1 kg — Bleu ciel"/);
     assert.match(products, /data-size-fr="1 kg — Blanc"/);
@@ -159,7 +159,7 @@ test("WhatsApp is a green floating action at the lower-right, not in the header"
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(html, /class="whatsapp-float"/);
-  assert.match(html, /href="https:\/\/wa\.me\/25764220115"/);
+  assert.match(html, /href="https:\/\/wa\.me\/25764220115\?text=/);
   assert.match(css, /\.whatsapp-float/);
   assert.match(css, /position:fixed/);
   assert.match(css, /background:#(?:075e54|25d366|128c7e)/i);
