@@ -758,3 +758,16 @@ test("footer contact email and WhatsApp number stay on one line on narrow screen
   assert.match(css, /\.site-footer-expanded \.footer-contact-link[^}]*min-width:0/s);
   assert.match(css, /@media\s*\(max-width:\s*360px\)[\s\S]*footer-contact-link span[^}]*font-size:\s*10px/s);
 });
+
+
+test("sector photography uses a consistent responsive grid and balanced long headings", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.equal((home.match(/class="sector-card"/g) || []).length, 6);
+  assert.match(css, /\.corporate-sector-grid\s*\{[^}]*display:grid/s);
+  assert.match(css, /\.sector-card-media\s*\{[^}]*aspect-ratio:16\s*\/\s*10/s);
+  assert.match(css, /\.sector-card h3\s*\{[^}]*min-height:3\.75em/s);
+  assert.match(css, /\.sector-card h3\s*\{[^}]*overflow-wrap:normal/s);
+  assert.match(css, /@media\s*\(max-width:\s*767px\)[\s\S]*\.corporate-sector-grid\s*\{[^}]*grid-template-columns:1fr/s);
+});
