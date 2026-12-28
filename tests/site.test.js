@@ -323,17 +323,15 @@ test("hero removes the eyebrow and places the headline first with compact spacin
   assert.match(css, /\.hero-copy\s*\{[^}]*padding-top:\s*0/s);
 });
 
-test("contact section is a sapphire-blue inset panel with four rounded corners", async () => {
+test("homepage contact details are consolidated in the footer, not a separate hero panel", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(html, /<section class="contact-section contact-hero" id="contact" aria-labelledby="contact-title">/);
-  assert.match(css, /\.contact-hero h2\{[^}]*color:#142d70/s);
-  assert.match(css, /\.contact-method\{[^}]*color:#142d70/s);
-  assert.match(css, /\.contact-method svg\{[^}]*color:currentColor/s);
-});
-
-test("navigation drawer uses a soft translucent muted-blue surface with white text and an SVG icon for every destination", async () => {
+  assert.doesNotMatch(html, /class="contact-section contact-hero"/);
+  assert.match(html, /class="footer-column footer-contact-column" id="footer-contact"/);
+  assert.match(html, /href="https:\/\/wa\.me\/25764220115"/);
+  assert.match(html, /href="tel:\+25764220115"/);
+  assert.match(html, /href="mailto:info@ravunogroup\.com"/);
+});test("navigation drawer uses a soft translucent muted-blue surface with white text and an SVG icon for every destination", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
@@ -683,21 +681,15 @@ test("shared footer places About Us and Explore above Contact and Find Us in a t
 });
 
 
-test("contact hero uses one high-contrast navy for its heading, links and icons", async () => {
+test("footer contact icons retain high-contrast white SVG styling", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const contact = html.slice(html.indexOf('<section class="contact-section contact-hero"'), html.indexOf('</main>'));
-  assert.match(contact, /id="contact-title"/);
-  assert.match(css, /\.contact-hero h2\{[^}]*color:#142d70/s);
-  assert.match(css, /\.contact-method\{[^}]*color:#142d70/s);
-  assert.match(css, /\.contact-method svg\{[^}]*color:currentColor/s);
-  assert.match(css, /\.contact-hero h2::first-letter\{color:inherit\}/);
-  assert.doesNotMatch(css, /\.contact-method svg\{[^}]*color:#247fb4/s);
-});
-
-
-test("homepage cards and sector-page photography have no visible illustrative labels or photo credits", async () => {
+  assert.match(html, /footer-whatsapp-mark/);
+  assert.match(html, /footer-line-icon/);
+  assert.match(css, /\.site-footer-expanded \.footer-line-icon,[\s\S]*?color:#fff/);
+  assert.match(css, /\.site-footer-expanded \.footer-whatsapp-mark[\s\S]*?fill:#fff/);
+});test("homepage cards and sector-page photography have no visible illustrative labels or photo credits", async () => {
   const { readFile } = await import("node:fs/promises");
   const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
