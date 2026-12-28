@@ -30,7 +30,7 @@ export function buildOrderMessage(items, language = "fr") {
 export function buildDistributorMessage(fields, language = "fr") {
   const dictionary = translations[language];
   const labels = dictionary.distributorFieldLabels;
-  const role = fields.contactType === "distributor" ? dictionary.distributorRoleLabels[1] : dictionary.distributorRoleLabels[0];
+  const role = fields.contactType === "distributor" ? dictionary.formDistributor : dictionary.formMerchant;
   const product = fields.product === "both" ? dictionary.productBoth : fields.product;
   const lines = [
     dictionary.whatsappDistributorHeading,
