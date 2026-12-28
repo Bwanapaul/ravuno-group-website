@@ -4789,3 +4789,18 @@ button[data-order-product],.hero-actions .whatsapp-button{
   .distribution-copy>p:not(.overline),
   .all-sectors-heading>p:not(.overline){font-size:16px}
 }
+
+
+/* Explicit WhatsApp token aliases for all WhatsApp-only controls. */
+:root{--whatsapp-green:var(--whatsapp)}
+.product-order-button,
+.distribution-form .form-submit{
+  background:var(--whatsapp-green)!important;
+  color:#fff!important;
+}
+.eyebrow,.overline,.section-label{display:none!important}
+@media(max-width:760px){
+  p,li,.body-copy,.hero-intro,.sector-card p,
+  .all-sectors-heading>p:not(.overline),
+  .distribution-copy>p:not(.overline){font-size:16px!important}
+}
