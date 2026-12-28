@@ -223,12 +223,12 @@ const translations = {
     "aria15": "Navigation de pied de page",
     "aria16": "Domaines d’activité",
     "aria17": "Contacter RAVUNO GROUP sur WhatsApp",
-    "aria18": "Navigation entre les secteurs"
-  },,
+    "aria18": "Navigation entre les secteurs",
     "t185": "La fabrication est en cours de développement. L’agriculture, la transformation alimentaire, l’ingénierie, le commerce et les fournitures, ainsi que les services de l’eau sont des projets futurs et ne sont pas encore opérationnels.",
     "t186": "À propos de RAVUNO GROUP",
     "t187": "RAVUNO GROUP est un groupe privé d’origine burundaise qui développe des entreprises et souhaite renforcer la production locale. Son ambition est de créer des opportunités durables au Burundi et au-delà."
-"en": {
+  },
+  "en": {
     "t001": "Skip to main content",
     "t002": "Home",
     "t003": "About Us",

@@ -786,6 +786,7 @@ test("footer contact email and WhatsApp number stay on one line on narrow screen
 test("footer stays compact with concise business-area labels and a strict two-row layout", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const dict = await readFile(new URL("../translations.js", import.meta.url), "utf8");
   for (const file of ["index.html", "about.html", "sectors.html"]) {
     const html = await readFile(new URL("../" + file, import.meta.url), "utf8");
     const footer = html.slice(html.lastIndexOf("<footer"), html.lastIndexOf("</footer>"));
