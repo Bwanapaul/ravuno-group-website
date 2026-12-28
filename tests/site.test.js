@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildWhatsAppUrl, buildOrderMessage, buildDistributorMessage, WHATSAPP_NUMBER } from "../app.js";
+import { buildWhatsAppUrl, buildOrderMessage, buildDistributorMessage, WHATSAPP_NUMBER, getInitialScrollPolicy } from "../app.js";
+
+test("fresh page loads start at the top while hash links and browser history retain their intended position", () => {
+  assert.deepEqual(getInitialScrollPolicy({ navigationType: "navigate" }), { scrollToTop: true, scrollRestoration: "manual" });
+  assert.deepEqual(getInitialScrollPolicy({ navigationType: "reload" }), { scrollToTop: true, scrollRestoration: "manual" });
+  assert.deepEqual(getInitialScrollPolicy({ hash: "#footer-contact", navigationType: "navigate" }), { scrollToTop: false, scrollRestoration: "manual" });
+  assert.deepEqual(getInitialScrollPolicy({ navigationType: "back_forward" }), { scrollToTop: false, scrollRestoration: "auto" });
+});
 
 test("WhatsApp links encode the message and use the RAVUNO number", () => {
   const url = new URL(buildWhatsAppUrl("Bonjour DOSH & RAVUNO"));
