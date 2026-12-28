@@ -4488,7 +4488,7 @@ a{color:var(--navy)}
 .product-order-button svg,
 .distribution-form .form-submit svg{color:#fff!important}
 
-.eyebrow,.overline,.section-label{display:none!important}
+.eyebrow,.overline,.section-label,.about-eyebrow{display:none!important}
 .intro-section,.range-section,.contact-section,
 .about-page .about-direction-section,
 .about-page .about-portfolio,
