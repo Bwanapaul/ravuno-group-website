@@ -417,6 +417,9 @@ test("subtle scroll reveals respect the reduced-motion preference", async () => 
   assert.match(js, /prefers-reduced-motion/);
   assert.match(css, /body\.motion-ready\s+\[data-reveal\]/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(js, /entry\.target\.classList\.toggle\("is-visible",\s*entry\.isIntersecting\)/);
+  assert.doesNotMatch(js, /revealObserver\.unobserve\(entry\.target\)/);
+  assert.match(css, /body\.motion-ready\s+\[data-reveal\]\.is-visible\{opacity:1;transform:translateY\(0\)\}/);
 });
 
 test("Read More threshold distinguishes short company copy from long copy", async () => {
