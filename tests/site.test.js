@@ -649,18 +649,37 @@ test("About Us uses the shared site top bar with its page title and no duplicate
 });
 
 
-test("homepage contact hero is compact and exposes WhatsApp, phone and email actions", async () => {
+test("homepage has no standalone Contact Us hero and routes contact navigation to the footer", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const contact = html.slice(html.indexOf('<section class="contact-section'), html.indexOf('</main>'));
-  assert.match(contact, /data-fr="Contact Us" data-en="Contact Us">Contact Us<\/h2>/);
-  assert.doesNotMatch(contact, /04 \/ CONTACT|Nos contacts\.|Our contacts\./);
-  assert.match(contact, /href="https:\/\/wa\.me\/25764220115"[\s\S]*?<use href="#icon-whatsapp"\/>/);
-  assert.match(contact, /href="tel:\+25764220115"[\s\S]*?<use href="#icon-phone"\/>/);
-  assert.match(contact, /href="mailto:info@ravunogroup\.com"[\s\S]*?<use href="#icon-mail"\/>/);
-  assert.match(css, /\.contact-methods[\s\S]*?font-size:\s*clamp\(16px,1\.5vw,20px\)/);
-  assert.match(css, /\.contact-section\.contact-hero[\s\S]*?padding:\s*clamp\(30px,4vw,54px\)/);
+  assert.doesNotMatch(html, /class="contact-section contact-hero"/);
+  assert.match(html, /id="footer-contact"/);
+  assert.match(html, /href="#footer-contact"/);
+  assert.match(html, /href="https:\/\/wa\.me\/25764220115"/);
+  assert.match(html, /href="tel:\+25764220115"/);
+  assert.match(html, /href="mailto:info@ravunogroup\.com"/);
+});
+
+test("shared footer places About Us and Explore above Contact and Find Us in a two-column layout", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [home, about, sectors, css] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../about.html", import.meta.url), "utf8"),
+    readFile(new URL("../sectors.html", import.meta.url), "utf8"),
+    readFile(new URL("../styles.css", import.meta.url), "utf8")
+  ]);
+  for (const page of [home, about, sectors]) {
+    assert.match(page, /footer-about-column/);
+    assert.match(page, /footer-explore-column/);
+    assert.match(page, /footer-contact-column/);
+    assert.match(page, /footer-location-column/);
+    assert.match(page, /footer-business-column/);
+    assert.match(page, /id="footer-contact"/);
+    assert.match(page, /Maramvya, Bujumbura/);
+  }
+  assert.match(css, /\.site-footer-expanded \.footer-main[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.site-footer-expanded \.footer-identity\s*\{[^}]*grid-column:1\/-1/);
+  assert.match(css, /\.site-footer-expanded \.footer-whatsapp-icon[\s\S]*?background:#25d366/);
 });
 
 
