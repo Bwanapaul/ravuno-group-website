@@ -144,6 +144,8 @@ if (typeof document !== "undefined") {
         option.classList.toggle("is-selected", selected);
         option.setAttribute("aria-pressed", String(selected));
       });
+      const orderLink = card.querySelector("[data-order-product]");
+      if (orderLink) orderLink.href = buildWhatsAppUrl(buildProductEnquiryMessage(card.dataset.productName, translations[language][button.dataset.sizeKey], language));
     }));
     card.querySelector("[data-order-product]")?.addEventListener("click", event => {
       const selectedSize = sizeButtons.find(option => option.getAttribute("aria-pressed") === "true") || sizeButtons[0];
