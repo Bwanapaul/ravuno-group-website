@@ -631,16 +631,14 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const translations = await readFile(new URL("../translations.js", import.meta.url), "utf8");
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
-  assert.match(translations, /Building Industries\. Creating Opportunities\. Transforming Africa\./);
-  assert.match(translations, /<em>Building industries\.<\/em> Creating opportunities\. Transforming Africa\./);
-  assert.match(translations, /<em>Bâtir l’industrie\.<\/em> Créer des opportunités\. Transformer l’Afrique\./);
+  assert.match(translations, /"t169": "<span class=&quot;hero-brand&quot;>RAVUNO GROUP\.<\/span>"/);
   assert.doesNotMatch(hero, /data-hero-product-slide|hero-product-slideshow|hero-art/);
   assert.doesNotMatch(js, /heroProductSlides|data-hero-product-slide/);
   assert.match(html, /rel="preload" as="image" href="\/file_00000000db54921183a967b781807ccb\.png" fetchpriority="high"/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-image:[\s\S]*?url\(["']\/file_00000000db54921183a967b781807ccb\.png["']\)/);
   assert.match(hero, /<span class="hero-brand">RAVUNO GROUP\.<\/span>/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 \.hero-brand\{[^}]*color:inherit!important/);
-  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?padding:clamp\(76px,9vw,112px\)/);
+  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?min-height:clamp\(500px,54vw,650px\)/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 em\{color:inherit!important/);
   assert.match(css, /@media\(max-width:760px\)[\s\S]*?body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-position:56% center/);
 });
@@ -946,13 +944,13 @@ test("homepage follows the requested conversion-first section order and removes 
     assert.match(hero, /data-i18n="t175"/);
     assert.match(hero, /href="#distribution"/);
     assert.doesNotMatch(hero, /hero-bottomline/);
-    assert.match(page, /data-i18n="t176"/);
-    assert.match(page, /data-i18n="t083"/);
+    assert.match(page, /data-i18n="t183"/);
+    assert.match(page, /data-i18n="t181"/);
     assert.match(page, /href="about\.html"/);
-    assert.match(page, /data-i18n="t170">Where we’re heading/);
+    assert.match(page, /data-i18n="t170">Nos perspectives/);
     assert.doesNotMatch(page, /class="gallery-section"|class="contact-section"/);
   }
-  assert.match(translations, /"t174": "A Burundian private group/);
-  assert.match(translations, /"t175": "Become a distributor"/);
-  assert.match(translations, /"t177": "Read more about us"/);
+  assert.match(translations, /"t181": "A Burundian private group/);
+  assert.match(translations, /"t182": "Become a distributor"/);
+  assert.match(translations, /"t184": "Read more about us"/);
 });
