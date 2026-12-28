@@ -746,7 +746,7 @@ test("all main pages share a complete, accessible corporate footer with clear co
     assert.match(page, /footer-location-icon/);
     assert.match(page, /Maramvya, Bujumbura/);
   }
-  assert.match(css, /\.footer-main[\s\S]*?column-gap:clamp\(36px,5vw,76px\)/);
-  assert.match(css, /\.footer-whatsapp-icon[\s\S]*?color:#fff/);
-  assert.match(css, /\.footer-location-icon[\s\S]*?color:#fff/);
+  assert.match(css, /\.site-footer-expanded \.footer-main[\s\S]*?column-gap:clamp\(36px,4\.4vw,68px\)/);
+  assert.match(css, /\.site-footer-expanded \.footer-whatsapp-icon[\s\S]*?color:#fff/);
+  assert.match(css, /\.site-footer-expanded \.footer-location-icon[\s\S]*?color:#fff/);
 });
