@@ -1011,3 +1011,30 @@ test("home, About and Sectors publish page-specific Open Graph metadata and a fa
     assert.match(page, /rel="icon"[^>]*href="\/favicon\.svg"/);
   }
 });
+
+
+test("requested homepage copy, distribution image and French SEO metadata stay consistent", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const path of ["index.html", "src/pages/index.astro"]) {
+    const page = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    assert.match(page, /class="distribution-photo"[^>]*src="\/IMG-20261223-WA0058\.jpg"/);
+    assert.match(page, /<title[^>]*>RAVUNO GROUP — Bâtir l’industrie\. Créer des opportunités\. Transformer l’Afrique\.<\/title>/);
+    assert.match(page, /name="description"[^>]*content="RAVUNO GROUP est un groupe privé burundais en développement, avec une ambition industrielle et commerciale à l’échelle africaine\."/);
+    assert.match(page, /property="og:title"[^>]*content="RAVUNO GROUP — Bâtir l’industrie\. Créer des opportunités\. Transformer l’Afrique\."/);
+    assert.match(page, /property="og:description"[^>]*content="RAVUNO GROUP est un groupe privé burundais en développement, avec une ambition industrielle et commerciale à l’échelle africaine\."/);
+    assert.match(page, /data-i18n="t083">RAVUNO GROUP est un groupe d’entreprises privé d’origine burundaise\./);
+  }
+  const sectors = await readFile(new URL("../sectors.html", import.meta.url), "utf8");
+  assert.doesNotMatch(sectors, /Sélectionnez un secteur/);
+  for (const path of ["about.html", "sectors.html"]) {
+    const page = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    const title = page.match(/<title[^>]*>([^<]+)<\/title>/)?.[1];
+    const ogTitle = page.match(/property="og:title"[^>]*content="([^"]+)"/)?.[1];
+    const description = page.match(/name="description"[^>]*content="([^"]+)"/)?.[1];
+    const ogDescription = page.match(/property="og:description"[^>]*content="([^"]+)"/)?.[1];
+    assert.equal(title, ogTitle);
+    assert.equal(description, ogDescription);
+    assert.doesNotMatch(title, /About Us|Business sectors|Building Industries/);
+    assert.doesNotMatch(description, /Discover|Explore/);
+  }
+});
