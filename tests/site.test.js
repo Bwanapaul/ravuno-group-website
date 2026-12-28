@@ -673,7 +673,7 @@ test("shared footer places About Us and Explore above Contact and Find Us in a t
     assert.match(page, /footer-explore-column/);
     assert.match(page, /footer-contact-column/);
     assert.match(page, /footer-location-column/);
-    assert.match(page, /footer-business-column/);
+    assert.match(page, /href="sectors\.html#sector-water"/);
     assert.match(page, /id="footer-contact"/);
     assert.match(page, /Maramvya, Bujumbura/);
   }
