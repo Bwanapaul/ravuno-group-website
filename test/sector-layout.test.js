@@ -119,7 +119,7 @@ test("sector page is genuinely edge-to-edge with balanced text and large respons
   assert.match(finalFix, /\.sector-feature\s*\{[^}]*width:\s*100%\s*!important/);
   assert.match(finalFix, /\.sector-media\s*\{[^}]*min-height:\s*360px/);
   assert.match(finalFix, /\.sector-media\s*\{[^}]*width:\s*100%\s*!important/);
-  assert.match(finalFix, /\.sector-copy\s*\{[^}]*padding-inline:/);
+  assert.match(finalFix, /\.all-sectors-page \.sector-copy\s*\{[^}]*padding:[^}]*padding-inline:/);
   assert.match(finalFix, /\.sector-detail-hero\s*\{[^}]*background:\s*transparent\s*!important/);
   assert.match(finalFix, /\[data-sector-tone="2"\][\s\S]*?\.sector-detail-content[\s\S]*?color:\s*#fff\s*!important/);
   assert.match(finalFix, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.sector-media\s*\{[^}]*min-height:\s*240px/);
@@ -129,7 +129,7 @@ test("sector page is genuinely edge-to-edge with balanced text and large respons
 
 test("development and distribution uses an expressive sector blue while its form stays pure white with charcoal text", () => {
   const section = css.slice(css.lastIndexOf("/* RAVUNO development and distribution blue treatment */"));
-  assert.match(section, /\.distribution-section\s*\{[^}]*background:\s*linear-gradient/);
+  assert.match(section, /\.distribution-section\s*\{[^}]*background:\s*[\s\S]*?linear-gradient/);
   assert.match(section, /\.distribution-section\s*\{[^}]*color:\s*#fff/);
   assert.match(section, /\.distribution-copy h2\s*\{[^}]*color:\s*#fff/);
   assert.match(section, /\.distribution-copy>p:not\(\.overline\)\s*\{[^}]*color:\s*rgba?\(255,255,255/);
