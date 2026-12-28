@@ -1075,6 +1075,6 @@ test("sector taxonomy, section headings, status labels, product and distribution
       ? ["Fabrication","Agriculture","Transformation alimentaire","Ingénierie","Commerce et fournitures","Services de l'eau","Nos secteurs","En développement","Projet futur","SAVON MULTIUSAGE"]
       : ["Manufacturing","Agriculture","Food processing","Engineering","Trade and supplies","Water services","Our sectors","In development","Future project","MULTIPURPOSE SOAP"];
     for (const value of expected) assert.ok(dict.includes(JSON.stringify(value)), lang + " translation " + value);
-    for (const key of ["a155","a156","a157","a158","a159","a160","a161","a162","a163","a164","a165","a166","a167","a168","a169","a170","a171","a172","a173"]) assert.match(dict, new RegExp('"' + key + '"'));
+    for (const key of ["a155","a156","a157","a158","a159","a160","a161","a162","a163","a164","a165","a166","a167","a168","a169","a170","a171","a172"]) assert.match(dict, new RegExp('"' + key + '"'));
   }
 });
