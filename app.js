@@ -1,4 +1,11 @@
 export const READ_MORE_THRESHOLD = 320;
+export function getInitialScrollPolicy({ hash = "", navigationType = "navigate" } = {}) {
+  const isHistoryTraversal = navigationType === "back_forward";
+  return {
+    scrollToTop: !hash && !isHistoryTraversal,
+    scrollRestoration: isHistoryTraversal ? "auto" : "manual"
+  };
+}
 export function shouldShowReadMore(text, threshold = READ_MORE_THRESHOLD) {
   return String(text ?? "").replace(/\s+/g, " ").trim().length > threshold;
 }
@@ -25,6 +32,10 @@ export function buildDistributorMessage(fields, language = "fr") {
   return [heading, `${labels[0]}: ${fields.name}`, `${labels[1]}: ${fields.town}`, `${labels[2]}: ${fields.phone}`, `${labels[3]}: ${fields.volume}`].join("\n");
 }
 if (typeof document !== "undefined") {
+  const navigationType = performance.getEntriesByType?.("navigation")?.[0]?.type || "navigate";
+  const initialScroll = getInitialScrollPolicy({ hash: window.location.hash, navigationType });
+  if ("scrollRestoration" in history) history.scrollRestoration = initialScroll.scrollRestoration;
+  if (initialScroll.scrollToTop) window.scrollTo(0, 0);
   let language = "fr";
   const syncReadMore = () => {
     const preview = document.querySelector("[data-about-preview]");
