@@ -713,3 +713,12 @@ test("About Us uses meaningful photography throughout its major sections without
   assert.match(css, /\.about-page \.about-photo/);
   assert.match(css, /\.about-page \.about-sector-photo/);
 });
+
+test("About Us uses a different photograph for every visual section and portfolio sector", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const about = await readFile(new URL("../about.html", import.meta.url), "utf8");
+  const sources = [...about.matchAll(/<img\\b[^>]*class="[^"]*about-photo[^"]*"[^>]*src="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(sources.length, 12, "expected hero, editorial sections, six sectors and growth photography");
+  assert.equal(new Set(sources).size, sources.length, "each About Us photograph must be unique");
+  assert.ok(!sources.includes("/file_00000000db54921183a967b781807ccb.png"), "replace the previous hero background image");
+});
