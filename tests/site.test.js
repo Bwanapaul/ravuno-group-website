@@ -790,8 +790,11 @@ test("footer stays compact with concise business-area labels and a strict two-ro
     const html = await readFile(new URL("../" + file, import.meta.url), "utf8");
     const footer = html.slice(html.lastIndexOf("<footer"), html.lastIndexOf("</footer>"));
     assert.doesNotMatch(footer, /RAVUNO GROUP is a Burundian private group|Learn more|En savoir plus/);
+    for (const key of ["t073", "t074", "t075", "t076", "t077", "t078"]) {
+      assert.ok(footer.includes('data-i18n="' + key + '"'), file + " is missing sector label key: " + key);
+    }
     for (const label of ["Manufacturing", "Agriculture", "Food processing", "Engineering", "Trade & supplies", "Water services"]) {
-      assert.ok(footer.includes(label), file + " is missing concise label: " + label);
+      assert.ok(dict.includes('"'+label+'"'), "English sector label missing: " + label);
     }
     assert.match(footer, /footer-explore-column/);
     assert.match(footer, /footer-contact-column/);
