@@ -48,8 +48,8 @@ test("the application script is a native ES module and therefore deferred by def
 });
 
 test("the main stylesheet is a single shared file without CSS imports", () => {
-  assert.match(html["index.html"], /rel="stylesheet" href="styles\.css"/);
-  assert.match(html["about.html"], /rel="stylesheet" href="styles\.css"/);
-  assert.match(html["sectors.html"], /rel="stylesheet" href="styles\.css"/);
+  assert.match(html["index.html"], /rel="stylesheet" href="styles\\.css(?:\\?v=[^"]*)?"/);
+  assert.match(html["about.html"], /rel="stylesheet" href="styles\\.css(?:\\?v=[^"]*)?"/);
+  assert.match(html["sectors.html"], /rel="stylesheet" href="styles\\.css(?:\\?v=[^"]*)?"/);
   assert.doesNotMatch(css, /@import\s/);
 });
