@@ -629,10 +629,11 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const translations = await readFile(new URL("../translations.js", import.meta.url), "utf8");
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
-  assert.match(hero, /Building Industries\. Creating Opportunities\. Transforming Africa\./);
-  assert.match(hero, /<em>Building industries\.<\/em> Creating opportunities\. Transforming Africa\./);
-  assert.match(hero, /<em>Bâtir l’industrie\.<\/em> Créer des opportunités\. Transformer l’Afrique\./);
+  assert.match(translations, /Building Industries\. Creating Opportunities\. Transforming Africa\./);
+  assert.match(translations, /<em>Building industries\.<\/em> Creating opportunities\. Transforming Africa\./);
+  assert.match(translations, /<em>Bâtir l’industrie\.<\/em> Créer des opportunités\. Transformer l’Afrique\./);
   assert.doesNotMatch(hero, /data-hero-product-slide|hero-product-slideshow|hero-art/);
   assert.doesNotMatch(js, /heroProductSlides|data-hero-product-slide/);
   assert.match(html, /rel="preload" as="image" href="\/file_00000000db54921183a967b781807ccb\.png" fetchpriority="high"/);
