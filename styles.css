@@ -4637,3 +4637,155 @@ a{color:var(--navy)}
   .site-footer.site-footer-expanded{background:var(--navy)!important}
   .distribution-copy .distribution-photo{height:210px!important}
 }
+
+
+/* RAVUNO shared design system — single source of truth for every page. */
+:root{
+  --navy:#142B6F;
+  --gold:#D4A537;
+  --surface:#FFFFFF;
+  --surface-soft:#F4F7FB;
+  --text:#1F2937;
+  --whatsapp:#0B6B5B;
+
+  /* Keep existing component tokens mapped to the approved palette. */
+  --blue:var(--navy);
+  --blue-cobalt:var(--navy);
+  --blue-mid:var(--navy);
+  --blue-bright:var(--navy);
+  --blue-sky:var(--gold);
+  --blue-ice:var(--surface-soft);
+  --blue-mist:var(--surface-soft);
+  --ivory:var(--surface);
+  --charcoal:var(--navy);
+  --charcoal-soft:var(--text);
+  --ink:var(--text);
+  --muted:#4B5563;
+  --line:#E5E7EB;
+  color:var(--text);
+  background:var(--surface);
+}
+
+/* Shared page chrome. */
+body,.ravuno-profile-page{background:var(--surface);color:var(--text)}
+.site-header{background:var(--navy)!important;color:#fff}
+.site-header .brand-mark{border-color:#fff;color:#fff}
+.site-header .brand-name,.site-header .brand-name b,
+.site-header .primary-navigation a,.site-header .language-switch,
+.site-header .drawer-toggle{color:#fff}
+.site-header .drawer-toggle{background:transparent;border-color:rgba(255,255,255,.35)}
+.site-header .primary-navigation a:hover,
+.site-header .primary-navigation a:focus-visible{color:var(--gold)}
+.site-header .header-whatsapp{background:var(--whatsapp);color:#fff}
+.site-footer,.site-footer-expanded{background:var(--navy)!important;color:#fff}
+.site-footer p,.site-footer-expanded p,
+.site-footer-expanded a,.site-footer-expanded small,
+.site-footer-expanded strong,.site-footer-expanded h2,
+.site-footer-expanded h3,.footer-bottom,
+.footer-bottom a{color:#fff}
+.site-footer .brand-mark,.site-footer-expanded .brand-mark{border-color:#fff;color:#fff}
+.site-footer .brand-name,.site-footer .brand-name b,
+.site-footer-expanded .brand-name,.site-footer-expanded .brand-name b{color:#fff}
+.site-footer .footer-bottom,.site-footer-expanded .footer-bottom{border-color:rgba(255,255,255,.24)}
+.site-footer-expanded .footer-whatsapp-mark,
+.site-footer-expanded .footer-location-icon{color:var(--gold)}
+
+/* Consistent heading and reading colours; emphasis no longer creates split-colour headlines. */
+h1,h2,h3,h4,
+.about-heading h1,.about-reading-page h2,
+.all-sectors-heading h1,.all-sector-entry h2,
+.sector-detail-hero h1,.sector-detail-hero h2{color:var(--navy)}
+h1 em,h2 em,h3 em,
+.hero h1 em,.hero h2 em,
+.intro-content h2 em,.range-heading h2 em,
+.distribution-copy h2 em,.contact-heading h2 em,
+body:not(.ravuno-profile-page) .hero h1 em,
+body:not(.ravuno-profile-page) .hero h1 .hero-brand{
+  color:inherit!important;
+}
+body:not(.ravuno-profile-page) .hero h1,
+.ravuno-profile-page .profile-hero h1{color:#fff}
+body:not(.ravuno-profile-page) .hero h1 em,
+.ravuno-profile-page .profile-hero h1 em{color:inherit!important}
+p,li,label,input,textarea,select{color:var(--text)}
+
+/* White and cool-neutral section surfaces only. */
+.intro-section,.range-section,.distribution-section,
+.contact-section,.site-main,.about-reading-page,
+.all-sectors-heading,.all-sector-entry,
+.corporate-portfolio,.corporate-portfolio-heading,
+.about-reading-page .profile-section,
+.about-reading-page .profile-sectors{background:var(--surface)}
+.intro-section,.all-sectors-heading,
+.corporate-portfolio,.about-reading-page .profile-sectors{background:var(--surface-soft)}
+.sector-card,.product-visual,.intro-aside,
+.order-strip,.distribution-form,.distribution-form input,
+.drawer-close,.about-language{
+  background:var(--surface-soft)!important;
+  color:var(--text);
+}
+.sector-card,.sector-card:visited,.sector-card:hover,
+.sector-card:active,.sector-card:focus,.sector-card:focus-visible{
+  background:var(--surface-soft)!important;
+  border-color:var(--line)!important;
+  color:var(--text);
+}
+.sector-card h3,.sector-card p,.sector-card-focus li,
+.product-meta h3,.form-heading{color:var(--text)}
+.sector-card-number,.product-type,.aside-small,
+.contact-links small,.contact-location small{color:var(--navy)}
+.sector-card-focus li::before{background:var(--gold)}
+.section-label-number,.eyebrow-dot,.hero-art-divider{background:var(--gold);color:var(--gold)}
+.inline-link{border-bottom-color:var(--gold);color:var(--navy)}
+.all-sectors-nav a,.about-back{color:var(--navy)}
+
+/* Main actions use navy. Green is reserved for WhatsApp actions. */
+.button,.button-blue,.button-light,.form-submit,
+.hero .button-light,.hero-actions .button-light{
+  background:var(--navy)!important;
+  color:#fff!important;
+}
+.button:hover:not(:disabled),.button-blue:hover:not(:disabled),
+.button-light:hover:not(:disabled){background:#0F2258!important}
+.header-whatsapp,.whatsapp-float,
+.product-order-button,.form-submit,
+button[data-order-product],.hero-actions .whatsapp-button{
+  background:var(--whatsapp)!important;
+  color:#fff!important;
+}
+.whatsapp-float{border-radius:999px}
+.button svg,.product-order-button svg{color:currentColor}
+
+/* Remove non-informative all-caps section markers; retain product/contact labels. */
+.overline,.eyebrow,.section-label,.about-eyebrow,
+.about-reading-page .profile-kicker,.drawer-kicker{display:none!important}
+.all-sectors-heading .overline{display:none!important}
+.hero-copy .eyebrow{display:none!important}
+
+/* Gold is an accent, never a large surface or a headline fill. */
+.hero h1 .hero-brand{color:inherit!important}
+.hero .eyebrow,.about-heading .about-eyebrow{color:var(--gold)}
+.hero-bottomline{border-color:rgba(212,165,55,.55)}
+.distribution-section::after,.distribution-copy::before{background-image:none!important}
+.distribution-section::after{background-color:transparent!important}
+.distribution-form{border-color:var(--line)!important}
+.distribution-form input{background:transparent!important;border-bottom-color:#CBD5E1}
+.distribution-form input:focus{border-color:var(--navy)!important;outline:2px solid rgba(20,43,111,.12)}
+.product-visual-label,.visual-caption{color:var(--navy)}
+.product-size-button.is-selected{border-color:var(--navy);background:var(--navy);color:#fff}
+.product-size-button{color:var(--navy);border-color:var(--line)}
+
+/* Mobile type scale requested for every page. */
+@media(max-width:760px){
+  h1,.hero h1,.about-heading h1,.all-sectors-heading h1,
+  .all-sector-entry .sector-detail-hero h2,
+  .ravuno-profile-page .profile-hero h1{font-size:34px!important;line-height:1.12}
+  h2,.intro-content h2,.range-heading h2,
+  .distribution-copy h2,.contact-heading h2,
+  .about-reading-page .profile-section h2,
+  .about-reading-page .profile-sectors h2,
+  .about-reading-page .profile-direction h2{font-size:26px!important;line-height:1.2}
+  body,p,li,.body-copy,.hero-intro,
+  .distribution-copy>p:not(.overline),
+  .all-sectors-heading>p:not(.overline){font-size:16px}
+}
