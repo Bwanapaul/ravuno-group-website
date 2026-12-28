@@ -919,3 +919,19 @@ test("all pages use the shared RAVUNO design tokens and mobile type scale", asyn
   assert.match(css, /\\.distribution-form \\.form-submit\\s*\\{[^}]*background:var\\(--whatsapp-green\\)/s);
   for (const page of [home, about, sectors]) assert.match(page, /href="styles\\.css(?:\\?[^"]*)?"/i);
 });
+
+
+test("shared design system uses the approved palette and mobile type scale", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  for (const token of ["--navy:#142B6F", "--gold:#D4A537", "--surface:#FFFFFF", "--surface-soft:#F4F7FB", "--text:#1F2937", "--whatsapp:#0B6B5B"]) {
+    assert.ok(css.includes(token), "missing design token " + token);
+  }
+  assert.match(css, /\.site-header\{background:var\(--navy\)!important\}/);
+  assert.match(css, /\.site-footer,.site-footer-expanded\{background:var\(--navy\)!important\}/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?h1[\s\S]*?font-size:34px!important/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?h2[\s\S]*?font-size:26px!important/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?body,p,li[\s\S]*?font-size:16px/);
+  assert.match(css, /\.button,.button-blue,.button-light,.form-submit/);
+  assert.match(css, /\.whatsapp-float[\s\S]*?background:var\(--whatsapp\)!important/);
+});
