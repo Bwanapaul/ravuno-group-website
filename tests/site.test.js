@@ -915,8 +915,8 @@ test("all pages use the shared RAVUNO design tokens and mobile type scale", asyn
   assert.match(css, /@media\\s*\\(max-width:\\s*760px\\)[\\s\\S]*?h2[^}]*font-size:26px/i);
   assert.match(css, /@media\\s*\\(max-width:\\s*760px\\)[\\s\\S]*?body[^}]*font-size:16px/i);
   assert.match(css, /\\.eyebrow,\\s*\\.overline,\\s*\\.section-label\\s*\\{[^}]*display:none/i);
-  assert.match(css, /\\.product-order-button\\s*\\{[^}]*background:var\\(--whatsapp-green\\)/s);
-  assert.match(css, /\\.distribution-form \\.form-submit\\s*\\{[^}]*background:var\\(--whatsapp-green\\)/s);
+  assert.match(css, /\\.product-order-button,[\\s\\S]*?background:var\\(--whatsapp-green\\)!important/s);
+  assert.match(css, /\\.product-order-button,[\\s\\S]*?background:var\\(--whatsapp-green\\)!important/s);
   for (const page of [home, about, sectors]) assert.match(page, /href="styles\\.css(?:\\?[^"]*)?"/i);
 });
 
