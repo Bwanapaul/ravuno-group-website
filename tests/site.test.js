@@ -788,3 +788,25 @@ test("footer stays compact with concise business-area labels and a strict two-ro
   assert.match(css, /\.site-footer-expanded \.footer-location-column\{grid-column:2;grid-row:3\}/);
   assert.match(css, /\.site-footer-expanded \.footer-business-column a\s*\{[^}]*line-height:1\.4/s);
 });
+
+test("DOSH distribution section keeps its enquiry form and uses a readable, image-led blue treatment", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [home, astro, css] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8"),
+    readFile(new URL("../styles.css", import.meta.url), "utf8")
+  ]);
+  for (const page of [home, astro]) {
+    const section = page.slice(page.indexOf('<section class="distribution-section"'), page.indexOf('<section class="contact-section"'));
+    assert.match(section, /class="distribution-photo"[^>]*src="https:\/\/cloveropt\.com\/use-cases\/Beverages_3\.webp"/);
+    assert.match(section, /<form id="distributor-form" class="distribution-form">/);
+    for (const field of ["dist-name", "dist-town", "dist-phone", "dist-volume"]) assert.match(section, new RegExp('id="' + field + '"'));
+    assert.match(section, /Send via WhatsApp/);
+  }
+  assert.match(css, /\.distribution-copy::before/);
+  assert.match(css, /\.distribution-copy::after/);
+  assert.match(css, /\.distribution-form input\{[^}]*background:#f1f6fc!important/s);
+  assert.match(css, /\.distribution-form input:focus\{[^}]*outline/s);
+  assert.match(css, /\.distribution-form \.form-submit\{[^}]*background:#064fa8/s);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.distribution-content\{[^}]*grid-template-columns:1fr/s);
+});
