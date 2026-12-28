@@ -950,7 +950,7 @@ test("homepage follows the requested conversion-first section order and removes 
     assert.match(page, /data-i18n="t183"/);
     assert.match(page, /data-i18n="t181"/);
     assert.match(page, /href="about\.html"/);
-    assert.match(page, /data-i18n="t170">Nos perspectives/);
+    assert.match(page, /data-i18n="t170">Nos secteurs/);
     assert.match(page, /class="gallery-section"[^>]*hidden/);
     assert.doesNotMatch(page, /class="contact-section"/);
   }
