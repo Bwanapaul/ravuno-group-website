@@ -817,7 +817,7 @@ test("DOSH distribution section keeps its enquiry form and uses a readable, imag
   ]);
   for (const page of [home, astro]) {
     const section = page.slice(page.indexOf('<section class="distribution-section"'), page.indexOf('<section class="contact-section"'));
-    assert.match(section, /class="distribution-photo"[^>]*src="https:\/\/cloveropt\.com\/use-cases\/Beverages_3\.webp"/);
+    assert.match(section, /class="distribution-photo"[^>]*src="\/IMG-20261223-WA0058\.jpg"/);
     assert.match(section, /<form id="distributor-form" class="distribution-form">/);
     for (const field of ["dist-name", "dist-town", "dist-phone", "dist-volume"]) assert.match(section, new RegExp('id="' + field + '"'));
     assert.match(section, /Send via WhatsApp/);
