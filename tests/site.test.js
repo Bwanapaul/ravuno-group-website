@@ -725,3 +725,28 @@ test("About Us uses a different photograph for every visual section and portfoli
   assert.equal(new Set(sources).size, sources.length, "each About Us photograph must be unique");
   assert.ok(!sources.includes("/file_00000000db54921183a967b781807ccb.png"), "replace the previous hero background image");
 });
+
+
+test("all main pages share a complete, accessible corporate footer with clear column spacing", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [home, about, sectors, css] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../about.html", import.meta.url), "utf8"),
+    readFile(new URL("../sectors.html", import.meta.url), "utf8"),
+    readFile(new URL("../styles.css", import.meta.url), "utf8")
+  ]);
+  for (const page of [home, about, sectors]) {
+    assert.match(page, /class="site-footer site-footer-expanded"/);
+    assert.match(page, /footer-column footer-contact-column/);
+    assert.match(page, /footer-column footer-location-column/);
+    assert.match(page, /href="https:\/\/wa\.me\/25764220115"/);
+    assert.match(page, /href="tel:\+25764220115"/);
+    assert.match(page, /href="mailto:info@ravunogroup\.com"/);
+    assert.match(page, /icon-whatsapp-brand/);
+    assert.match(page, /icon-pin/);
+    assert.match(page, /Maramvya, Bujumbura/);
+  }
+  assert.match(css, /\.footer-main[\s\S]*?column-gap:clamp\(36px,5vw,76px\)/);
+  assert.match(css, /\.footer-whatsapp-icon[\s\S]*?color:#fff/);
+  assert.match(css, /\.footer-location-icon[\s\S]*?color:#fff/);
+});
