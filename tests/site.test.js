@@ -742,8 +742,8 @@ test("all main pages share a complete, accessible corporate footer with clear co
     assert.match(page, /href="https:\/\/wa\.me\/25764220115"/);
     assert.match(page, /href="tel:\+25764220115"/);
     assert.match(page, /href="mailto:info@ravunogroup\.com"/);
-    assert.match(page, /icon-whatsapp-brand/);
-    assert.match(page, /icon-pin/);
+    assert.match(page, /footer-whatsapp-mark/);
+    assert.match(page, /footer-location-icon/);
     assert.match(page, /Maramvya, Bujumbura/);
   }
   assert.match(css, /\.footer-main[\s\S]*?column-gap:clamp\(36px,5vw,76px\)/);
