@@ -1038,3 +1038,43 @@ test("requested homepage copy, distribution image and French SEO metadata stay c
     assert.doesNotMatch(description, /Discover|Explore/);
   }
 });
+
+
+test("sector taxonomy, section headings, status labels, product and distribution copy, and image alt text are bilingual and consistent", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [home, astro, about, sectors, translations] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8"),
+    readFile(new URL("../about.html", import.meta.url), "utf8"),
+    readFile(new URL("../sectors.html", import.meta.url), "utf8"),
+    readFile(new URL("../translations.js", import.meta.url), "utf8")
+  ]);
+  const pages = [home, astro, about, sectors];
+  for (const page of pages) {
+    const footer = page.slice(page.lastIndexOf("<footer"), page.lastIndexOf("</footer>"));
+    assert.match(footer, /data-i18n="t072">NOS SECTEURS|data-i18n="t072">OUR SECTORS/);
+    for (const key of ["t073","t074","t075","t076","t077","t078"]) assert.ok(footer.includes('data-i18n="' + key + '"'));
+    assert.doesNotMatch(page, /Nos perspectives|Nos activités|Nos domaines d’activité|Our areas of activity|Our business sectors|Where we’re heading/);
+  }
+  for (const page of [home, astro]) {
+    assert.match(page, /<h2 id="portfolio-heading" data-i18n="t170">Nos secteurs/);
+    assert.match(page, /data-i18n="t188">En développement/);
+    assert.equal((page.match(/data-i18n="t189">Projet futur/g) || []).length, 5);
+    assert.match(page, /data-i18n="t045">SAVON MULTIUSAGE/);
+    assert.match(page, /data-i18n="t058">Vous êtes commerçant ou distributeur et souhaitez proposer nos savons/);
+    assert.doesNotMatch(page, /section-label-number">0[23]/);
+    assert.doesNotMatch(page, /alt="[^"]*(?:multipurpose soap product|Zuri Beauty Soap product|Metal fabrication workshop|A farmer harvesting|Fresh vegetables being washed|Precision metal components|Warehouse worker organizing|Aerial view of circular)/);
+  }
+  assert.match(about, /<h2 data-i18n="t105">Nos secteurs/);
+  assert.match(sectors, /<h1 data-i18n="t121">Nos secteurs/);
+  for (const lang of ["fr", "en"]) {
+    const start = translations.indexOf('"' + lang + '": {');
+    const end = lang === "fr" ? translations.indexOf('"en": {', start) : translations.lastIndexOf("\n  }\n};");
+    const dict = translations.slice(start, end);
+    const expected = lang === "fr"
+      ? ["Fabrication","Agriculture","Transformation alimentaire","Ingénierie","Commerce et fournitures","Services de l'eau","Nos secteurs","En développement","Projet futur","SAVON MULTIUSAGE"]
+      : ["Manufacturing","Agriculture","Food processing","Engineering","Trade and supplies","Water services","Our sectors","In development","Future project","MULTIPURPOSE SOAP"];
+    for (const value of expected) assert.ok(dict.includes(JSON.stringify(value)), lang + " translation " + value);
+    for (const key of ["a155","a156","a157","a158","a159","a160","a161","a162","a163","a164","a165","a166","a167","a168","a169","a170","a171","a172","a173"]) assert.match(dict, new RegExp('"' + key + '"'));
+  }
+});
