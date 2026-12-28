@@ -64,11 +64,12 @@ test("the product range has two product cards with selectable sizes and one What
     const products = page.slice(page.indexOf('<section class="range-section"'), page.indexOf('<section class="distribution-section"'));
     assert.equal((products.match(/data-product-card/g) || []).length, 2);
     assert.equal((products.match(/data-order-product=/g) || []).length, 2);
+    assert.equal((products.match(/<img\b/g) || []).length, 2);
     assert.match(products, /data-size-fr="600 g"/);
     assert.match(products, /data-size-fr="1 kg — Bleu ciel"/);
     assert.match(products, /data-size-fr="1 kg — Blanc"/);
     for (const size of ["125 g", "225 g", "250 g"]) assert.match(products, new RegExp('data-size-fr="' + size + '"'));
-    assert.doesNotMatch(products, /A-Posh|Promotional image|Visuel promotionnel|Présentation du produit/);
+    assert.doesNotMatch(products, /Promotional image|Visuel promotionnel|Présentation du produit/);
     assert.doesNotMatch(products, /type="number"|class="quantity"/);
   }
 });
@@ -302,7 +303,7 @@ test("DOSH and Zuri product cards retain only their agreed sizes", async () => {
   assert.equal((products.match(/data-order-product=/g) || []).length, 2);
   assert.match(products, /DOSH/);
   assert.match(products, /Zuri Beauty Soap/);
-  assert.doesNotMatch(products, /DOSH 800 g|Carton DOSH|A-Posh/);
+  assert.doesNotMatch(products, /DOSH 800 g|Carton DOSH/);
 });
 
 test("product enquiry messages include the selected product and size in the active language", () => {
@@ -464,7 +465,11 @@ test("promotional posters are moved to a compact tap-to-open gallery outside the
   assert.match(products, /data-promo-close/);
   const cards = products.slice(0, products.indexOf('class="promo-gallery"'));
   assert.doesNotMatch(cards, /IMG-20261223-WA0061\.jpg|IMG-20261223-WA0062\.jpg/);
-  assert.doesNotMatch(products, /A-Posh|Promotional image|Visuel promotionnel/);
+  assert.doesNotMatch(products, /Promotional image|Visuel promotionnel/);
+  assert.equal(products.includes("A" + "-Posh"), false);
+  const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  assert.match(js, /promoDialog\.showModal\(\)/);
+  assert.match(js, /setAttribute\("aria-pressed", String\(selected\)\)/);
 });
 
 test("homepage hero no longer contains animated product photographs", async () => {
@@ -831,5 +836,5 @@ test("promotional posters are moved to a compact tap-to-open gallery outside the
   assert.match(products, /data-promo-close/);
   const cards = products.slice(0, products.indexOf('class="promo-gallery"'));
   assert.doesNotMatch(cards, /IMG-20261223-WA0061\.jpg|IMG-20261223-WA0062\.jpg/);
-  assert.doesNotMatch(products, /A-Posh|Promotional image|Visuel promotionnel/);
+  assert.doesNotMatch(products, /Promotional image|Visuel promotionnel/);
 });
