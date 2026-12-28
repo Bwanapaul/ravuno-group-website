@@ -179,7 +179,22 @@ const translations = {
     "t177": "<li>Équipements et solutions pour les activités productives.</li><li>Services techniques et maintenance.</li><li>Étude de projets industriels réalisables.</li>",
     "t178": "<li>Matériaux de construction et quincaillerie.</li><li>Fournitures industrielles et professionnelles.</li><li>Approvisionnement fiable et distribution.</li>",
     "t179": "<li>Solutions de traitement et de stockage de l’eau.</li><li>Distribution et services techniques associés.</li><li>Qualité, conformité et gestion responsable des ressources.</li>",
-    "t180": "Parlons de <em>DOSH.</em>"
+    "t180": "Parlons de <em>DOSH.</em>",
+    "whatsappProductHeading": "Bonjour RAVUNO GROUP, je souhaite commander :",
+    "whatsappProductEnding": "Merci de confirmer la disponibilité.",
+    "whatsappOrderHeading": "Bonjour RAVUNO GROUP, je souhaite me renseigner sur :",
+    "whatsappOrderEnding": "Merci de me communiquer la disponibilité et les détails. Merci.",
+    "whatsappDistributorHeading": "Demande de distribution DOSH",
+    "distributorFieldLabels": [
+      "Nom",
+      "Ville / localité",
+      "Téléphone",
+      "Cartons par semaine"
+    ],
+    "switchToEnglish": "Passer en anglais",
+    "switchToFrench": "Passer en français",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
   },
   "en": {
     "t001": "Skip to main content",
@@ -361,7 +376,22 @@ const translations = {
     "t177": "<li>Equipment and solutions for productive activities.</li><li>Technical services and maintenance.</li><li>Assessment of feasible industrial projects.</li>",
     "t178": "<li>Building materials and hardware.</li><li>Industrial and professional supplies.</li><li>Reliable sourcing and distribution.</li>",
     "t179": "<li>Water treatment and storage solutions.</li><li>Distribution and related technical services.</li><li>Quality, compliance and responsible resource management.</li>",
-    "t180": "Let's talk <em>DOSH.</em>"
+    "t180": "Let's talk <em>DOSH.</em>",
+    "whatsappProductHeading": "Hello RAVUNO GROUP, I would like to order:",
+    "whatsappProductEnding": "Please confirm availability. Thank you.",
+    "whatsappOrderHeading": "Hello RAVUNO GROUP, I would like to enquire about:",
+    "whatsappOrderEnding": "Please share availability and details. Thank you.",
+    "whatsappDistributorHeading": "DOSH distribution enquiry",
+    "distributorFieldLabels": [
+      "Name",
+      "Town",
+      "Phone",
+      "Cartons per week"
+    ],
+    "switchToEnglish": "Switch to English",
+    "switchToFrench": "Switch to French",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   }
 };
 export default translations;
