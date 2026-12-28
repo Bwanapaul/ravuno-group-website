@@ -60,6 +60,7 @@ test("the product range has two product cards with selectable sizes and one What
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  const translations = await readFile(new URL("../translations.js", import.meta.url), "utf8");
   for (const page of [html, astro]) {
     const products = page.slice(page.indexOf('<section class="range-section"'), page.indexOf('<section class="distribution-section"'));
     assert.equal((products.match(/data-product-card/g) || []).length, 2);
