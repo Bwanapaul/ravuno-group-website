@@ -640,3 +640,18 @@ test("About Us uses the shared site top bar with its page title and no duplicate
   assert.doesNotMatch(about, /class="profile-nav|class="profile-hero/);
   assert.match(homepage, /href="about\.html"[\s\S]*?data-en="About Us"/);
 });
+
+
+test("homepage contact hero is compact and exposes WhatsApp, phone and email actions", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const contact = html.slice(html.indexOf('<section class="contact-section'), html.indexOf('</main>'));
+  assert.match(contact, /data-fr="Contact Us" data-en="Contact Us">Contact Us<\/h2>/);
+  assert.doesNotMatch(contact, /04 \/ CONTACT|Nos contacts\.|Our contacts\./);
+  assert.match(contact, /href="https:\/\/wa\.me\/25764220115"[\s\S]*?<use href="#icon-whatsapp"\/>/);
+  assert.match(contact, /href="tel:\+25764220115"[\s\S]*?<use href="#icon-phone"\/>/);
+  assert.match(contact, /href="mailto:info@ravunogroup\.com"[\s\S]*?<use href="#icon-mail"\/>/);
+  assert.match(css, /\.contact-methods[\s\S]*?font-size:\s*clamp\(16px,1\.5vw,20px\)/);
+  assert.match(css, /\.contact-section\.contact-hero[\s\S]*?padding:\s*clamp\(30px,4vw,54px\)/);
+});
