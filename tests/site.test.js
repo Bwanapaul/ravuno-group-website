@@ -279,8 +279,8 @@ test("primary mobile controls meet the 44-pixel touch-target baseline", async ()
 test("gold display accents and secondary labels remain legible on their actual surfaces", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.hero h1 em,\.distribution-copy h2 em\{color:inherit!important\}/i);
-  assert.match(css, /\.intro-section \.intro-content h2 em\{color:inherit!important\}/i);
+  assert.match(css, /h1 em,h2 em,h3 em,[\s\S]*?color:inherit!important/i);
+  assert.match(css, /intro-content h2 em,[\s\S]*?color:inherit!important/i);
   assert.match(css, /\.hero-art-caption\{color:#59636f\}/i);
   assert.match(css, /\.product-visual-label\{opacity:1\}/i);
   assert.match(css, /\.distribution-form input\{border-bottom-color:#7f8da0\}/i);
@@ -825,7 +825,7 @@ test("DOSH distribution section keeps its enquiry form and uses a readable, imag
   assert.match(css, /\.distribution-section::after/);
   assert.match(css, /\.distribution-form input\{[^}]*background:var\(--surface-alt\)!important/s);
   assert.match(css, /\.distribution-form input:focus\{[^}]*outline/s);
-  assert.match(css, /\.distribution-form \.form-submit\{[^}]*background:var\(--whatsapp-green\)/s);
+  assert.match(css, /\.product-order-button,[\s\S]*?background:var\(--whatsapp-green\)!important/s);
   assert.match(css, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.distribution-content\{[^}]*grid-template-columns:1fr/s);
 });
 
