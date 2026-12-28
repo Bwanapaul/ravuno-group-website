@@ -239,11 +239,11 @@ test("high-contrast design tokens protect small text and key controls", async ()
 test("the hero establishes RAVUNO GROUP as the parent-company identity and leads to its products", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="range-section"'));
   assert.match(hero, /RAVUNO GROUP/);
-  assert.match(hero, /Bâtir l’industrie|Building industries/i);
-  assert.match(hero, /Créer des opportunités|Creating opportunities/i);
+  assert.match(hero, /data-i18n="t181"/);
   assert.match(hero, /href="#dosh"/);
+  assert.match(hero, /href="#distribution"/);
   assert.doesNotMatch(hero, /DOSH, le savon polyvalent|DOSH, multipurpose soap/i);
 });
 
@@ -478,7 +478,7 @@ test("homepage hero no longer contains animated product photographs", async () =
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="range-section"'));
   assert.doesNotMatch(hero, /data-hero-product-slideshow|data-hero-product-slide|hero-product-slideshow|hero-art/);
   assert.doesNotMatch(js, /heroProductSlides|data-hero-product-slide/);
 });
@@ -605,7 +605,7 @@ test("homepage displays the complete corporate motto and removes redundant secti
     assert.match(translations, /Bâtir l’industrie\. Créer des opportunités\. Transformer l’Afrique\./);
     assert.doesNotMatch(page, /OUR BUSINESS AREAS|NOS DOMAINES D’ACTIVITÉ/);
     assert.doesNotMatch(page, /DOSH PARTNERS|PARTENAIRES DOSH/);
-    const distribution = page.slice(page.indexOf('<section class="distribution-section"'), page.indexOf('<section class="contact-section"'));
+    const distribution = page.slice(page.indexOf('<section class="distribution-section"'), page.indexOf('<section class="home-about-section"'));
     assert.match(translations, /Distributors/);
     assert.match(translations, /Retailers/);
   }
@@ -639,7 +639,7 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   assert.match(hero, /<span class="hero-brand">RAVUNO GROUP\.<\/span>/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 \.hero-brand\{[^}]*color:inherit!important/);
   assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?min-height:clamp\(500px,54vw,650px\)/);
-  assert.match(css, /body:not\(\.ravuno-profile-page\) \.hero h1 em\{color:inherit!important/);
+  assert.doesNotMatch(hero, /<em>|hero-bottomline/);
   assert.match(css, /@media\(max-width:760px\)[\s\S]*?body:not\(\.ravuno-profile-page\) \.hero\{[\s\S]*?background-position:56% center/);
 });
 
@@ -948,7 +948,8 @@ test("homepage follows the requested conversion-first section order and removes 
     assert.match(page, /data-i18n="t181"/);
     assert.match(page, /href="about\.html"/);
     assert.match(page, /data-i18n="t170">Nos perspectives/);
-    assert.doesNotMatch(page, /class="gallery-section"|class="contact-section"/);
+    assert.match(page, /class="gallery-section"[^>]*hidden/);
+    assert.doesNotMatch(page, /class="contact-section"/);
   }
   assert.match(translations, /"t181": "A Burundian private group/);
   assert.match(translations, /"t182": "Become a distributor"/);
