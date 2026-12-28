@@ -654,7 +654,7 @@ test("homepage has no standalone Contact Us hero and routes contact navigation t
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /class="contact-section contact-hero"/);
   assert.match(html, /id="footer-contact"/);
-  assert.match(html, /href="#footer-contact"/);
+  assert.match(html, /href="index\\.html#footer-contact"/);
   assert.match(html, /href="https:\/\/wa\.me\/25764220115"/);
   assert.match(html, /href="tel:\+25764220115"/);
   assert.match(html, /href="mailto:info@ravunogroup\.com"/);
