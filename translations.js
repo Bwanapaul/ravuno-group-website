@@ -6,7 +6,7 @@ const translations = {
     "t004": "Secteurs",
     "t005": "Contact",
     "t006": "Un groupe privé d’origine burundaise, animé par l’ambition de développer des entreprises compétitives, de renforcer la production locale et de contribuer à la transformation économique de l’Afrique.",
-    "t007": "Voir nos produits",
+    "t007": "Voir nos savons",
     "t008": "Bâtir l’industrie. Créer des opportunités. Transformer l’Afrique.",
     "t009": "Des domaines complémentaires, réunis par une même ambition de développement à long terme.",
     "t010": "Fabrication et produits de consommation",
@@ -168,8 +168,8 @@ const translations = {
     "s166": "250 g",
     "p167": "Affiche promotionnelle DOSH",
     "p168": "Affiche de présentation DOSH",
-    "t169": "<span class=&quot;hero-brand&quot;>RAVUNO GROUP.</span> <em>Bâtir l’industrie.</em> Créer des opportunités. Transformer l’Afrique.",
-    "t170": "Des secteurs. <em>Une même ambition.</em>",
+    "t169": "<span class=&quot;hero-brand&quot;>RAVUNO GROUP.</span>",
+    "t170": "Where we’re heading",
     "t171": "La vie de <em>RAVUNO.</em>",
     "t172": "Nos produits.<br><em>Au quotidien.</em>",
     "t173": "Faisons avancer DOSH, <em>ensemble.</em>",
@@ -220,6 +220,10 @@ const translations = {
     "aria16": "Domaines d’activité",
     "aria17": "Contacter RAVUNO GROUP sur WhatsApp",
     "aria18": "Navigation entre les secteurs"
+      "t174": "Un groupe privé burundais qui développe des entreprises, renforce la production locale et crée des opportunités.",
+    "t175": "Devenir distributeur",
+    "t176": "À propos de RAVUNO GROUP",
+    "t177": "En savoir plus sur nous",
   },
   "en": {
     "t001": "Skip to main content",
@@ -228,7 +232,7 @@ const translations = {
     "t004": "Sectors",
     "t005": "Contact",
     "t006": "A privately owned group originating in Burundi, driven by the ambition to develop competitive businesses, strengthen local production and contribute to Africa’s economic transformation.",
-    "t007": "Explore our products",
+    "t007": "Voir nos savons",
     "t008": "Building Industries. Creating Opportunities. Transforming Africa.",
     "t009": "Complementary fields, connected by one long-term ambition.",
     "t010": "Manufacturing and consumer products",
@@ -390,8 +394,8 @@ const translations = {
     "s166": "250 g",
     "p167": "DOSH promotional poster",
     "p168": "DOSH product poster",
-    "t169": "<span class=&quot;hero-brand&quot;>RAVUNO GROUP.</span> <em>Building industries.</em> Creating opportunities. Transforming Africa.",
-    "t170": "Different sectors. <em>One shared ambition.</em>",
+    "t169": "<span class=&quot;hero-brand&quot;>RAVUNO GROUP.</span>",
+    "t170": "Where we’re heading",
     "t171": "Life at <em>RAVUNO.</em>",
     "t172": "Our products.<br><em>For everyday use.</em>",
     "t173": "Let's move DOSH forward, <em>together.</em>",
@@ -442,6 +446,10 @@ const translations = {
     "aria16": "Business areas",
     "aria17": "Contact RAVUNO GROUP on WhatsApp",
     "aria18": "Sector navigation"
+      "t174": "A Burundian private group building businesses, strengthening local production and creating opportunities.",
+    "t175": "Become a distributor",
+    "t176": "About RAVUNO GROUP",
+    "t177": "Read more about us",
   }
 };
 export default translations;

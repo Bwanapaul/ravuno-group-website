@@ -920,3 +920,39 @@ test("all pages use the shared RAVUNO design tokens and mobile type scale", asyn
   assert.match(css, /\.all-sectors-page \[data-sector-tone="2"\],[\s\S]*?\[data-sector-tone="6"\]\{[\s\S]*?background:var\(--surface-alt\)!important/);
   for (const page of [home, about, sectors]) assert.match(page, /href="styles\.css(?:\?[^"]*)?"/i);
 });
+
+
+test("homepage follows the requested conversion-first section order and removes the slogan strip", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [home, astro, translations] = await Promise.all([
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8"),
+    readFile(new URL("../translations.js", import.meta.url), "utf8")
+  ]);
+  for (const page of [home, astro]) {
+    const order = [
+      '<section class="hero"',
+      '<section class="range-section"',
+      '<section class="distribution-section"',
+      '<section class="home-about-section"',
+      '<section class="corporate-portfolio"',
+      '<footer'
+    ].map(marker => page.indexOf(marker));
+    assert.ok(order.every(position => position >= 0), "all requested homepage sections must exist");
+    assert.ok(order.every((position, index) => index === 0 || order[index - 1] < position), "homepage sections must follow hero, products, distributor form, About, sectors, footer");
+    const hero = page.slice(order[0], order[1]);
+    assert.match(hero, /data-i18n="t007"[^>]*>See our soaps|data-i18n="t007">Voir nos savons/);
+    assert.match(hero, /href="#dosh"/);
+    assert.match(hero, /data-i18n="t175"/);
+    assert.match(hero, /href="#distribution"/);
+    assert.doesNotMatch(hero, /hero-bottomline/);
+    assert.match(page, /data-i18n="t176"/);
+    assert.match(page, /data-i18n="t083"/);
+    assert.match(page, /href="about\.html"/);
+    assert.match(page, /data-i18n="t170">Where we’re heading/);
+    assert.doesNotMatch(page, /class="gallery-section"|class="contact-section"/);
+  }
+  assert.match(translations, /"t174": "A Burundian private group/);
+  assert.match(translations, /"t175": "Become a distributor"/);
+  assert.match(translations, /"t177": "Read more about us"/);
+});

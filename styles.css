@@ -4669,3 +4669,42 @@ a{color:var(--navy)}
 
 /* Keep component-level headings on the same navy heading token. */
 .sector-card h3,.product-meta h3,.form-heading{color:var(--navy)!important}
+
+
+/* Homepage sequence: compact hero and a concise company introduction. */
+body:not(.ravuno-profile-page) .hero{
+  min-height:clamp(500px,54vw,650px);
+  padding:clamp(88px,9vw,120px) var(--gutter) 64px;
+}
+body:not(.ravuno-profile-page) .hero-bottomline{display:none!important}
+.home-about-section{
+  padding:clamp(48px,7vw,88px) var(--gutter);
+  background:var(--surface-alt);
+}
+.home-about-inner{width:min(100%,1120px);margin:0 auto}
+.home-about-copy{max-width:780px}
+.home-about-section h2{
+  margin:0 0 16px;
+  color:var(--navy);
+  font-size:clamp(28px,4vw,42px);
+  line-height:1.15;
+  letter-spacing:-.03em;
+}
+.home-about-section p{
+  max-width:70ch;
+  margin:0;
+  color:var(--body-text);
+  font-size:16px;
+  line-height:1.65;
+}
+.home-about-section .inline-link{margin-top:20px;color:var(--navy)}
+@media(max-width:760px){
+  body:not(.ravuno-profile-page) .hero{
+    min-height:clamp(430px,62svh,560px);
+    padding:clamp(92px,17vw,116px) var(--gutter) 52px;
+  }
+  body:not(.ravuno-profile-page) .hero h1{font-size:34px!important}
+  body:not(.ravuno-profile-page) .hero-intro{font-size:16px;line-height:1.55;margin:18px 0 24px}
+  body:not(.ravuno-profile-page) .hero-actions{gap:16px;align-items:flex-start}
+  .home-about-section{padding:48px var(--gutter)}
+}
