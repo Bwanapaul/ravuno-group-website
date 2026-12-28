@@ -598,6 +598,7 @@ test("homepage displays the complete corporate motto and removes redundant secti
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  const translations = await readFile(new URL("../translations.js", import.meta.url), "utf8");
   for (const page of [html, astro]) {
     const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="corporate-portfolio"'));
     assert.match(translations, /Building Industries\. Creating Opportunities\. Transforming Africa\./);
