@@ -760,14 +760,24 @@ test("footer contact email and WhatsApp number stay on one line on narrow screen
 });
 
 
-test("sector photography uses a consistent responsive grid and balanced long headings", async () => {
+
+test("footer stays compact with concise business-area labels and a strict two-row layout", async () => {
   const { readFile } = await import("node:fs/promises");
-  const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.equal((home.match(/class="sector-card"/g) || []).length, 6);
-  assert.match(css, /\.corporate-sector-grid\s*\{[^}]*display:grid/s);
-  assert.match(css, /\.sector-card-media\s*\{[^}]*aspect-ratio:16\s*\/\s*10/s);
-  assert.match(css, /\.sector-card h3\s*\{[^}]*min-height:3\.75em/s);
-  assert.match(css, /\.sector-card h3\s*\{[^}]*overflow-wrap:normal/s);
-  assert.match(css, /@media\s*\(max-width:\s*767px\)[\s\S]*\.corporate-sector-grid\s*\{[^}]*grid-template-columns:1fr/s);
+  for (const file of ["index.html", "about.html", "sectors.html"]) {
+    const html = await readFile(new URL("../" + file, import.meta.url), "utf8");
+    const footer = html.slice(html.lastIndexOf("<footer"), html.lastIndexOf("</footer>"));
+    assert.doesNotMatch(footer, /RAVUNO GROUP is a Burundian private group|Learn more|En savoir plus/);
+    for (const label of ["Manufacturing", "Agriculture", "Food Processing", "Engineering", "Trading", "Water Services"]) {
+      assert.ok(footer.includes(label), file + " is missing concise label: " + label);
+    }
+    assert.match(footer, /footer-explore-column/);
+    assert.match(footer, /footer-contact-column/);
+    assert.match(footer, /footer-location-column/);
+  }
+  assert.match(css, /\.site-footer-expanded \.footer-explore-column\{grid-column:1;grid-row:2\}/);
+  assert.match(css, /\.site-footer-expanded \.footer-business-column\{grid-column:2;grid-row:2\}/);
+  assert.match(css, /\.site-footer-expanded \.footer-contact-column\{grid-column:1;grid-row:3/);
+  assert.match(css, /\.site-footer-expanded \.footer-location-column\{grid-column:2;grid-row:3\}/);
+  assert.match(css, /\.site-footer-expanded \.footer-business-column a\s*\{[^}]*line-height:1\.4/s);
 });
