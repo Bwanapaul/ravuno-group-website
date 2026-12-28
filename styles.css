@@ -4288,3 +4288,91 @@ body.all-sectors-page{
   .range-section .product-size-button{min-height:40px;padding:8px 11px;font-size:11px}
   .promo-gallery-grid{gap:9px}
 }
+
+
+/* Mobile corrections verified against the 360px viewport. */
+@media(max-width:760px){
+  .all-sectors-page .sector-detail-content{
+    padding:24px 20px!important;
+  }
+  .all-sectors-page .sector-detail-content>div{
+    min-width:0;
+    padding-inline:0;
+  }
+  .all-sectors-page .sector-detail-content ul{
+    margin:0;
+    padding-left:20px!important;
+  }
+  .all-sectors-page .sector-detail-note{
+    margin:0!important;
+    border-radius:0!important;
+  }
+  .all-sectors-page .all-sector-entry{
+    margin:0!important;
+    padding:0!important;
+    background:#fff;
+  }
+  .all-sectors-page .all-sector-entry+.all-sector-entry{
+    margin-top:0!important;
+  }
+  .all-sectors-page main.all-sectors-main{
+    padding-bottom:0!important;
+    margin-bottom:0!important;
+  }
+  .all-sectors-page main.all-sectors-main+.site-footer{
+    margin-top:0!important;
+  }
+  .hero-actions{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    width:100%;
+  }
+  .hero-actions>a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:52px;
+    height:52px;
+    margin:0;
+    padding:0 18px;
+    text-align:center;
+  }
+  .hero-actions>.inline-link{
+    border:1px solid #b9cce0;
+    background:#fff;
+    color:#173c75;
+    font-size:12px;
+  }
+  .whatsapp-float{
+    width:44px;
+    height:44px;
+    right:max(12px,env(safe-area-inset-right));
+    bottom:calc(12px + env(safe-area-inset-bottom));
+  }
+  .whatsapp-float svg{width:21px;height:21px}
+}
+.whatsapp-float.is-hidden{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transform:translateY(8px);
+}
+.navigation-drawer{
+  background:#142d70!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:0 14px 34px rgba(11,31,58,.24)!important;
+}
+.drawer-links a{
+  color:#fff!important;
+}
+.drawer-links a:hover,
+.drawer-links a:focus-visible{
+  background:rgba(255,255,255,.14)!important;
+  color:#fff!important;
+}
+.site-header .drawer-toggle{color:#fff}
