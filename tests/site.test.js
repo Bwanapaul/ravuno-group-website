@@ -1093,9 +1093,9 @@ test("homepage product posters sit below DOSH, product orders are direct WhatsAp
     assert.doesNotMatch(page,/class="distribution-points"/);
     const form=page.slice(page.indexOf('<form id="distributor-form"'),page.indexOf('</form>'));
     for(const id of ["dist-product","dist-name","dist-town","dist-phone"]) assert.match(form,new RegExp('for="'+id+'"[^>]*>[\\s\\S]*?\\*'));
-    assert.match(form,/legend[^>]*>[^<]*\\*/);
+    assert.match(form,/legend[^>]*>[^<]*\*/);
     assert.match(form,/role="alert"/);
-    assert.match(form,/required-fields-message/);
+    assert.match(form,/data-i18n="requiredFieldsMessage"/);
     assert.doesNotMatch(form,/Commerçants|Distributeurs/);
     assert.match(page,/class="hero-intro"[^>]*data-i18n="t181"/);
     assert.match(page,/href="#footer-contact"[^>]*>[\\s\\S]*?data-i18n="t005"/);
