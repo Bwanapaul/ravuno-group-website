@@ -201,7 +201,25 @@ const translations = {
     "aboutTitle": "À propos de nous — RAVUNO GROUP",
     "aboutDescription": "Découvrez RAVUNO GROUP, un groupe privé d’origine burundaise.",
     "sectorsTitle": "Nos secteurs d’activité — RAVUNO GROUP",
-    "sectorsDescription": "Découvrez les six secteurs d’activité et les orientations de développement de RAVUNO GROUP."
+    "sectorsDescription": "Découvrez les six secteurs d’activité et les orientations de développement de RAVUNO GROUP.",
+    "aria01": "RAVUNO GROUP — accueil",
+    "aria02": "RAVUNO GROUP — accueil",
+    "aria03": "Ouvrir le menu",
+    "aria04": "Navigation principale",
+    "aria05": "Secteurs d’activité",
+    "aria06": "Les six secteurs d’activité",
+    "aria07": "Photo précédente",
+    "aria08": "Photo suivante",
+    "aria09": "Choisir le format DOSH",
+    "aria10": "Choisir le format Zuri Beauty Soap",
+    "aria11": "Affiche DOSH agrandie",
+    "aria12": "Fermer",
+    "aria13": "Détaillant",
+    "aria14": "Distribution",
+    "aria15": "Navigation de pied de page",
+    "aria16": "Domaines d’activité",
+    "aria17": "Contacter RAVUNO GROUP sur WhatsApp",
+    "aria18": "Navigation entre les secteurs"
   },
   "en": {
     "t001": "Skip to main content",
@@ -405,7 +423,25 @@ const translations = {
     "aboutTitle": "About Us — RAVUNO GROUP",
     "aboutDescription": "Discover RAVUNO GROUP, a privately owned business group originating in Burundi.",
     "sectorsTitle": "Business sectors — RAVUNO GROUP",
-    "sectorsDescription": "Explore RAVUNO GROUP’s six business sectors and development directions."
+    "sectorsDescription": "Explore RAVUNO GROUP’s six business sectors and development directions.",
+    "aria01": "RAVUNO GROUP — Home",
+    "aria02": "RAVUNO GROUP — Home",
+    "aria03": "Open menu",
+    "aria04": "Main navigation",
+    "aria05": "Business sectors",
+    "aria06": "The six business sectors",
+    "aria07": "Previous photo",
+    "aria08": "Next photo",
+    "aria09": "Choose DOSH size",
+    "aria10": "Choose Zuri Beauty Soap size",
+    "aria11": "Enlarged DOSH poster",
+    "aria12": "Close",
+    "aria13": "Retailer",
+    "aria14": "Distribution",
+    "aria15": "Footer navigation",
+    "aria16": "Business areas",
+    "aria17": "Contact RAVUNO GROUP on WhatsApp",
+    "aria18": "Sector navigation"
   }
 };
 export default translations;
