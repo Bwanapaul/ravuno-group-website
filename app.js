@@ -53,6 +53,10 @@ if (typeof document !== "undefined") {
       const value = dictionary[node.dataset.i18n];
       if (value !== undefined) node.innerHTML = value;
     });
+    document.querySelectorAll("[data-i18n-content]").forEach(node => {
+      const value = dictionary[node.dataset.i18nContent];
+      if (value !== undefined) node.setAttribute("content", value);
+    });
     document.querySelectorAll("[data-i18n-alt]").forEach(node => {
       const value = dictionary[node.dataset.i18nAlt];
       if (value !== undefined) node.alt = value;
