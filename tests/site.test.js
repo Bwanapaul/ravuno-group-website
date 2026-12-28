@@ -599,8 +599,8 @@ test("homepage displays the complete corporate motto and removes redundant secti
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
   for (const page of [html, astro]) {
     const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="corporate-portfolio"'));
-    assert.match(hero, /data-en="Building Industries\. Creating Opportunities\. Transforming Africa\."/);
-    assert.match(hero, /data-fr="Bâtir l’industrie\. Créer des opportunités\. Transformer l’Afrique\."/);
+    assert.match(translations, /Building Industries\. Creating Opportunities\. Transforming Africa\./);
+    assert.match(translations, /Bâtir l’industrie\. Créer des opportunités\. Transformer l’Afrique\./);
     assert.doesNotMatch(page, /OUR BUSINESS AREAS|NOS DOMAINES D’ACTIVITÉ/);
     assert.doesNotMatch(page, /DOSH PARTNERS|PARTENAIRES DOSH/);
     const distribution = page.slice(page.indexOf('<section class="distribution-section"'), page.indexOf('<section class="contact-section"'));
@@ -665,7 +665,7 @@ test("About Us uses the shared site top bar with its page title and no duplicate
   assert.doesNotMatch(about, /about-back|about-language/);
   assert.equal((about.match(/<h1\b/g) || []).length, 1);
   assert.doesNotMatch(about, /class="profile-nav|class="profile-hero/);
-  assert.match(homepage, /href="about\.html"[\s\S]*?data-en="About Us"/);
+  assert.match(homepage, /href="about\.html"[\s\S]*?About Us/);
 });
 
 
@@ -851,8 +851,8 @@ test("French and English use one central translation dictionary with persistent,
     readFile(new URL("../sectors.html", import.meta.url), "utf8"),
     readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8")
   ]);
-  assert.match(translations, /fr:/);
-  assert.match(translations, /en:/);
+  assert.match(translations, /"fr":/);
+  assert.match(translations, /"en":/);
   for (const page of [home, about, sectors, astro]) {
     assert.doesNotMatch(page, /data-fr=|data-en=|data-alt-fr=|data-alt-en=|data-size-fr=|data-size-en=/);
     assert.match(page, /data-i18n=/);
