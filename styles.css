@@ -3492,3 +3492,35 @@ body.all-sectors-page{
   .site-footer-expanded .footer-identity{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.contact-method{transition:none}}
+
+
+/* Sector page: remove excess vertical air while preserving full-width imagery. */
+.all-sectors-page .sectors-hero{
+  padding:38px clamp(22px,6vw,88px) 28px!important;
+}
+.all-sectors-page .sectors-hero h1{margin:0 0 12px!important}
+.all-sectors-page .sectors-hero>p:not(.overline){margin:0 0 16px!important;line-height:1.6}
+.all-sectors-page .all-sectors-nav{margin-top:16px!important;gap:8px}
+.all-sectors-page .all-sector-entry{padding-bottom:0!important}
+.all-sectors-page .sector-copy{padding:24px clamp(22px,4.2vw,64px)!important}
+.all-sectors-page .sector-copy h2{margin:0 0 12px!important}
+.all-sectors-page .sector-detail-intro{margin:0!important;line-height:1.6}
+.all-sectors-page .sector-detail-content{
+  padding:24px clamp(22px,4.2vw,72px)!important;
+  gap:clamp(18px,3vw,42px)!important;
+}
+.all-sectors-page .sector-detail-content h2{margin:0 0 10px!important}
+.all-sectors-page .sector-detail-content h3{margin:12px 0 8px!important}
+.all-sectors-page .sector-detail-content>div+div>p,
+.all-sectors-page .sector-detail-content ul{line-height:1.65!important}
+.all-sectors-page .sector-detail-note{padding:14px clamp(22px,4.2vw,72px)!important}
+@media(max-width:767px){
+  .all-sectors-page .sectors-hero{padding:32px 20px 24px!important}
+  .all-sectors-page .sectors-hero>p:not(.overline){margin-bottom:12px!important}
+  .all-sectors-page .all-sectors-nav{margin-top:12px!important;gap:7px}
+  .all-sectors-page .sector-media{height:clamp(210px,58vw,280px)!important;min-height:210px!important}
+  .all-sectors-page .sector-copy{padding:20px 20px 24px!important}
+  .all-sectors-page .sector-copy h2{margin-bottom:9px!important}
+  .all-sectors-page .sector-detail-content{padding:22px 20px!important;gap:14px!important}
+  .all-sectors-page .sector-detail-note{padding:12px 20px!important}
+}
