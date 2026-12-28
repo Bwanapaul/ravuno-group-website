@@ -685,3 +685,14 @@ test("homepage cards and sector-page photography have no visible illustrative la
   }
   assert.doesNotMatch(sectors, /sector-visual-credit|Photographie illustrative|Illustrative photograph/);
 });
+
+
+test("sector page omits redundant group overlines and uses compact vertical spacing", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const sectors = await readFile(new URL("../sectors.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.doesNotMatch(sectors, /RAVUNO GROUP · (?:AREAS OF DEVELOPMENT|PORTFOLIO OF ACTIVITIES|DOMAINES DE DÉVELOPPEMENT|PORTEFEUILLE D’ACTIVITÉS)/);
+  assert.match(css, /\.all-sectors-page \.sector-copy\s*\{[^}]*padding:24px/);
+  assert.match(css, /\.all-sectors-page \.sector-detail-content\s*\{[^}]*padding:24px/);
+  assert.match(css, /\.all-sectors-page \.sectors-hero\s*\{[^}]*padding:38px/);
+});
