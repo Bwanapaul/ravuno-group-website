@@ -629,7 +629,7 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const translations = await readFile(new URL("../content.json", import.meta.url), "utf8");
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
-  assert.match(translations, /"t169": "<span class=&quot;hero-brand&quot;>RAVUNO GROUP\.<\/span>"/);
+  assert.match(translations, /"t169": "Les savons DOSH et Zuri"/);
   assert.doesNotMatch(hero, /data-hero-product-slide|hero-product-slideshow|hero-art/);
   assert.doesNotMatch(js, /heroProductSlides|data-hero-product-slide/);
   assert.match(html, /rel="preload" as="image" href="\/file_00000000db54921183a967b781807ccb\.png" fetchpriority="high"/);
