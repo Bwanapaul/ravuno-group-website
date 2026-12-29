@@ -1106,3 +1106,13 @@ test("homepage product posters sit below DOSH, product orders are direct WhatsAp
   assert.match(js,/requiredFieldsMessage/);
   assert.match(js,/whatsappGreeting/);
 });
+
+
+test("review pages are noindex and use the RAVUNO navy browser theme colour", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const path of ["index.html","about.html","sectors.html","src/pages/index.astro"]) {
+    const html = await readFile(new URL("../"+path, import.meta.url), "utf8");
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+    assert.match(html, /<meta name="theme-color" content="#142d70">/);
+  }
+});
