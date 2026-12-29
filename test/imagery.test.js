@@ -75,7 +75,7 @@ test("every shipped page has review noindex and the correct browser theme color"
   for (const [path, theme] of pages) {
     const html = await readFile(new URL("../" + path, import.meta.url), "utf8");
     assert.match(html, /<meta\s+name="robots"\s+content="noindex, nofollow"\s*\/?\s*>/i, path + " must stay out of search indexes on review");
-    assert.match(html, new RegExp('<meta\\\s+name="theme-color"\\\s+content="' + theme.replace("#", "\\\\#") + '"'), path + " theme color");
+    assert.ok(html.includes(`<meta name="theme-color" content="${theme}">`), path + " theme color");
   }
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
   assert.match(astro, /<meta\s+name="robots"\s+content="noindex, nofollow"/i);
