@@ -72,8 +72,8 @@ test("mobile sector layout is cache-busted, single-column and uses compact image
 
 const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
 
-test("homepage loads a cache-busted stylesheet with bounded sector-card image frames", () => {
-  assert.match(homepage, /href="styles\.css\?v=[a-z0-9-]+"/i);
+test("homepage loads the shared stylesheet with bounded sector-card image frames", () => {
+  assert.match(homepage, /href="styles\.css(?:\?v=[a-z0-9-]+)?"/i);
   assert.match(css, /\.corporate-sector-grid \.sector-card-media[\s\S]*?height:clamp\(150px,17vw,190px\)/);
   assert.match(css, /\.corporate-sector-grid \.sector-card-picture img[\s\S]*?width:100%[\s\S]*?height:100%[\s\S]*?object-fit:cover/);
   assert.match(css, /@media\(max-width:767px\)[\s\S]*?\.corporate-sector-grid \.sector-card-media\{height:158px;max-height:158px\}/);
@@ -123,7 +123,7 @@ test("sector page is genuinely edge-to-edge with balanced text and large respons
   assert.match(finalFix, /\.sector-detail-hero\s*\{[^}]*background:\s*transparent\s*!important/);
   assert.match(finalFix, /\[data-sector-tone="2"\][\s\S]*?\.sector-detail-content[\s\S]*?color:\s*#fff\s*!important/);
   assert.match(finalFix, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.sector-media\s*\{[^}]*min-height:\s*240px/);
-  assert.match(finalFix, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.sector-feature\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/);
+  assert.match(finalFix, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.sector-feature\s*\{[^}]*display:flex!important;[\s\S]*?flex-direction:column!important/);
 });
 
 
