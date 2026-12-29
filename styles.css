@@ -5329,3 +5329,10 @@ body:not(.ravuno-no-motion) .hero-copy{
 
 /* Desktop navigation is opt-in; the original mobile drawer remains the default. */
 .desktop-nav{display:none}
+
+/* Tablet footer stays balanced in two columns; the four-column footer starts at desktop width. */
+@media(min-width:768px) and (max-width:1023px){
+  .site-footer-expanded .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .site-footer-expanded .footer-contact-column,
+  .site-footer-expanded .footer-location-column{grid-column:auto;grid-row:auto}
+}
