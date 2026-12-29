@@ -1232,6 +1232,7 @@ test("RAVUNO performance and motion preferences: early language, image priority,
   assert.match(home, /loading="lazy"/);
   assert.match(app, /language-pending/);
   assert.match(app, /product-image-changing/);
+  assert.doesNotMatch(app, /querySelectorAll\("\\[data-reveal\\]"\)/);
   assert.doesNotMatch(css, /body\.motion-ready \[data-reveal\]\s*\{/);
   assert.match(css, /transition[^;]*150ms/);
   assert.match(css, /transition[^;]*200ms/);
