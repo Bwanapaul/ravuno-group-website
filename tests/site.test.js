@@ -60,7 +60,7 @@ test("the product range has two product cards with selectable sizes and one What
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
-  const translations = await readFile(new URL("../translations.js", import.meta.url), "utf8");
+  const translations = await readFile(new URL("../content.json", import.meta.url), "utf8");
   for (const page of [html, astro]) {
     const products = page.slice(page.indexOf('<section class="range-section"'), page.indexOf('<section class="distribution-section"'));
     assert.equal((products.match(/data-product-card/g) || []).length, 2);
@@ -596,7 +596,7 @@ test("homepage displays the complete corporate motto and removes redundant secti
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
-  const translations = await readFile(new URL("../translations.js", import.meta.url), "utf8");
+  const translations = await readFile(new URL("../content.json", import.meta.url), "utf8");
   for (const page of [html, astro]) {
     const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="corporate-portfolio"'));
     assert.match(translations, /Building Industries\. Creating Opportunities\. Transforming Africa\./);
@@ -627,7 +627,7 @@ test("homepage hero uses the headquarters photograph with readable text layered 
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  const translations = await readFile(new URL("../translations.js", import.meta.url), "utf8");
+  const translations = await readFile(new URL("../content.json", import.meta.url), "utf8");
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('<section class="corporate-portfolio"'));
   assert.match(translations, /"t169": "<span class=&quot;hero-brand&quot;>RAVUNO GROUP\.<\/span>"/);
   assert.doesNotMatch(hero, /data-hero-product-slide|hero-product-slideshow|hero-art/);
@@ -785,7 +785,7 @@ test("footer contact email and WhatsApp number stay on one line on narrow screen
 test("footer stays compact with concise business-area labels and a strict two-row layout", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const dict = await readFile(new URL("../translations.js", import.meta.url), "utf8");
+  const dict = await readFile(new URL("../content.json", import.meta.url), "utf8");
   for (const file of ["index.html", "about.html", "sectors.html"]) {
     const html = await readFile(new URL("../" + file, import.meta.url), "utf8");
     const footer = html.slice(html.lastIndexOf("<footer"), html.lastIndexOf("</footer>"));
@@ -847,7 +847,7 @@ test("promotional posters are moved to a compact tap-to-open gallery outside the
 test("French and English use one central translation dictionary with persistent, correctly labelled switching", async () => {
   const { readFile } = await import("node:fs/promises");
   const [translations, js, home, about, sectors, astro] = await Promise.all([
-    readFile(new URL("../translations.js", import.meta.url), "utf8"),
+    readFile(new URL("../content.json", import.meta.url), "utf8"),
     readFile(new URL("../app.js", import.meta.url), "utf8"),
     readFile(new URL("../index.html", import.meta.url), "utf8"),
     readFile(new URL("../about.html", import.meta.url), "utf8"),
@@ -927,7 +927,7 @@ test("homepage follows the requested conversion-first section order and removes 
   const [home, astro, translations] = await Promise.all([
     readFile(new URL("../index.html", import.meta.url), "utf8"),
     readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8"),
-    readFile(new URL("../translations.js", import.meta.url), "utf8")
+    readFile(new URL("../content.json", import.meta.url), "utf8")
   ]);
   for (const page of [home, astro]) {
     const order = [
@@ -961,7 +961,7 @@ test("homepage follows the requested conversion-first section order and removes 
 
 test("About and Sectors use one sector taxonomy, a single status note, and concise sector profiles", async () => {
  const { readFile } = await import("node:fs/promises");
- const [about,sectors,home,translations]=await Promise.all(["about.html","sectors.html","index.html","translations.js"].map(path=>readFile(new URL("../"+path,import.meta.url),"utf8")));
+ const [about,sectors,home,translations]=await Promise.all(["about.html","sectors.html","index.html","content.json"].map(path=>readFile(new URL("../"+path,import.meta.url),"utf8")));
  const names=["Manufacturing","Agriculture","Food processing","Engineering","Trade and supplies","Water services"];
  assert.equal((about.match(/data-i18n="t185"/g)||[]).length,0);
   assert.equal((sectors.match(/data-i18n="t185"/g)||[]).length,1);
@@ -1046,7 +1046,7 @@ test("sector taxonomy, section headings, status labels, product and distribution
     readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8"),
     readFile(new URL("../about.html", import.meta.url), "utf8"),
     readFile(new URL("../sectors.html", import.meta.url), "utf8"),
-    readFile(new URL("../translations.js", import.meta.url), "utf8")
+    readFile(new URL("../content.json", import.meta.url), "utf8")
   ]);
   const pages = [home, astro, about, sectors];
   for (const page of pages) {
@@ -1159,7 +1159,7 @@ test("reported Sectors, form, About spacing and shared header bugs stay fixed", 
 test("RAVUNO finishing pass: hero, product gallery, retailer form, sector cards, page CTAs, footer and floating WhatsApp", async () => {
   const { readFile } = await import("node:fs/promises");
   const [home, astro, about, sectors, js, css, translations] = await Promise.all(
-    ["index.html","src/pages/index.astro","about.html","sectors.html","app.js","styles.css","translations.js"].map(path => readFile(new URL("../"+path, import.meta.url), "utf8"))
+    ["index.html","src/pages/index.astro","about.html","sectors.html","app.js","styles.css","content.json"].map(path => readFile(new URL("../"+path, import.meta.url), "utf8"))
   );
   for (const page of [home, astro]) {
     const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="range-section"'));
@@ -1196,7 +1196,7 @@ test("RAVUNO finishing pass: hero, product gallery, retailer form, sector cards,
 
 test("RAVUNO homepage and About copy use the approved bilingual wording", async () => {
   const { readFile } = await import("node:fs/promises");
-  const [home, astro, about, sectors, translations] = await Promise.all(["index.html","src/pages/index.astro","about.html","sectors.html","translations.js"].map(path => readFile(new URL("../"+path, import.meta.url), "utf8")));
+  const [home, astro, about, sectors, translations] = await Promise.all(["index.html","src/pages/index.astro","about.html","sectors.html","content.json"].map(path => readFile(new URL("../"+path, import.meta.url), "utf8")));
   for (const page of [home, astro]) {
     assert.match(page, /<h1 data-i18n="t169">Les savons DOSH et Zuri<\/h1>/);
     assert.match(page, /class="hero-intro"[^>]*>Commandez sur WhatsApp ou vendez-les dans votre boutique\. Par RAVUNO GROUP, au Burundi\./);
