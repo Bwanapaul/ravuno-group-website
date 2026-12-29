@@ -966,7 +966,7 @@ test("About and Sectors use one sector taxonomy, a single status note, and conci
  const names=["Manufacturing","Agriculture","Food processing","Engineering","Trade & supplies","Water services"];
  assert.equal((about.match(/data-i18n="t185"/g)||[]).length,0);
   assert.equal((sectors.match(/data-i18n="t185"/g)||[]).length,1);
- for(const page of [home,about,sectors]){const footer=page.slice(page.lastIndexOf("<footer"),page.lastIndexOf("</footer>"));for(const key of ["t073","t074","t075","t076","t077","t078"])assert.ok(footer.includes("data-i18n=\\""+key+"\\""),"footer sector key "+key);}
+ for(const page of [home,about,sectors]){const footer=page.slice(page.lastIndexOf("<footer"),page.lastIndexOf("</footer>"));for(const key of ["t073","t074","t075","t076","t077","t078"])assert.ok(footer.includes('data-i18n="'+key+'"'),"footer sector key "+key);}
   for(const name of names)assert.ok(translations.includes("\\""+name+"\\""),"English sector label "+name);
  const entries=[...sectors.matchAll(/<section class="all-sector-entry"[^>]*>([\s\S]*?)(?=<section class="all-sector-entry"|<\/main>)/g)].map(x=>x[1]);assert.equal(entries.length,6);
  for(const entry of entries){assert.equal((entry.match(/<img\b/g)||[]).length,1);assert.equal((entry.match(/<li>/g)||[]).length,3);assert.doesNotMatch(entry,/Development status|Statut de développement|Develop with method|Développer avec méthode|OUR APPROACH|NOTRE APPROCHE/i);assert.doesNotMatch(entry,/sector-detail-note|sector-detail-status/);const d=entry.match(/class="sector-detail-intro"[^>]*>([\s\S]*?)<\/p>/)?.[1]||"";assert.equal((d.match(/[.!?](?:\s|$)/g)||[]).length,2);}
