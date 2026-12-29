@@ -40,7 +40,7 @@ test("saved language is applied before first paint without a language flash", ()
     assert.match(head, /ravunoSavedLanguage/);
     assert.match(head, /language-pending/);
   }
-  assert.match(app, /let language = content\\.defaultLanguage/);
+  assert.match(app, /let language = content\.defaultLanguage/);
   assert.match(app, /localStorage\\.getItem\\("ravuno-language"\\)/);
   assert.match(app, /document\\.documentElement\\.classList\\.remove\\("language-pending"\\)/);
   assert.match(app, /language = language === "fr" \\? "en" : "fr"/);
