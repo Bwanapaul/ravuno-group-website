@@ -58,7 +58,7 @@ test("sector image alternative text follows the selected French or English langu
       assert.ok(content.translations.en[key] !== undefined, "missing English alt text: " + key);
     }
   }
-  assert.match(app, /querySelectorAll\("\\[data-i18n-alt\\]"\)/);
+  assert.match(app, /querySelectorAll\("\[data-i18n-alt\]"\)/);
   assert.match(app, /node\.alt\s*=\s*value/);
 });
 
