@@ -7,7 +7,7 @@ const expected = [
   ['index.html#top', 'data-fr="Accueil" data-en="Home"'],
   ['about.html', 'data-fr="À propos de nous" data-en="About Us"'],
   ['sectors.html', 'data-fr="Secteurs" data-en="Sectors"'],
-  ['index.html#contact', 'data-fr="Contact" data-en="Contact"'],
+  ['#footer-contact', 'data-fr="Contact" data-en="Contact"'],
 ];
 
 test("all public pages use the same concise four-destination primary navigation", async () => {
@@ -57,5 +57,35 @@ test("every public page exposes exactly one semantic page-level h1", async () =>
   for (const path of pages) {
     const html = await readFile(new URL("../" + path, import.meta.url), "utf8");
     assert.equal((html.match(/<h1\b/g) || []).length, 1, path + " must expose one h1");
+  }
+});
+
+
+test("all local page links and fragment targets resolve in both language versions", async () => {
+  const { access } = await import("node:fs/promises");
+  const rootPages = ["index.html", "about.html", "sectors.html", "agriculture.html", "contact.html", "distributors.html", "engineering.html", "food-processing.html", "manufacturing.html", "products.html", "trading.html", "water-services.html"];
+  const sources = new Map();
+  for (const page of rootPages) sources.set(page, await readFile(new URL("../" + page, import.meta.url), "utf8"));
+  const ids = new Map([...sources].map(([page, html]) => [page, new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]))]));
+  const failures = [];
+  for (const [page, html] of sources) {
+    for (const [, rawHref] of html.matchAll(/\\bhref=["']([^"'<>]+)["']/g)) {
+      if (/^(?:https?:|mailto:|tel:|sms:|javascript:|data:|\\/\\/)/i.test(rawHref)) continue;
+      const target = new URL(rawHref, "https://ravuno.test/" + page);
+      let targetPage = decodeURIComponent(target.pathname.replace(/^\\//, ""));
+      if (!targetPage || targetPage.endsWith("/")) targetPage += "index.html";
+      if (!sources.has(targetPage)) {
+        failures.push(page + " -> " + rawHref + " (missing page " + targetPage + ")");
+        continue;
+      }
+      if (target.hash && !ids.get(targetPage).has(decodeURIComponent(target.hash.slice(1)))) {
+        failures.push(page + " -> " + rawHref + " (missing #" + target.hash.slice(1) + " in " + targetPage + ")");
+      }
+    }
+  }
+  assert.deepEqual(failures, [], "broken internal links:\\n" + failures.join("\\n"));
+  for (const [page, html] of sources) {
+    const bilingualLinks = [...html.matchAll(/<a\\b(?=[^>]*data-fr=)(?=[^>]*data-en=)[^>]*href=["']([^"']+)["']/g)];
+    assert.ok(bilingualLinks.length > 0, page + " must expose bilingual links");
   }
 });
