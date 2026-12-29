@@ -954,7 +954,7 @@ test("homepage follows the requested conversion-first section order and removes 
     assert.match(page, /class="gallery-section"[^>]*hidden/);
     assert.doesNotMatch(page, /class="contact-section"/);
   }
-  assert.match(translations, /"t181": "A Burundian private group/);
+  assert.match(translations, /"t181": "Order on WhatsApp or stock them in your shop\\. From RAVUNO GROUP, Burundi\\."/);
   assert.match(translations, /"t182": "Become a distributor"/);
   assert.match(translations, /"t184": "Read more about us"/);
 });
@@ -1061,7 +1061,7 @@ test("sector taxonomy, section headings, status labels, product and distribution
     assert.match(page, /data-i18n="t188">En développement/);
     assert.equal((page.match(/data-i18n="t189">Projet futur/g) || []).length, 5);
     assert.match(page, /data-i18n="t045">SAVON MULTIUSAGE/);
-    assert.match(page, /data-i18n="t058">Vous êtes commerçant ou distributeur et souhaitez proposer nos savons/);
+    assert.match(page, /data-i18n="t058">Vous voulez vendre nos savons dans votre région/);
     assert.doesNotMatch(page, /section-label-number">0[23]/);
     assert.doesNotMatch(page, /alt="[^"]*(?:multipurpose soap product|Zuri Beauty Soap product|Metal fabrication workshop|A farmer harvesting|Fresh vegetables being washed|Precision metal components|Warehouse worker organizing|Aerial view of circular)/);
   }
