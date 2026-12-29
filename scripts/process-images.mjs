@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const mirrorPublic = process.argv.includes("--public-copy");
 const groups = [
   ...content.products.flatMap(product => [
-    ...(product.source ? [{ category: "products", image: product.image, source: product.source, maxWidth: product.maxWidth || 1000 }] : []),
+    ...(product.source && !product.sizes.some(size => size.image === product.image) ? [{ category: "products", image: product.image, source: product.source, maxWidth: product.maxWidth || 1000 }] : []),
     ...product.sizes.filter(size => size.source).map(size => ({ category: "products", ...size }))
   ]),
   ...content.posters.map(poster => ({ category: "posters", ...poster })),
