@@ -145,6 +145,8 @@ if (typeof document !== "undefined") {
         option.setAttribute("aria-pressed", String(selected));
       });
       const orderLink = card.querySelector("[data-order-product]");
+      const productImage = card.querySelector("[data-product-image]");
+      if (productImage && button.dataset.imageSrc) productImage.src = button.dataset.imageSrc;
       if (orderLink) orderLink.href = buildWhatsAppUrl(buildProductEnquiryMessage(card.dataset.productName, translations[language][button.dataset.sizeKey], language));
     }));
     card.querySelector("[data-order-product]")?.addEventListener("click", event => {
@@ -166,11 +168,16 @@ if (typeof document !== "undefined") {
   });
   const distributorForm = document.querySelector("#distributor-form");
   const floatingWhatsApp = document.querySelector(".whatsapp-float");
-  if (distributorForm && floatingWhatsApp && "IntersectionObserver" in window) {
-    const formVisibilityObserver = new IntersectionObserver(([entry]) => {
-      floatingWhatsApp.classList.toggle("is-hidden", Boolean(entry?.isIntersecting));
+  if (floatingWhatsApp && "IntersectionObserver" in window) {
+    const coveredZones = new Set();
+    const floatingVisibilityObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) coveredZones.add(entry.target);
+        else coveredZones.delete(entry.target);
+      });
+      floatingWhatsApp.classList.toggle("is-hidden", coveredZones.size > 0);
     }, { threshold: 0.01 });
-    formVisibilityObserver.observe(distributorForm);
+    [distributorForm, ...document.querySelectorAll("[data-order-product], .site-footer")].filter(Boolean).forEach(zone => floatingVisibilityObserver.observe(zone));
   }
   document.querySelector("#distributor-form")?.addEventListener("submit", event => {
     event.preventDefault();
