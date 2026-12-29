@@ -1213,5 +1213,5 @@ test("RAVUNO homepage and About copy use the approved bilingual wording", async 
   assert.match(about, /data-i18n="t106">Nous commençons par la fabrication/);
   assert.match(about, /data-i18n="t118">Comment nous comptons nous développer/);
   assert.doesNotMatch(sectors, /data-i18n="t122"/);
-  for (const phrase of ["DOSH and Zuri soaps","Order on WhatsApp or stock them in your shop. From RAVUNO GROUP, Burundi.","Our soaps","Pick a size and order on WhatsApp.","1 kg, sky blue","1 kg, white","Become a distributor","Want to sell our soaps in your area? Send us your details on WhatsApp.","We\\u0027re starting with manufacturing. The other five sectors come later.","How we plan to grow"]) assert.ok(translations.includes(phrase), "Missing English copy: "+phrase);
+  for (const phrase of ["DOSH and Zuri soaps","Order on WhatsApp or stock them in your shop. From RAVUNO GROUP, Burundi.","Our soaps","Pick a size and order on WhatsApp.","1 kg, sky blue","1 kg, white","Become a distributor","Want to sell our soaps in your area? Send us your details on WhatsApp.","starting with manufacturing. The other five sectors come later.","How we plan to grow"]) assert.ok(translations.includes(phrase), "Missing English copy: "+phrase);
 });
