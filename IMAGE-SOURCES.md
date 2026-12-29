@@ -19,8 +19,8 @@ The following six Unsplash images are reused in the homepage sector cards and th
 
 | Display order | Original image URL | Source / licence review |
 |---|---|---|
-| Bujumbura city photograph | https://upload.wikimedia.org/wikipedia/commons/4/40/Bujumbura.JPG | https://commons.wikimedia.org/wiki/File:Bujumbura.JPG — verify the file page and current reuse terms before launch. |
-| Pexels photograph 8877381 | https://images.pexels.com/photos/8877381/pexels-photo-8877381.jpeg | https://www.pexels.com/photo/8877381/ and https://www.pexels.com/license/ |
+| Bujumbura city photograph | https://upload.wikimedia.org/wikipedia/commons/4/40/Bujumbura.JPG | https://commons.wikimedia.org/wiki/File:Bujumbura.JPG — the file page records a public-domain dedication by the copyright holder. Preserve the file-page link in the project records. |
+| Pexels photograph 8877381 | https://images.pexels.com/photos/8877381/pexels-photo-8877381.jpeg | https://www.pexels.com/photo/8877381/ and https://www.pexels.com/license/ — Pexels says attribution is not required but is appreciated; verify the photographer on the individual photo page. |
 | Unsplash photograph 1 | https://images.unsplash.com/photo-1748256086767-8974ee677f77 | https://unsplash.com/license |
 | Unsplash photograph 2 | https://images.unsplash.com/photo-1739298061707-cefee19941b7 | https://unsplash.com/license |
 | Unsplash photograph 3 | https://images.unsplash.com/photo-1744907895363-d351aa6019ef | https://unsplash.com/license |
