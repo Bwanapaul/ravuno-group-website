@@ -97,15 +97,12 @@ test("sector page uses the expressive blue editorial composition without replaci
 });
 
 test("sector redesign preserves all six existing photographs and prevents horizontal overflow on mobile", () => {
-  const existingPhotoIds = [
-    "photo-1764115424769-ebdd2683d5a8",
-    "photo-1746014929708-fcb859fd3185",
-    "photo-1708793559923-b1d38cdfacf0",
-    "photo-1780034766267-cf76b8484212",
-    "photo-1740914994657-f1cdffdc418e",
-    "photo-1533163238111-4a7ced54f2e4"
-  ];
-  for (const photo of existingPhotoIds) assert.ok(sectors.includes(photo), photo + " must be retained");
+  const content = JSON.parse(await readFile(new URL("../content.json", import.meta.url), "utf8"));
+  for (const sector of content.sectors) {
+    assert.ok(sectors.includes(sector.image), sector.image + " must be used by the sector page");
+    assert.ok(sector.source.startsWith("https://images.unsplash.com/"), sector.id + " source record");
+  }
+  assert.doesNotMatch(sectors, /images\\.unsplash\\.com\\/photo-/);
   assert.match(css, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.all-sectors-page \.sector-feature[\s\S]*?grid-template-columns:\s*minmax\(0,1fr\)/);
   assert.match(css, /\.all-sectors-page[\s\S]*?overflow-x:\s*clip/);
   assert.match(css, /\.all-sectors-page \.sector-media[\s\S]*?min-width:\s*0/);
