@@ -1226,8 +1226,8 @@ test("RAVUNO performance and motion preferences: early language, image priority,
     const head = page.slice(0, page.indexOf("</head>"));
     assert.match(head, /<script>[^<]*ravuno-language[^<]*<\/script>/);
     assert.match(head, /language-pending/);
-    assert.match(page, /scroll-padding-top:\s*82px|scroll-margin-top:\s*82px/);
   }
+  assert.match(css, /scroll-padding-top:\s*82px/);
   assert.match(home, /fetchpriority="high"/);
   assert.match(home, /loading="lazy"/);
   assert.match(app, /language-pending/);
