@@ -245,19 +245,6 @@ if (typeof document !== "undefined") {
   }
 
 
-  // Sector cards remain user-controlled: no automatic horizontal movement.
-  const revealTargets = [...document.querySelectorAll("[data-reveal]")];
-  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-  if (revealTargets.length && !reduceMotion && "IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        entry.target.classList.toggle("is-visible", entry.isIntersecting);
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
-    revealTargets.forEach(target => revealObserver.observe(target));
-    document.body.classList.add("motion-ready");
-  }
-
   document.querySelectorAll(".year").forEach(node => { node.textContent = new Date().getFullYear(); });
   // Direction-aware masthead: collapse on downward scroll and reveal on upward scroll.
   if (siteHeader) {
