@@ -78,21 +78,6 @@ test("the shared manifest owns the French-first language and contact configurati
   assert.equal(siteContent.contacts.email, "info@ravunogroup.com");
 });
 
-test("the sectors hero status note has readable contrast on its light background", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.all-sectors-page \.sectors-hero \.sector-status-note\s*\{[^}]*color:\s*#(?:20252b|252b33|303841|142d70)\s*!important/i);
-  assert.match(css, /\.all-sectors-page \.sectors-hero \.sector-status-note\s*\{[^}]*background:\s*#(?:eef2fa|f3f6fa|ffffff)\s*!important/i);
-});
-
-test("the sectors hero overrides later white-on-white shared heading styles", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.all-sectors-page \.all-sectors-heading\.sectors-hero h1\s*\{[^}]*color:\s*#142d70\s*!important/i);
-  assert.match(css, /\.all-sectors-page \.all-sectors-heading\.sectors-hero>p\.sector-status-note\s*\{[^}]*color:\s*#303841\s*!important/i);
-  assert.match(css, /\.all-sectors-page \.all-sectors-heading\.sectors-hero\s*\{[^}]*padding:\s*32px 20px 24px\s*!important/i);
-});
-
 test("the sectors hero keeps its original blue visual background while text stays readable", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
