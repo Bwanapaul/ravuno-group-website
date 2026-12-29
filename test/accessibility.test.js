@@ -41,9 +41,9 @@ test("saved language is applied before first paint without a language flash", ()
     assert.match(head, /language-pending/);
   }
   assert.match(app, /let language = content\.defaultLanguage/);
-  assert.match(app, /localStorage\\.getItem\\("ravuno-language"\\)/);
-  assert.match(app, /document\\.documentElement\\.classList\\.remove\\("language-pending"\\)/);
-  assert.match(app, /language = language === "fr" \\? "en" : "fr"/);
+  assert.match(app, /localStorage\.getItem\("ravuno-language"\)/);
+  assert.match(app, /document\.documentElement\.classList\.remove\("language-pending"\)/);
+  assert.match(app, /language = language === "fr" \? "en" : "fr"/);
 });
 
 test("focus is visible for keyboard users across links, buttons and form controls", () => {
