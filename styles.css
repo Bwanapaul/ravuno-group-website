@@ -4968,3 +4968,71 @@ body:not(.ravuno-no-motion) .hero-copy{
     margin-top:12px!important;
   }
 }
+
+
+/* Restore the original image-led sectors hero; keep its white type on the blue artwork. */
+.all-sectors-page .all-sectors-heading.sectors-hero{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(52,202,239,.88) 0,rgba(52,202,239,.28) 24%,transparent 48%),
+    radial-gradient(ellipse at 12% 100%,rgba(24,127,224,.9) 0,transparent 48%),
+    linear-gradient(118deg,#064b9f 0%,#075fbd 42%,#087fe1 76%,#14b6d8 100%)!important;
+  color:#fff!important;
+}
+.all-sectors-page .all-sectors-heading.sectors-hero::before,
+.all-sectors-page .all-sectors-heading.sectors-hero::after{
+  display:block!important;
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  border:1px solid rgba(255,255,255,.19)!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+}
+.all-sectors-page .all-sectors-heading.sectors-hero::before{
+  width:clamp(300px,45vw,620px)!important;
+  aspect-ratio:1!important;
+  right:-12%!important;
+  top:-48%!important;
+}
+.all-sectors-page .all-sectors-heading.sectors-hero::after{
+  width:clamp(210px,30vw,410px)!important;
+  aspect-ratio:1!important;
+  right:5%!important;
+  bottom:-58%!important;
+  border-color:rgba(255,255,255,.12)!important;
+}
+.all-sectors-page .all-sectors-heading.sectors-hero h1{
+  color:#fff!important;
+}
+.all-sectors-page .all-sectors-heading.sectors-hero>p.sector-status-note{
+  color:#fff!important;
+  background:rgba(255,255,255,.13)!important;
+  border-left:3px solid #f5d58c!important;
+  border-radius:4px!important;
+  padding:14px 16px!important;
+}
+.all-sectors-page .all-sectors-heading.sectors-hero .all-sectors-nav a{
+  color:#fff!important;
+  border-color:rgba(255,255,255,.45)!important;
+}
+@media(max-width:767px){
+  .all-sectors-page .all-sectors-heading.sectors-hero{
+    padding:32px 20px 24px!important;
+    background:
+      radial-gradient(ellipse at 100% 0%,rgba(42,197,232,.72),transparent 46%),
+      linear-gradient(145deg,#064b9f 0%,#076bc9 60%,#118ed5 100%)!important;
+  }
+  .all-sectors-page .all-sectors-heading.sectors-hero h1{
+    margin:0 0 12px!important;
+    font-size:34px!important;
+    line-height:1.16!important;
+  }
+  .all-sectors-page .all-sectors-heading.sectors-hero>p.sector-status-note{
+    margin:0 0 12px!important;
+    font-size:14px!important;
+    line-height:1.55!important;
+  }
+}
