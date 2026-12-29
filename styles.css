@@ -4903,6 +4903,7 @@ html{scroll-padding-top:82px}
 .product-photo-slot [data-featured-product-slide]{
   transition:none!important;
 }
+.gallery-slide,[data-gallery-slide]{transition:none!important;animation:none!important}
 body:not(.ravuno-no-motion) .hero-copy{
   animation:ravuno-hero-fade 520ms ease-out both;
 }
