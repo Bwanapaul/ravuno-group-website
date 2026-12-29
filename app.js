@@ -11,7 +11,7 @@ export function getInitialScrollPolicy({ hash = "", navigationType = "navigate" 
 export function shouldShowReadMore(text, threshold = READ_MORE_THRESHOLD) {
   return String(text ?? "").replace(/\s+/g, " ").trim().length > threshold;
 }
-export const WHATSAPP_NUMBER = content.contacts.whatsapp.replace(/\\D/g, "");
+export const WHATSAPP_NUMBER = content.contacts.whatsapp.replace(/\D/g, "");
 export function buildWhatsAppUrl(message, number = WHATSAPP_NUMBER) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
@@ -49,8 +49,11 @@ if (typeof document !== "undefined") {
   const initialScroll = getInitialScrollPolicy({ hash: window.location.hash, navigationType });
   if ("scrollRestoration" in history) history.scrollRestoration = initialScroll.scrollRestoration;
   if (initialScroll.scrollToTop) window.scrollTo(0, 0);
-  let language = document.documentElement.lang === "en" ? "en" : "fr";
-  try { language = localStorage.getItem("ravuno-language") === "en" ? "en" : language; } catch { /* use the language already set in the document */ }
+  let language = content.defaultLanguage;
+  try {
+    const savedLanguage = localStorage.getItem("ravuno-language");
+    if (content.availableLanguages.includes(savedLanguage)) language = savedLanguage;
+  } catch { /* use the French default */ }
 
   const applyContentAssets = () => {
     const productById = Object.fromEntries(content.products.map(product => [product.id, product]));
