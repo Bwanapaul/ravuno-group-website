@@ -54,3 +54,30 @@ test("sector image alternative text follows the selected French or English langu
   assert.match(app, /querySelectorAll\("img\[data-alt-fr\]\[data-alt-en\]"\)/);
   assert.match(app, /image\.alt\s*=\s*image\.dataset\[language\]/);
 });
+
+
+test("every shipped page has review noindex and the correct browser theme color", async () => {
+  const pages = [
+    ["index.html", "#ffffff"],
+    ["about.html", "#142d70"],
+    ["sectors.html", "#142d70"],
+    ["agriculture.html", "#142d70"],
+    ["contact.html", "#142d70"],
+    ["distributors.html", "#142d70"],
+    ["engineering.html", "#142d70"],
+    ["food-processing.html", "#142d70"],
+    ["manufacturing.html", "#142d70"],
+    ["products.html", "#142d70"],
+    ["trading.html", "#142d70"],
+    ["water-services.html", "#142d70"],
+    ["public/about.html", "#142d70"]
+  ];
+  for (const [path, theme] of pages) {
+    const html = await readFile(new URL("../" + path, import.meta.url), "utf8");
+    assert.match(html, /<meta\\s+name="robots"\\s+content="noindex, nofollow"\\s*\\/?\s*>/i, path + " must stay out of search indexes on review");
+    assert.match(html, new RegExp('<meta\\\\s+name="theme-color"\\\\s+content="' + theme.replace("#", "\\\\#") + '"'), path + " theme color");
+  }
+  const astro = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  assert.match(astro, /<meta\\s+name="robots"\\s+content="noindex, nofollow"/i);
+  assert.match(astro, /<meta\\s+name="theme-color"\\s+content="#ffffff"/i);
+});
