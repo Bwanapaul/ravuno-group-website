@@ -422,19 +422,18 @@ test("gallery is separate from DOSH product cards and uses manual controls", asy
   assert.doesNotMatch(products, /data-gallery-slide/);
 });
 
-test("subtle scroll reveals respect the reduced-motion preference", async () => {
+test("only the homepage hero animates; section reveals and slider fades are disabled", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(html, /data-reveal/);
-  assert.match(js, /IntersectionObserver/);
-  assert.match(js, /prefers-reduced-motion/);
-  assert.match(css, /body\.motion-ready\s+\[data-reveal\]/);
-  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-  assert.match(js, /entry\.target\.classList\.toggle\("is-visible",\s*entry\.isIntersecting\)/);
-  assert.doesNotMatch(js, /revealObserver\.unobserve\(entry\.target\)/);
-  assert.match(css, /body\.motion-ready\s+\[data-reveal\]\.is-visible\{opacity:1;transform:translateY\(0\)\}/);
+  assert.match(css, /animation:ravuno-hero-fade 520ms ease-out both/);
+  assert.doesNotMatch(js, /querySelectorAll\\("\\[data-reveal\\]"\\)/);
+  assert.doesNotMatch(css, /body\\.motion-ready\\s+\\[data-reveal\\]/);
+  assert.match(css, /\\.gallery-slide,\\[data-gallery-slide\\]\\{transition:none!important;animation:none!important\\}/);
+  assert.match(css, /@media\\(prefers-reduced-motion:reduce\\)/);
+  assert.match(css, /animation:none!important/);
+  assert.match(html, /class="hero"/);
 });
 
 test("Read More threshold distinguishes short company copy from long copy", async () => {
