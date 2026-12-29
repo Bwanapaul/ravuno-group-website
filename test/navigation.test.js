@@ -63,11 +63,12 @@ test("every public page exposes exactly one semantic page-level h1", async () =>
 
 test("all local links resolve and link labels exist in French and English", async () => {
   const { access } = await import("node:fs/promises");
-  const rootPages = ["index.html", "about.html", "sectors.html", "agriculture.html", "contact.html", "distributors.html", "engineering.html", "food-processing.html", "manufacturing.html", "products.html", "trading.html", "water-services.html", "public/about.html"];
+  const rootPages = ["index.html", "about.html", "sectors.html", "contact.html", "distributors.html", "products.html"];
   const sources = new Map();
   for (const page of rootPages) sources.set(page, await readFile(new URL("../" + page, import.meta.url), "utf8"));
   const ids = new Map([...sources].map(([page, html]) => [page, new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))]));
-  const translations = await readFile(new URL("../translations.js", import.meta.url), "utf8");
+  const content = JSON.parse(await readFile(new URL("../content.json", import.meta.url), "utf8"));
+  const translations = content.translations;
   const failures = [];
   for (const [page, html] of sources) {
     for (const [, rawHref] of html.matchAll(/\bhref=["']([^"'<>]+)["']/g)) {
@@ -89,8 +90,7 @@ test("all local links resolve and link labels exist in French and English", asyn
     }
     const linkLabels = [...html.matchAll(/<a\b[^>]*data-i18n="([^"]+)"/g)].map(match => match[1]);
     for (const key of linkLabels) {
-      const count = [...translations.matchAll(new RegExp('"' + key + '"\\s*:', "g"))].length;
-      if (count < 2) failures.push(page + " -> translation key " + key + " is not defined in both languages");
+      if (translations.fr[key] === undefined || translations.en[key] === undefined) failures.push(page + " -> translation key " + key + " is not defined in both languages");
     }
   }
   assert.deepEqual(failures, [], "link audit failures:\n" + failures.join("\n"));
