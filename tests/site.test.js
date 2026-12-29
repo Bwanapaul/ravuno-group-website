@@ -428,7 +428,7 @@ test("only the homepage hero animates; section reveals and slider fades are disa
   const js = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /animation:ravuno-hero-fade 520ms ease-out both/);
-  assert.doesNotMatch(js, /querySelectorAll\\("\\[data-reveal\\]"\\)/);
+  assert.doesNotMatch(js, /querySelectorAll\("\[data-reveal\]"\)/);
   assert.doesNotMatch(css, /body\\.motion-ready\\s+\\[data-reveal\\]/);
   assert.match(css, /\.gallery-slide,\[data-gallery-slide\]\{transition:none!important;animation:none!important\}/);
   assert.match(css, /@media\\(prefers-reduced-motion:reduce\\)/);
@@ -1231,7 +1231,7 @@ test("RAVUNO performance and motion preferences: early language, image priority,
   assert.match(home, /loading="lazy"/);
   assert.match(app, /language-pending/);
   assert.match(app, /product-image-changing/);
-  assert.doesNotMatch(app, /querySelectorAll\("\\[data-reveal\\]"\)/);
+  assert.doesNotMatch(app, /querySelectorAll\("\[data-reveal\]"\)/);
   assert.doesNotMatch(css, /body\.motion-ready \[data-reveal\]\s*\{/);
   assert.match(css, /transition[^;]*150ms/);
   assert.match(css, /transition[^;]*200ms/);
