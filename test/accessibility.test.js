@@ -34,11 +34,16 @@ test("closed navigation is removed from keyboard focus and Escape restores focus
   assert.match(app, /drawerToggle\.setAttribute\("aria-expanded", String\(open\)\)/);
 });
 
-test("language switching updates the document language but never auto-switches on load", () => {
-  assert.match(app, /let language = "fr"/);
-  assert.match(app, /document\.documentElement\.lang = language/);
-  assert.match(app, /language = language === "fr" \? "en" : "fr"/);
-  assert.doesNotMatch(app, /navigator\.language|localStorage\.getItem\([^)]*lang|matchMedia\([^)]*lang/i);
+test("saved language is applied before first paint without a language flash", () => {
+  for (const page of pages) {
+    const head = html[page].slice(0, html[page].indexOf("</head>"));
+    assert.match(head, /ravunoSavedLanguage/);
+    assert.match(head, /language-pending/);
+  }
+  assert.match(app, /let language = document\\.documentElement\\.lang === "en"/);
+  assert.match(app, /localStorage\\.getItem\\("ravuno-language"\\)/);
+  assert.match(app, /document\\.documentElement\\.classList\\.remove\\("language-pending"\\)/);
+  assert.match(app, /language = language === "fr" \\? "en" : "fr"/);
 });
 
 test("focus is visible for keyboard users across links, buttons and form controls", () => {
