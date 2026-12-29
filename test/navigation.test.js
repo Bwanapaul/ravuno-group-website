@@ -66,13 +66,13 @@ test("all local page links and fragment targets resolve in both language version
   const rootPages = ["index.html", "about.html", "sectors.html", "agriculture.html", "contact.html", "distributors.html", "engineering.html", "food-processing.html", "manufacturing.html", "products.html", "trading.html", "water-services.html"];
   const sources = new Map();
   for (const page of rootPages) sources.set(page, await readFile(new URL("../" + page, import.meta.url), "utf8"));
-  const ids = new Map([...sources].map(([page, html]) => [page, new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]))]));
+  const ids = new Map([...sources].map(([page, html]) => [page, new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))]));
   const failures = [];
   for (const [page, html] of sources) {
-    for (const [, rawHref] of html.matchAll(/\\bhref=["']([^"'<>]+)["']/g)) {
+    for (const [, rawHref] of html.matchAll(/\bhref=["']([^"'<>]+)["']/g)) {
       if (/^(?:https?:|mailto:|tel:|sms:|javascript:|data:|\\/\\/)/i.test(rawHref)) continue;
       const target = new URL(rawHref, "https://ravuno.test/" + page);
-      let targetPage = decodeURIComponent(target.pathname.replace(/^\\//, ""));
+      let targetPage = decodeURIComponent(target.pathname.replace(/^\//, ""));
       if (!targetPage || targetPage.endsWith("/")) targetPage += "index.html";
       if (!sources.has(targetPage)) {
         failures.push(page + " -> " + rawHref + " (missing page " + targetPage + ")");
@@ -85,7 +85,7 @@ test("all local page links and fragment targets resolve in both language version
   }
   assert.deepEqual(failures, [], "broken internal links:\\n" + failures.join("\\n"));
   for (const [page, html] of sources) {
-    const bilingualLinks = [...html.matchAll(/<a\\b(?=[^>]*data-fr=)(?=[^>]*data-en=)[^>]*href=["']([^"']+)["']/g)];
+    const bilingualLinks = [...html.matchAll(/<a\b(?=[^>]*data-fr=)(?=[^>]*data-en=)[^>]*href=["']([^"']+)["']/g)];
     assert.ok(bilingualLinks.length > 0, page + " must expose bilingual links");
   }
 });
