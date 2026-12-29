@@ -4929,3 +4929,42 @@ body:not(.ravuno-no-motion) .hero-copy{
   border-radius:4px;
   padding:14px 16px;
 }
+
+
+/* Final cascade correction: the sectors hero is light, unlike the About-page hero. */
+.all-sectors-page .all-sectors-heading.sectors-hero{
+  background:#ffffff!important;
+  color:#142d70!important;
+  min-height:0!important;
+  padding:clamp(36px,5vw,56px) 0 28px!important;
+}
+.all-sectors-page .all-sectors-heading.sectors-hero h1{
+  color:#142d70!important;
+}
+.all-sectors-page .all-sectors-heading.sectors-hero>p.sector-status-note{
+  color:#303841!important;
+  background:#eef2fa!important;
+  border-left:3px solid var(--gold)!important;
+  padding:14px 16px!important;
+}
+.all-sectors-page .all-sectors-heading.sectors-hero .all-sectors-nav a{
+  color:#142d70!important;
+}
+@media(max-width:767px){
+  .all-sectors-page .all-sectors-heading.sectors-hero{
+    padding:32px 20px 24px!important;
+  }
+  .all-sectors-page .all-sectors-heading.sectors-hero h1{
+    margin:0 0 12px!important;
+    font-size:34px!important;
+    line-height:1.16!important;
+  }
+  .all-sectors-page .all-sectors-heading.sectors-hero>p.sector-status-note{
+    margin:0 0 12px!important;
+    font-size:14px!important;
+    line-height:1.55!important;
+  }
+  .all-sectors-page .all-sectors-heading.sectors-hero .all-sectors-nav{
+    margin-top:12px!important;
+  }
+}
