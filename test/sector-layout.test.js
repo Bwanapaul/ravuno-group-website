@@ -96,7 +96,7 @@ test("sector page uses the expressive blue editorial composition without replaci
   assert.doesNotMatch(css, /\.all-sectors-page \.sector-tone-[1-6][^{]*\{[^}]*background(?:-color)?:\s*#(?:20252b|252b33|303841)/i);
 });
 
-test("sector redesign preserves all six existing photographs and prevents horizontal overflow on mobile", () => {
+test("sector redesign preserves all six existing photographs and prevents horizontal overflow on mobile", async () => {
   const content = JSON.parse(await readFile(new URL("../content.json", import.meta.url), "utf8"));
   for (const sector of content.sectors) {
     assert.ok(sectors.includes(sector.image), sector.image + " must be used by the sector page");
