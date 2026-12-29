@@ -36,6 +36,24 @@ for (const asset of groups) {
     await mkdir(path.dirname(publicPath), { recursive: true });
     await writeFile(publicPath, result);
   }
+  const maxWidth = asset.maxWidth || 1100;
+  const variantWidths = [480, 800, 1100].filter(width => width < maxWidth);
+  if (!variantWidths.includes(maxWidth)) variantWidths.push(maxWidth);
+  for (const width of variantWidths) {
+    const variant = await sharp(input, { failOn: "error" })
+      .rotate()
+      .resize({ width, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: content.imageProcessing.quality, effort: 5 })
+      .toBuffer();
+    const extension = path.extname(outputPath);
+    const variantPath = outputPath.slice(0, -extension.length) + `-${width}${extension}`;
+    await writeFile(variantPath, variant);
+    if (mirrorPublic) {
+      const publicVariant = path.join(root, "public", path.relative(root, variantPath));
+      await mkdir(path.dirname(publicVariant), { recursive: true });
+      await writeFile(publicVariant, variant);
+    }
+  }
   const metadata = await sharp(result).metadata();
   process.stdout.write(`Created ${asset.image} — ${metadata.width}x${metadata.height}, ${result.length} bytes\\n`);
 }
