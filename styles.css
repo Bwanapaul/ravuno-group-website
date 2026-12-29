@@ -5326,3 +5326,6 @@ body:not(.ravuno-no-motion) .hero-copy{
   .site-header,.site-footer-expanded,.about-page main,.all-sectors-page main{min-width:0}
   img{max-width:100%}
 }
+
+/* Desktop navigation is opt-in; the original mobile drawer remains the default. */
+.desktop-nav{display:none}
