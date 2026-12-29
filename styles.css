@@ -4919,3 +4919,13 @@ body:not(.ravuno-no-motion) .hero-copy{
     scroll-behavior:auto!important;
   }
 }
+
+
+/* The sectors page hero is light, so its status copy must not inherit white About-page text. */
+.all-sectors-page .sectors-hero .sector-status-note{
+  color:#303841!important;
+  background:#eef2fa!important;
+  border-left:3px solid var(--gold);
+  border-radius:4px;
+  padding:14px 16px;
+}
