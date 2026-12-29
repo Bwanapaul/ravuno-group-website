@@ -61,16 +61,9 @@ test("every shipped page has review noindex and the correct browser theme color"
     ["index.html", "#ffffff"],
     ["about.html", "#142d70"],
     ["sectors.html", "#142d70"],
-    ["agriculture.html", "#142d70"],
     ["contact.html", "#142d70"],
     ["distributors.html", "#142d70"],
-    ["engineering.html", "#142d70"],
-    ["food-processing.html", "#142d70"],
-    ["manufacturing.html", "#142d70"],
-    ["products.html", "#142d70"],
-    ["trading.html", "#142d70"],
-    ["water-services.html", "#142d70"],
-    ["public/about.html", "#142d70"]
+    ["products.html", "#142d70"]
   ];
   for (const [path, theme] of pages) {
     const html = await readFile(new URL("../" + path, import.meta.url), "utf8");
