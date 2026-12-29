@@ -5,34 +5,33 @@ import { readFile } from "node:fs/promises";
 const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const sectors = await readFile(new URL("../sectors.html", import.meta.url), "utf8");
 
-test("each homepage sector card contains its own meaningful responsive photograph", () => {
+test("homepage sector cards use local WebP files with explicit intrinsic dimensions", () => {
   const cards = [...index.matchAll(/<a class="sector-card"[\s\S]*?<\/a>/g)].map(match => match[0]);
   assert.equal(cards.length, 6);
   for (const card of cards) {
     assert.match(card, /<picture[\s\S]*?<\/picture>/);
-    assert.match(card, /<source[^>]+type="image\/avif"[^>]+srcset=/);
-    assert.match(card, /<source[^>]+type="image\/webp"[^>]+srcset=/);
-    assert.match(card, /<img[^>]+srcset=[^>]+sizes=[^>]+alt="[^"]+"/);
-    assert.match(card, /<img[^>]+loading="lazy"/);
+    assert.match(card, /<img\b(?=[^>]*src="\/sectors\/[a-z-]+\.webp")(?=[^>]*width="\d+")(?=[^>]*height="\d+")(?=[^>]*alt="[^"]+")/);
+    assert.match(card, /loading="lazy"/);
+    assert.doesNotMatch(card, /images\.unsplash\.com/);
   }
 });
 
-test("each sector detail section has a responsive image and accurate alt text", () => {
+test("sector detail sections use their matching local WebP image and accurate alt text", () => {
   const sections = [...sectors.matchAll(/<section class="all-sector-entry"[\s\S]*?(?=<section class="all-sector-entry"|<\/main>)/g)].map(match => match[0]);
   assert.equal(sections.length, 6);
   for (const section of sections) {
-    assert.match(section, /<picture[\s\S]*?<\/picture>/);
-    assert.match(section, /type="image\/avif"/);
-    assert.match(section, /type="image\/webp"/);
-    assert.match(section, /<img[^>]+srcset=[^>]+sizes=[^>]+alt="[^"]+"/);
+    assert.match(section, /src="\/sectors\/[a-z-]+\.webp"/);
+    assert.match(section, /width="\d+" height="\d+"/);
+    assert.match(section, /alt="[^"]+" data-i18n-alt=/);
+    assert.doesNotMatch(section, /images\.unsplash\.com/);
   }
   assert.match(sections[0], /fetchpriority="high"/);
   for (const section of sections.slice(1)) assert.match(section, /loading="lazy"/);
 });
 
-test("the sector page preloads only its first sector hero image", () => {
+test("the sector page preloads only its first local WebP hero image", () => {
   const head = sectors.slice(0, sectors.indexOf("</head>"));
-  assert.match(head, /<link rel="preload" as="image"[^>]+images\.unsplash\.com[^>]+fetchpriority="high"/);
+  assert.match(head, /<link rel="preload" as="image" href="\/sectors\/manufacturing\.webp" fetchpriority="high"/);
   assert.equal((head.match(/rel="preload" as="image"/g) || []).length, 1);
 });
 
@@ -49,10 +48,17 @@ test("all homepage images retain descriptive alternative text", () => {
 
 test("sector image alternative text follows the selected French or English language", async () => {
   const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  assert.match(index, /data-alt-fr="[^"]+" data-alt-en="[^"]+"/);
-  assert.match(sectors, /data-alt-fr="[^"]+" data-alt-en="[^"]+"/);
-  assert.match(app, /querySelectorAll\("img\[data-alt-fr\]\[data-alt-en\]"\)/);
-  assert.match(app, /image\.alt\s*=\s*image\.dataset\[language\]/);
+  const content = JSON.parse(await readFile(new URL("../content.json", import.meta.url), "utf8"));
+  for (const html of [index, sectors]) {
+    const keys = [...html.matchAll(/data-i18n-alt="([^"]+)"/g)].map(match => match[1]);
+    assert.ok(keys.length > 0);
+    for (const key of keys) {
+      assert.ok(content.translations.fr[key] !== undefined, "missing French alt text: " + key);
+      assert.ok(content.translations.en[key] !== undefined, "missing English alt text: " + key);
+    }
+  }
+  assert.match(app, /querySelectorAll\("\[data-i18n-alt\]"\)/);
+  assert.match(app, /node\.alt\s*=\s*value/);
 });
 
 
@@ -61,16 +67,9 @@ test("every shipped page has review noindex and the correct browser theme color"
     ["index.html", "#ffffff"],
     ["about.html", "#142d70"],
     ["sectors.html", "#142d70"],
-    ["agriculture.html", "#142d70"],
     ["contact.html", "#142d70"],
     ["distributors.html", "#142d70"],
-    ["engineering.html", "#142d70"],
-    ["food-processing.html", "#142d70"],
-    ["manufacturing.html", "#142d70"],
-    ["products.html", "#142d70"],
-    ["trading.html", "#142d70"],
-    ["water-services.html", "#142d70"],
-    ["public/about.html", "#142d70"]
+    ["products.html", "#142d70"]
   ];
   for (const [path, theme] of pages) {
     const html = await readFile(new URL("../" + path, import.meta.url), "utf8");

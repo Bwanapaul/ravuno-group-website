@@ -44,12 +44,12 @@ test("DM Sans uses a single variable family with preconnect, stylesheet preload 
 
 test("the application script is a native ES module and therefore deferred by default", () => {
   for (const page of pages) assert.match(html[page], /<script type="module" src="app\.js">/);
-  assert.match(astro, /<script type="module" src="\/app\.js">/);
+  assert.ok(astro.includes('<script>import "../../app.js";</script>'));
 });
 
 test("the main stylesheet is a single shared file without CSS imports", () => {
-  assert.match(html["index.html"], /rel="stylesheet" href="styles\\.css(?:\\?v=[^"]*)?"/);
-  assert.match(html["about.html"], /rel="stylesheet" href="styles\\.css(?:\\?v=[^"]*)?"/);
-  assert.match(html["sectors.html"], /rel="stylesheet" href="styles\\.css(?:\\?v=[^"]*)?"/);
+  assert.ok(html["index.html"].includes('rel="stylesheet" href="styles.css"'));
+  assert.ok(html["about.html"].includes('rel="stylesheet" href="styles.css"'));
+  assert.ok(html["sectors.html"].includes('rel="stylesheet" href="styles.css?v='));
   assert.doesNotMatch(css, /@import\s/);
 });

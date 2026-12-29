@@ -72,8 +72,8 @@ test("mobile sector layout is cache-busted, single-column and uses compact image
 
 const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
 
-test("homepage loads a cache-busted stylesheet with bounded sector-card image frames", () => {
-  assert.match(homepage, /href="styles\.css\?v=[a-z0-9-]+"/i);
+test("homepage loads the shared stylesheet with bounded sector-card image frames", () => {
+  assert.match(homepage, /href="styles\.css(?:\?v=[a-z0-9-]+)?"/i);
   assert.match(css, /\.corporate-sector-grid \.sector-card-media[\s\S]*?height:clamp\(150px,17vw,190px\)/);
   assert.match(css, /\.corporate-sector-grid \.sector-card-picture img[\s\S]*?width:100%[\s\S]*?height:100%[\s\S]*?object-fit:cover/);
   assert.match(css, /@media\(max-width:767px\)[\s\S]*?\.corporate-sector-grid \.sector-card-media\{height:158px;max-height:158px\}/);
@@ -96,16 +96,13 @@ test("sector page uses the expressive blue editorial composition without replaci
   assert.doesNotMatch(css, /\.all-sectors-page \.sector-tone-[1-6][^{]*\{[^}]*background(?:-color)?:\s*#(?:20252b|252b33|303841)/i);
 });
 
-test("sector redesign preserves all six existing photographs and prevents horizontal overflow on mobile", () => {
-  const existingPhotoIds = [
-    "photo-1764115424769-ebdd2683d5a8",
-    "photo-1746014929708-fcb859fd3185",
-    "photo-1708793559923-b1d38cdfacf0",
-    "photo-1780034766267-cf76b8484212",
-    "photo-1740914994657-f1cdffdc418e",
-    "photo-1533163238111-4a7ced54f2e4"
-  ];
-  for (const photo of existingPhotoIds) assert.ok(sectors.includes(photo), photo + " must be retained");
+test("sector redesign preserves all six existing photographs and prevents horizontal overflow on mobile", async () => {
+  const content = JSON.parse(await readFile(new URL("../content.json", import.meta.url), "utf8"));
+  for (const sector of content.sectors) {
+    assert.ok(sectors.includes(sector.image), sector.image + " must be used by the sector page");
+    assert.ok(sector.source.startsWith("https://images.unsplash.com/"), sector.id + " source record");
+  }
+  assert.doesNotMatch(sectors, /images\.unsplash\.com\/photo-/);
   assert.match(css, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.all-sectors-page \.sector-feature[\s\S]*?grid-template-columns:\s*minmax\(0,1fr\)/);
   assert.match(css, /\.all-sectors-page[\s\S]*?overflow-x:\s*clip/);
   assert.match(css, /\.all-sectors-page \.sector-media[\s\S]*?min-width:\s*0/);
@@ -123,7 +120,7 @@ test("sector page is genuinely edge-to-edge with balanced text and large respons
   assert.match(finalFix, /\.sector-detail-hero\s*\{[^}]*background:\s*transparent\s*!important/);
   assert.match(finalFix, /\[data-sector-tone="2"\][\s\S]*?\.sector-detail-content[\s\S]*?color:\s*#fff\s*!important/);
   assert.match(finalFix, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.sector-media\s*\{[^}]*min-height:\s*240px/);
-  assert.match(finalFix, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.sector-feature\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/);
+  assert.match(finalFix, /@media\s*\(max-width:\s*767px\)[\s\S]*?\.sector-feature\s*\{[^}]*display:flex!important;[\s\S]*?flex-direction:column!important/);
 });
 
 

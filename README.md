@@ -1,15 +1,8 @@
 # RAVUNO GROUP website
 
-A French-first corporate showcase for RAVUNO GROUP and the DOSH multipurpose soap range.
+French-first bilingual website for RAVUNO GROUP. The shared content and image manifest lives in `content.json`; page translations, product variants, posters, sector photography and contact details are maintained there.
 
-## Stack
-
-- Astro static site generation (src/pages/index.astro)
-- Responsive CSS with a restrained charcoal, pure-white, ivory, deep-blue and limited-gold palette
-- Inline SVG icon system for WhatsApp, location, phone, email, navigation and product/distribution cues
-- Lightweight client-side JavaScript for French/English switching and WhatsApp enquiries
-
-## Local development
+## Setup and preview
 
 Node.js 20+:
 
@@ -21,19 +14,27 @@ npm run build
 npm run preview
 ```
 
-Astro outputs the production site to dist/. The root index.html, styles.css, and app.js are retained as a static compatibility copy for the existing Worker-based preview while the Astro build is verified.
+## Add a photo
 
-## Enquiries
+1. Put the original product or poster photo in the repository root, or add its source URL to the matching asset entry in `content.json`.
+2. Set its output path under `/products/`, `/posters/` or `/sectors/` and give it a descriptive filename.
+3. Run `npm run images:build`. The script resizes without enlarging, converts to WebP, and writes the generated files to the site folders (and Astro's `public/` copy).
+
+## Add a product
+
+1. Add the product and its size variants to `products` in `content.json`.
+2. Add French and English labels to `translations.fr` and `translations.en`; use the corresponding translation keys in the product entry.
+3. Add the original image source and a named WebP output path, then run `npm run images:build`.
+4. Connect the product's id to its product-card markup and verify its WhatsApp enquiry on both languages.
+
+## Deploy
+
+Commit and push the changes to `main`. The Cloudflare review Worker follows the repository's `main` branch. For the production launch, remove the review-only `noindex` directives, set the final canonical/Open Graph domain and verify the production build before publishing.
+
+## Contact details
 
 - WhatsApp / phone: +257 64 22 01 15
 - Email: info@ravunogroup.com
 - Location: Maramvya, Bujumbura, Burundi
 
-## Owner approval still needed
-
-- Official company story, mission and verified activity description.
-- Authentic DOSH packaging/product photographs and approved artwork.
-- Official social profile URLs. No unverified social accounts are linked.
-- Any additional product claims, certifications, prices or specifications.
-
-The DOSH product panels are typographic visual placeholders, not photographs or a claim about the exact physical packaging. No certifications, product claims, prices or social links have been invented.
+Keep image-source and licence records in `IMAGE-SOURCES.md`. Do not add unverified product claims, certifications, prices or company details.

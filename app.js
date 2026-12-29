@@ -1,4 +1,5 @@
-import translations from "./translations.js";
+import content from "./content.json" with { type: "json" };
+const translations = content.translations;
 export const READ_MORE_THRESHOLD = 320;
 export function getInitialScrollPolicy({ hash = "", navigationType = "navigate" } = {}) {
   const isHistoryTraversal = navigationType === "back_forward";
@@ -10,7 +11,7 @@ export function getInitialScrollPolicy({ hash = "", navigationType = "navigate" 
 export function shouldShowReadMore(text, threshold = READ_MORE_THRESHOLD) {
   return String(text ?? "").replace(/\s+/g, " ").trim().length > threshold;
 }
-export const WHATSAPP_NUMBER = "25764220115";
+export const WHATSAPP_NUMBER = content.contacts.whatsapp.replace(/\D/g, "");
 export function buildWhatsAppUrl(message, number = WHATSAPP_NUMBER) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
@@ -48,8 +49,54 @@ if (typeof document !== "undefined") {
   const initialScroll = getInitialScrollPolicy({ hash: window.location.hash, navigationType });
   if ("scrollRestoration" in history) history.scrollRestoration = initialScroll.scrollRestoration;
   if (initialScroll.scrollToTop) window.scrollTo(0, 0);
-  let language = document.documentElement.lang === "en" ? "en" : "fr";
-  try { language = localStorage.getItem("ravuno-language") === "en" ? "en" : language; } catch { /* use the language already set in the document */ }
+  let language = content.defaultLanguage;
+  try {
+    const savedLanguage = localStorage.getItem("ravuno-language");
+    if (content.availableLanguages.includes(savedLanguage)) language = savedLanguage;
+  } catch { /* use the French default */ }
+
+  const applyContentAssets = () => {
+    const productById = Object.fromEntries(content.products.map(product => [product.id, product]));
+    const sectorById = Object.fromEntries(content.sectors.map(sector => [sector.id, sector]));
+    const setPicture = (image, src) => {
+      if (!image || !src) return;
+      image.src = src;
+      image.removeAttribute("srcset");
+      image.closest("picture")?.querySelectorAll("source").forEach(source => source.remove());
+    };
+    const dosh = productById.dosh;
+    const zuri = productById.zuri;
+    const doshImage = document.querySelector("[data-product-image]");
+    if (doshImage) setPicture(doshImage, dosh.image);
+    const zuriImage = document.querySelector(".zuri-product-visual img");
+    if (zuriImage) setPicture(zuriImage, zuri.image);
+    document.querySelectorAll("[data-product-size]").forEach(button => {
+      const size = dosh.sizes.find(item => item.labelKey === button.dataset.sizeKey)
+        || zuri.sizes.find(item => item.labelKey === button.dataset.sizeKey);
+      if (size?.image) button.dataset.imageSrc = size.image;
+    });
+    document.querySelectorAll("[data-promo-open]").forEach((button, index) => {
+      const poster = content.posters[index];
+      if (!poster) return;
+      button.dataset.promoSrc = poster.image;
+      const image = button.querySelector("img");
+      if (image) setPicture(image, poster.image);
+    });
+    document.querySelectorAll(".all-sector-entry").forEach(section => {
+      const sector = sectorById[section.id.replace(/^sector-/, "")];
+      const image = section.querySelector(".sector-detail-image img");
+      if (sector && image) setPicture(image, sector.image);
+    });
+    document.querySelectorAll(".sector-card[href*=\"#sector-\"]").forEach(card => {
+      const id = card.getAttribute("href").split("#sector-")[1];
+      const sector = sectorById[id];
+      const image = card.querySelector("img");
+      if (sector && image) setPicture(image, sector.image);
+    });
+    document.querySelectorAll('a[href^="tel:"]').forEach(link => link.href = "tel:" + content.contacts.phone);
+    document.querySelectorAll('a[href^="mailto:"]').forEach(link => link.href = "mailto:" + content.contacts.email);
+  };
+  applyContentAssets();
   const syncReadMore = () => {
     const preview = document.querySelector("[data-about-preview]");
     const link = document.querySelector("[data-read-more]");
