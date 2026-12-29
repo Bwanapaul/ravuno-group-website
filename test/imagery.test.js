@@ -49,10 +49,17 @@ test("all homepage images retain descriptive alternative text", () => {
 
 test("sector image alternative text follows the selected French or English language", async () => {
   const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  assert.match(index, /data-alt-fr="[^"]+" data-alt-en="[^"]+"/);
-  assert.match(sectors, /data-alt-fr="[^"]+" data-alt-en="[^"]+"/);
-  assert.match(app, /querySelectorAll\("img\[data-alt-fr\]\[data-alt-en\]"\)/);
-  assert.match(app, /image\.alt\s*=\s*image\.dataset\[language\]/);
+  const content = JSON.parse(await readFile(new URL("../content.json", import.meta.url), "utf8"));
+  for (const html of [index, sectors]) {
+    const keys = [...html.matchAll(/data-i18n-alt="([^"]+)"/g)].map(match => match[1]);
+    assert.ok(keys.length > 0);
+    for (const key of keys) {
+      assert.ok(content.translations.fr[key] !== undefined, "missing French alt text: " + key);
+      assert.ok(content.translations.en[key] !== undefined, "missing English alt text: " + key);
+    }
+  }
+  assert.match(app, /querySelectorAll\("\\[data-i18n-alt\\]"\)/);
+  assert.match(app, /node\.alt\s*=\s*value/);
 });
 
 
