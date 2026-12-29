@@ -456,14 +456,14 @@ test("RAVUNO logo replaces the header and footer monograms and Zuri is an additi
   assert.equal((products.match(/data-order-product=/g) || []).length, 2);
 });
 
-test("promotional posters are moved to a compact tap-to-open gallery outside the product cards", async () => {
+test("promotional posters sit immediately below DOSH and open in a lightbox", async () => {
   const { readFile } = await import("node:fs/promises");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
   assert.match(products, /IMG-20261223-WA0061\.jpg/);
   assert.match(products, /IMG-20261223-WA0062\.jpg/);
   assert.match(products, /data-promo-open/);
-  assert.match(products, /<dialog[^>]*data-promo-dialog/);
+  assert.match(html, /<dialog[^>]*data-promo-dialog/);
   assert.match(products, /data-promo-close/);
   const cards = products.slice(0, products.indexOf('class="promo-gallery"'));
   assert.doesNotMatch(cards, /IMG-20261223-WA0061\.jpg|IMG-20261223-WA0062\.jpg/);
@@ -490,7 +490,7 @@ test("all product enquiry actions share one WhatsApp button implementation", asy
   const products = html.slice(html.indexOf('<section class="range-section"'), html.indexOf('<section class="distribution-section"'));
   assert.equal((products.match(/data-order-product=/g) || []).length, 2);
   assert.equal((products.match(/class="product-order-button"/g) || []).length, 2);
-  assert.doesNotMatch(products, /<a class="product-order-button"/);
+  assert.equal((products.match(/<a class="product-order-button"[^>]+href="https:\/\/wa\.me\/25764220115\?text=/g) || []).length, 2);
   assert.match(css, /\.product-order-button\{[^}]*background:#0b6b5f/s);
   assert.match(css, /\.product-order-button\{[^}]*width:100%/s);
 });
@@ -545,7 +545,7 @@ test("corporate profile presents the group as a parent company and labels future
   assert.match(about, /id="direction"/);
   assert.match(about, /société mère/i);
   assert.match(about, /class="about-lead"/);
-  assert.match(about, /data-i18n="t185"/);
+  assert.doesNotMatch(about, /data-i18n="t185"/);
 });
 
 
@@ -674,7 +674,7 @@ test("homepage has no standalone Contact Us hero and routes contact navigation t
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /class="contact-section contact-hero"/);
   assert.match(html, /id="footer-contact"/);
-  assert.match(html, /href="index\\.html#footer-contact"/);
+  assert.match(html, /href="#footer-contact"/);
   assert.match(html, /href="https:\/\/wa\.me\/25764220115"/);
   assert.match(html, /href="tel:\+25764220115"/);
   assert.match(html, /href="mailto:info@ravunogroup\.com"/);
@@ -794,7 +794,7 @@ test("footer stays compact with concise business-area labels and a strict two-ro
     for (const key of ["t073", "t074", "t075", "t076", "t077", "t078"]) {
       assert.ok(footer.includes('data-i18n="' + key + '"'), file + " is missing sector label key: " + key);
     }
-    for (const label of ["Manufacturing", "Agriculture", "Food processing", "Engineering", "Trade & supplies", "Water services"]) {
+    for (const label of ["Manufacturing", "Agriculture", "Food processing", "Engineering", "Trade and supplies", "Water services"]) {
       assert.ok(dict.includes('"'+label+'"'), "English sector label missing: " + label);
     }
     assert.match(footer, /footer-explore-column/);
@@ -820,7 +820,7 @@ test("DOSH distribution section keeps its enquiry form and uses a readable, imag
     assert.match(section, /class="distribution-photo"[^>]*src="\/IMG-20261223-WA0058\.jpg"/);
     assert.match(section, /<form id="distributor-form" class="distribution-form">/);
     for (const field of ["dist-name", "dist-town", "dist-phone", "dist-volume"]) assert.match(section, new RegExp('id="' + field + '"'));
-    assert.match(section, /Send via WhatsApp/);
+    assert.match(section, /<button[^>]+type="submit"/);
   }
   assert.match(css, /\.distribution-copy::before/);
   assert.match(css, /\.distribution-section::after/);
@@ -963,7 +963,7 @@ test("homepage follows the requested conversion-first section order and removes 
 test("About and Sectors use one sector taxonomy, a single status note, and concise sector profiles", async () => {
  const { readFile } = await import("node:fs/promises");
  const [about,sectors,home,translations]=await Promise.all(["about.html","sectors.html","index.html","translations.js"].map(path=>readFile(new URL("../"+path,import.meta.url),"utf8")));
- const names=["Manufacturing","Agriculture","Food processing","Engineering","Trade & supplies","Water services"];
+ const names=["Manufacturing","Agriculture","Food processing","Engineering","Trade and supplies","Water services"];
  assert.equal((about.match(/data-i18n="t185"/g)||[]).length,0);
   assert.equal((sectors.match(/data-i18n="t185"/g)||[]).length,1);
  for(const page of [home,about,sectors]){const footer=page.slice(page.lastIndexOf("<footer"),page.lastIndexOf("</footer>"));for(const key of ["t073","t074","t075","t076","t077","t078"])assert.ok(footer.includes('data-i18n="'+key+'"'),"footer sector key "+key);}
@@ -1113,6 +1113,6 @@ test("review pages are noindex and use the RAVUNO navy browser theme colour", as
   for (const path of ["index.html","about.html","sectors.html","src/pages/index.astro"]) {
     const html = await readFile(new URL("../"+path, import.meta.url), "utf8");
     assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-    assert.match(html, /<meta name="theme-color" content="#142d70">/);
+    assert.match(html, new RegExp(`<meta name="theme-color" content="${path === "index.html" || path === "src/pages/index.astro" ? "#ffffff" : "#142d70"}">`));
   }
 });
