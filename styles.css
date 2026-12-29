@@ -4882,7 +4882,7 @@ body:not(.ravuno-profile-page) .hero-bottomline{display:none!important}
 
 
 /* Performance and motion: keep animation local to the hero and interactive controls. */
-html.language-pending body{visibility:hidden}
+/* Do not hide the page while language preferences load; this prevents a blank screen if JS fails. */
 html{scroll-padding-top:82px}
 :where(button,.button,.product-order-button,.page-distributor-cta-button,.drawer-toggle,.language-switch,.product-size-button,.promo-gallery-item,.form-submit,.hero-actions>a){
   transition-duration:150ms!important;
