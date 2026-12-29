@@ -5,34 +5,33 @@ import { readFile } from "node:fs/promises";
 const index = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const sectors = await readFile(new URL("../sectors.html", import.meta.url), "utf8");
 
-test("each homepage sector card contains its own meaningful responsive photograph", () => {
-  const cards = [...index.matchAll(/<a class="sector-card"[\s\S]*?<\/a>/g)].map(match => match[0]);
+test("homepage sector cards use local WebP files with explicit intrinsic dimensions", () => {
+  const cards = [...index.matchAll(/<a class="sector-card"[\\s\\S]*?<\\/a>/g)].map(match => match[0]);
   assert.equal(cards.length, 6);
   for (const card of cards) {
-    assert.match(card, /<picture[\s\S]*?<\/picture>/);
-    assert.match(card, /<source[^>]+type="image\/avif"[^>]+srcset=/);
-    assert.match(card, /<source[^>]+type="image\/webp"[^>]+srcset=/);
-    assert.match(card, /<img[^>]+srcset=[^>]+sizes=[^>]+alt="[^"]+"/);
-    assert.match(card, /<img[^>]+loading="lazy"/);
+    assert.match(card, /<picture[\\s\\S]*?<\\/picture>/);
+    assert.match(card, /<img[^>]+src="\\/sectors\\/[a-z-]+\\.webp"[^>]+width="\\d+"[^>]+height="\\d+"[^>]+alt="[^"]+"/);
+    assert.match(card, /loading="lazy"/);
+    assert.doesNotMatch(card, /images\\.unsplash\\.com/);
   }
 });
 
-test("each sector detail section has a responsive image and accurate alt text", () => {
-  const sections = [...sectors.matchAll(/<section class="all-sector-entry"[\s\S]*?(?=<section class="all-sector-entry"|<\/main>)/g)].map(match => match[0]);
+test("sector detail sections use their matching local WebP image and accurate alt text", () => {
+  const sections = [...sectors.matchAll(/<section class="all-sector-entry"[\\s\\S]*?(?=<section class="all-sector-entry"|<\\/main>)/g)].map(match => match[0]);
   assert.equal(sections.length, 6);
   for (const section of sections) {
-    assert.match(section, /<picture[\s\S]*?<\/picture>/);
-    assert.match(section, /type="image\/avif"/);
-    assert.match(section, /type="image\/webp"/);
-    assert.match(section, /<img[^>]+srcset=[^>]+sizes=[^>]+alt="[^"]+"/);
+    assert.match(section, /src="\\/sectors\\/[a-z-]+\\.webp"/);
+    assert.match(section, /width="\\d+" height="\\d+"/);
+    assert.match(section, /alt="[^"]+" data-i18n-alt=/);
+    assert.doesNotMatch(section, /images\\.unsplash\\.com/);
   }
   assert.match(sections[0], /fetchpriority="high"/);
   for (const section of sections.slice(1)) assert.match(section, /loading="lazy"/);
 });
 
-test("the sector page preloads only its first sector hero image", () => {
+test("the sector page preloads only its first local WebP hero image", () => {
   const head = sectors.slice(0, sectors.indexOf("</head>"));
-  assert.match(head, /<link rel="preload" as="image"[^>]+images\.unsplash\.com[^>]+fetchpriority="high"/);
+  assert.match(head, /<link rel="preload" as="image" href="\\/sectors\\/manufacturing\\.webp" fetchpriority="high"/);
   assert.equal((head.match(/rel="preload" as="image"/g) || []).length, 1);
 });
 
