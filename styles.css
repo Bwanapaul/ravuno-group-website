@@ -1859,13 +1859,6 @@ button{
   }
 }
 
-/* The About Us header title is the page's single semantic h1. */
-.about-page .site-header .brand-name{
-  display:inline-block;
-  margin:0;
-  font:inherit;
-  line-height:1;
-}
 
 
 /* Responsive sector photography and consistent cool-toned art direction. */
@@ -4796,3 +4789,58 @@ body:not(.ravuno-profile-page) .hero-bottomline{display:none!important}
 .form-error{margin:0 0 12px;padding:10px 12px;border-left:3px solid #b42318;background:#fff1f0;color:#8f1d16;font-size:13px;line-height:1.5}
 .range-section .product-grid>.promo-gallery{grid-column:1;grid-row:2;margin-top:0;padding-top:18px}
 @media(max-width:760px){.range-section .product-grid>.promo-gallery{grid-column:auto;grid-row:auto;margin-top:0}}
+
+/* Targeted fixes for the reported sector, form and About layout bugs. */
+.all-sectors-page [data-sector-tone="2"] .sector-copy .sector-detail-intro,
+.all-sectors-page [data-sector-tone="5"] .sector-copy .sector-detail-intro{
+  color:var(--body-text)!important;
+}
+.all-sectors-page [data-sector-tone="2"] .sector-media,
+.all-sectors-page [data-sector-tone="5"] .sector-media{
+  box-shadow:none!important;
+  filter:none!important;
+}
+.all-sectors-page [data-sector-tone="2"] .sector-copy h2,
+.all-sectors-page [data-sector-tone="5"] .sector-copy h2{
+  text-shadow:none!important;
+}
+.all-sectors-page .sector-feature-list{
+  max-width:58ch;
+  margin:14px 0 0!important;
+  padding:0 0 0 1.2rem!important;
+  color:var(--body-text)!important;
+  font-size:16px;
+  line-height:1.6;
+}
+.all-sectors-page .sector-feature-list li+li{margin-top:7px!important}
+
+.distribution-form{
+  grid-template-columns:minmax(0,1fr)!important;
+}
+.distribution-form>.form-heading,
+.distribution-form>fieldset,
+.distribution-form>label,
+.distribution-form>input,
+.distribution-form>select,
+.distribution-form>.form-error,
+.distribution-form>.form-submit,
+.distribution-form>.form-note{
+  grid-column:1/-1!important;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.distribution-form>label{
+  display:block;
+  margin:7px 0 0;
+}
+.distribution-form>input,
+.distribution-form>select{
+  display:block;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.about-page .about-intro.about-intro-visual{margin-bottom:0!important}
+.about-page .about-reading-page{padding-bottom:0!important}
+
