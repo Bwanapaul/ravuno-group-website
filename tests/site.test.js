@@ -1215,3 +1215,26 @@ test("RAVUNO homepage and About copy use the approved bilingual wording", async 
   assert.doesNotMatch(sectors, /data-i18n="t122"/);
   for (const phrase of ["DOSH and Zuri soaps","Order on WhatsApp or stock them in your shop. From RAVUNO GROUP, Burundi.","Our soaps","Pick a size and order on WhatsApp.","1 kg, sky blue","1 kg, white","Become a distributor","Want to sell our soaps in your area? Send us your details on WhatsApp.","starting with manufacturing. The other five sectors come later.","How we plan to grow"]) assert.ok(translations.includes(phrase), "Missing English copy: "+phrase);
 });
+
+
+test("RAVUNO performance and motion preferences: early language, image priority, restrained transitions and reduced motion", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [home, about, sectors, app, css] = await Promise.all(
+    ["index.html","about.html","sectors.html","app.js","styles.css"].map(path => readFile(new URL("../"+path, import.meta.url), "utf8"))
+  );
+  for (const page of [home, about, sectors]) {
+    const head = page.slice(0, page.indexOf("</head>"));
+    assert.match(head, /<script>[^<]*ravuno-language[^<]*<\/script>/);
+    assert.match(head, /language-pending/);
+    assert.match(page, /scroll-padding-top:\s*82px|scroll-margin-top:\s*82px/);
+  }
+  assert.match(home, /fetchpriority="high"/);
+  assert.match(home, /loading="lazy"/);
+  assert.match(app, /language-pending/);
+  assert.match(app, /product-image-changing/);
+  assert.doesNotMatch(css, /body\.motion-ready \[data-reveal\]\s*\{/);
+  assert.match(css, /transition[^;]*150ms/);
+  assert.match(css, /transition[^;]*200ms/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.doesNotMatch(css, /parallax|slider-fade|section-fade/);
+});
