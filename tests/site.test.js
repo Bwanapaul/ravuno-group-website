@@ -1116,3 +1116,42 @@ test("review pages are noindex and use the RAVUNO navy browser theme colour", as
     assert.match(html, new RegExp(`<meta name="theme-color" content="${path === "index.html" || path === "src/pages/index.astro" ? "#ffffff" : "#142d70"}">`));
   }
 });
+
+test("reported Sectors, form, About spacing and shared header bugs stay fixed", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [sectors, about, home, css] = await Promise.all([
+    readFile(new URL("../sectors.html", import.meta.url), "utf8"),
+    readFile(new URL("../about.html", import.meta.url), "utf8"),
+    readFile(new URL("../index.html", import.meta.url), "utf8"),
+    readFile(new URL("../styles.css", import.meta.url), "utf8")
+  ]);
+
+  assert.doesNotMatch(sectors.slice(0, sectors.indexOf("</head>")), /\\n<link/);
+  const entries = [...sectors.matchAll(/<section class="all-sector-entry"[\s\S]*?<\/section>/g)].map(match => match[0]);
+  assert.equal(entries.length, 6);
+  for (const entry of entries) {
+    const copyStart = entry.indexOf('<div class="sector-copy">');
+    const copyEnd = entry.indexOf("</div></div></section>", copyStart);
+    const listStart = entry.indexOf('<ul class="sector-feature-list"');
+    assert.ok(copyStart >= 0 && listStart > copyStart && listStart < copyEnd,
+      "each sector bullet list must sit directly below its paragraph in the same text column");
+    assert.equal((entry.match(/<li>/g) || []).length, 3);
+    assert.doesNotMatch(entry, /class="sector-detail-content"/);
+  }
+
+  assert.ok(css.includes('.all-sectors-page [data-sector-tone="2"] .sector-copy .sector-detail-intro,'));
+  assert.ok(css.includes('.all-sectors-page [data-sector-tone="5"] .sector-copy .sector-detail-intro{'));
+  assert.ok(css.includes('color:var(--body-text)!important;'));
+  assert.ok(css.includes('.all-sectors-page [data-sector-tone="2"] .sector-media,'));
+  assert.ok(css.includes('box-shadow:none!important;'));
+  assert.ok(css.includes('.sector-feature-list{'));
+  assert.ok(css.includes('margin:14px 0 0!important;'));
+  assert.match(css, /\.distribution-form\{\s*grid-template-columns:minmax\(0,1fr\)!important;/);
+  assert.match(css, /\.distribution-form>\s*label,[\s\S]*?\.distribution-form>\s*select/);
+  assert.match(css, /\.distribution-form>\s*input,[\s\S]*?\.distribution-form>\s*select\{[^}]*width:100%/);
+  assert.match(css, /\.about-page \.about-intro\.about-intro-visual\{margin-bottom:0!important\}/);
+  assert.match(css, /\.about-page \.about-reading-page\{padding-bottom:0!important\}/);
+  assert.doesNotMatch(css, /\.about-page \.site-header \.brand-name\s*\{/);
+  assert.match(about, /<span class="brand-name">RAVUNO <b>GROUP<\/b><\/span>/);
+  assert.match(home, /<span class="brand-name">RAVUNO <b>GROUP<\/b><\/span>/);
+});
