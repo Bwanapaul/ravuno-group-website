@@ -430,7 +430,7 @@ test("only the homepage hero animates; section reveals and slider fades are disa
   assert.match(css, /animation:ravuno-hero-fade 520ms ease-out both/);
   assert.doesNotMatch(js, /querySelectorAll\\("\\[data-reveal\\]"\\)/);
   assert.doesNotMatch(css, /body\\.motion-ready\\s+\\[data-reveal\\]/);
-  assert.match(css, /\\.gallery-slide,\\[data-gallery-slide\\]\\{transition:none!important;animation:none!important\\}/);
+  assert.match(css, /\.gallery-slide,\[data-gallery-slide\]\{transition:none!important;animation:none!important\}/);
   assert.match(css, /@media\\(prefers-reduced-motion:reduce\\)/);
   assert.match(css, /animation:none!important/);
   assert.match(html, /class="hero"/);
