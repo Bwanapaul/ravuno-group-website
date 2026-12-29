@@ -4,10 +4,10 @@ import { readFile } from "node:fs/promises";
 
 const pages = ["index.html", "about.html", "sectors.html", "src/pages/index.astro"];
 const expected = [
-  ['index.html#top', 'data-fr="Accueil" data-en="Home"'],
-  ['about.html', 'data-fr="À propos de nous" data-en="About Us"'],
-  ['sectors.html', 'data-fr="Secteurs" data-en="Sectors"'],
-  ['#footer-contact', 'data-fr="Contact" data-en="Contact"'],
+  ['index.html#top', 'data-i18n="t002"'],
+  ['about.html', 'data-i18n="t003"'],
+  ['sectors.html', 'data-i18n="t004"'],
+  ['#footer-contact', 'data-i18n="t005"'],
 ];
 
 test("all public pages use the same concise four-destination primary navigation", async () => {
