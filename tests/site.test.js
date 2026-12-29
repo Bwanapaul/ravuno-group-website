@@ -1155,3 +1155,41 @@ test("reported Sectors, form, About spacing and shared header bugs stay fixed", 
   assert.match(about, /<span class="brand-name">RAVUNO <b>GROUP<\/b><\/span>/);
   assert.match(home, /<span class="brand-name">RAVUNO <b>GROUP<\/b><\/span>/);
 });
+
+
+test("RAVUNO finishing pass: hero, product gallery, retailer form, sector cards, page CTAs, footer and floating WhatsApp", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [home, astro, about, sectors, js, css, translations] = await Promise.all(
+    ["index.html","src/pages/index.astro","about.html","sectors.html","app.js","styles.css","translations.js"].map(path => readFile(new URL("../"+path, import.meta.url), "utf8"))
+  );
+  for (const page of [home, astro]) {
+    const hero = page.slice(page.indexOf('<section class="hero"'), page.indexOf('<section class="range-section"'));
+    assert.match(hero, /hero-primary-cta/);
+    assert.match(hero, /hero-secondary-cta/);
+    assert.doesNotMatch(hero, /<svg/);
+    assert.doesNotMatch(page, /class="sector-card-number"/);
+    assert.match(page, /data-image-src="\/IMG-20261223-WA0059\.jpg"/);
+    assert.match(page, /data-image-src="\/IMG-20261223-WA0060\.jpg"/);
+    assert.doesNotMatch(page, /class="distribution-photo"/);
+    assert.match(page, /name="contactType" value="retailer"/);
+    const footer = page.slice(page.indexOf('<footer class="site-footer'), page.indexOf('</footer>'));
+    assert.match(footer, /class="footer-slogan"[^>]*>[\s\S]*?<span>Building Industries\.<\/span>[\s\S]*?<span>Creating Opportunities\.<\/span>[\s\S]*?<span>Transforming Africa\.<\/span>/);
+    assert.match(footer, /footerWhatsappLabel/);
+    assert.match(footer, /footerCallLabel/);
+    assert.match(footer, /google\.com\/maps\/search/);
+  }
+  for (const page of [about, sectors]) {
+    assert.match(page, /class="page-distributor-cta"/);
+    assert.match(page, /href="index\.html#distribution"/);
+  }
+  assert.match(js, /productImage\.src = button\.dataset\.imageSrc/);
+  assert.match(js, /\[distributorForm, \.\.\.document\.querySelectorAll\("\[data-order-product\], \.site-footer"\)\]/);
+  assert.match(css, /\.hero-primary-cta/);
+  assert.match(css, /\.promo-gallery-item img\{height:auto!important;aspect-ratio:auto!important;object-fit:contain!important/);
+  assert.match(css, /\.about-page \.about-direction-grid article\{background:transparent!important/);
+  assert.match(css, /\.sector-status-label\{display:inline-flex!important/);
+  assert.match(css, /\.site-footer-expanded \.footer-slogan\{display:flex;flex-direction:column/);
+  assert.match(css, /\.page-distributor-cta-button/);
+  assert.match(translations, /"formMerchant": "Retailer"/);
+  assert.match(translations, /"footerCallLabel": "Call"/);
+});
