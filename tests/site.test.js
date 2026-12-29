@@ -1193,3 +1193,25 @@ test("RAVUNO finishing pass: hero, product gallery, retailer form, sector cards,
   assert.match(translations, /"formMerchant": "Retailer"/);
   assert.match(translations, /"footerCallLabel": "Call"/);
 });
+
+
+test("RAVUNO homepage and About copy use the approved bilingual wording", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [home, astro, about, sectors, translations] = await Promise.all(["index.html","src/pages/index.astro","about.html","sectors.html","translations.js"].map(path => readFile(new URL("../"+path, import.meta.url), "utf8")));
+  for (const page of [home, astro]) {
+    assert.match(page, /<h1 data-i18n="t169">Les savons DOSH et Zuri<\/h1>/);
+    assert.match(page, /class="hero-intro"[^>]*>Commandez sur WhatsApp ou vendez-les dans votre boutique\. Par RAVUNO GROUP, au Burundi\./);
+    assert.match(page, /<h2 data-i18n="t172">Nos savons<\/h2>/);
+    assert.match(page, /data-i18n="t044">Choisissez un format et commandez sur WhatsApp\./);
+    assert.match(page, /data-i18n="t047"[^>]*>1 kg, bleu ciel/);
+    assert.match(page, /data-i18n="t048"[^>]*>1 kg, blanc/);
+    assert.match(page, /data-i18n="t173">Devenir distributeur<\/h2>/);
+    assert.match(page, /data-i18n="t058">Vous voulez vendre nos savons dans votre région/);
+    assert.match(page, /data-i18n="t009">Nous commençons par la fabrication/);
+    assert.doesNotMatch(page, /data-i18n="t043"|data-i18n="t050"|data-i18n="t061"/);
+  }
+  assert.match(about, /data-i18n="t106">Nous commençons par la fabrication/);
+  assert.match(about, /data-i18n="t118">Comment nous comptons nous développer/);
+  assert.doesNotMatch(sectors, /data-i18n="t122"/);
+  for (const phrase of ["DOSH and Zuri soaps","Order on WhatsApp or stock them in your shop. From RAVUNO GROUP, Burundi.","Our soaps","Pick a size and order on WhatsApp.","1 kg, sky blue","1 kg, white","Become a distributor","Want to sell our soaps in your area? Send us your details on WhatsApp.","We\\u0027re starting with manufacturing. The other five sectors come later.","How we plan to grow"]) assert.ok(translations.includes(phrase), "Missing English copy: "+phrase);
+});
