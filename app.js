@@ -48,7 +48,8 @@ if (typeof document !== "undefined") {
   const initialScroll = getInitialScrollPolicy({ hash: window.location.hash, navigationType });
   if ("scrollRestoration" in history) history.scrollRestoration = initialScroll.scrollRestoration;
   if (initialScroll.scrollToTop) window.scrollTo(0, 0);
-  let language = localStorage.getItem("ravuno-language") === "en" ? "en" : "fr";
+  let language = document.documentElement.lang === "en" ? "en" : "fr";
+  try { language = localStorage.getItem("ravuno-language") === "en" ? "en" : language; } catch { /* use the language already set in the document */ }
   const syncReadMore = () => {
     const preview = document.querySelector("[data-about-preview]");
     const link = document.querySelector("[data-read-more]");
@@ -94,6 +95,7 @@ if (typeof document !== "undefined") {
       button.setAttribute("aria-label", translations[language][language === "fr" ? "switchToEnglish" : "switchToFrench"]);
       button.setAttribute("translate", "no");
     });
+    document.documentElement.classList.remove("language-pending");
   };
   const drawer = document.querySelector(".navigation-drawer");
   const drawerToggle = document.querySelector(".drawer-toggle");
@@ -146,7 +148,13 @@ if (typeof document !== "undefined") {
       });
       const orderLink = card.querySelector("[data-order-product]");
       const productImage = card.querySelector("[data-product-image]");
-      if (productImage && button.dataset.imageSrc) productImage.src = button.dataset.imageSrc;
+      if (productImage && button.dataset.imageSrc && productImage.src !== new URL(button.dataset.imageSrc, window.location.href).href) {
+        productImage.classList.add("product-image-changing");
+        const revealProductImage = () => productImage.classList.remove("product-image-changing");
+        productImage.addEventListener("load", revealProductImage, { once: true });
+        productImage.addEventListener("error", revealProductImage, { once: true });
+        requestAnimationFrame(() => { productImage.src = button.dataset.imageSrc; });
+      }
       if (orderLink) orderLink.href = buildWhatsAppUrl(buildProductEnquiryMessage(card.dataset.productName, translations[language][button.dataset.sizeKey], language));
     }));
     card.querySelector("[data-order-product]")?.addEventListener("click", event => {
