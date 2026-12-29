@@ -92,3 +92,13 @@ test("the sectors hero overrides later white-on-white shared heading styles", as
   assert.match(css, /\.all-sectors-page \.all-sectors-heading\.sectors-hero>p\.sector-status-note\s*\{[^}]*color:\s*#303841\s*!important/i);
   assert.match(css, /\.all-sectors-page \.all-sectors-heading\.sectors-hero\s*\{[^}]*padding:\s*32px 20px 24px\s*!important/i);
 });
+
+test("the sectors hero keeps its original blue visual background while text stays readable", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const heroFix = css.slice(css.lastIndexOf("/* Restore the original image-led sectors hero"));
+  assert.match(heroFix, /background:\s*radial-gradient[\s\S]*linear-gradient/i);
+  assert.match(heroFix, /\.sectors-hero:before[\s\S]*display:\s*block/i);
+  assert.match(heroFix, /\.sectors-hero h1\s*\{[^}]*color:\s*#fff!important/i);
+  assert.match(heroFix, /\.sector-status-note\s*\{[^}]*color:\s*#fff!important/i);
+});
